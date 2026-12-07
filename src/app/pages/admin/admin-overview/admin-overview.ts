@@ -70,11 +70,11 @@ export class AdminOverview implements OnDestroy {
   tip = computed(() => (this.hover() === null ? null : this.chart().pts[this.hover()!]));
 
   activity = [
-    { text: 'Atlas Digital sent a request on "AI Study Assistant"', time: '2h ago', color: 'bg-adm-blue' },
-    { text: 'Medina Studio registered and awaits approval', time: '5h ago', color: 'bg-adm-yellow' },
-    { text: 'Rania Mejri published "Smart Campus Dashboard"', time: 'Yesterday', color: 'bg-adm-green' },
-    { text: 'Transaction TX-1040 was confirmed', time: 'Yesterday', color: 'bg-adm-green' },
-    { text: 'Nour Jlassi\'s account was suspended', time: '2 days ago', color: 'bg-adm-red' },
+    { text: 'Atlas Digital sent a request on "AI Study Assistant"', time: '2h ago', color: 'bg-[#7BBDE8]' },
+    { text: 'Medina Studio registered and awaits approval', time: '5h ago', color: 'bg-[#FDB913]' },
+    { text: 'Rania Mejri published "Smart Campus Dashboard"', time: 'Yesterday', color: 'bg-[#22c55e]' },
+    { text: 'Transaction TX-1040 was confirmed', time: 'Yesterday', color: 'bg-[#22c55e]' },
+    { text: 'Nour Jlassi\'s account was suspended', time: '2 days ago', color: 'bg-[#ef4444]' },
   ];
 
   constructor() { afterNextRender(() => this.animate()); }

@@ -89,11 +89,11 @@ export class AdminData {
     const map: Record<string, string> = {
       Active: 'bg-green-50 text-green-700', Published: 'bg-green-50 text-green-700',
       Confirmed: 'bg-green-50 text-green-700', Accepted: 'bg-green-50 text-green-700',
-      Pending: 'bg-amber-50 text-amber-700', 'Under review': 'bg-amber-50 text-amber-700',
+      Pending: 'bg-[#FFF4D1] text-[#92680a]', 'Under review': 'bg-[#FFF4D1] text-[#92680a]',
       Suspended: 'bg-red-50 text-red-600', Rejected: 'bg-red-50 text-red-600', Declined: 'bg-red-50 text-red-600',
-      Hidden: 'bg-slate-100 text-slate-600',
+      Hidden: 'bg-white/60 text-gray-500',
     };
-    return base + (map[status] ?? 'bg-slate-100 text-slate-600');
+    return base + (map[status] ?? 'bg-white/60 text-gray-500');
   }
 
   initials(name: string) { return name.split(' ').map(p => p[0]).slice(0, 2).join('').toUpperCase(); }
