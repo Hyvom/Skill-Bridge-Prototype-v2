@@ -1,0 +1,91 @@
+<div>
+  <div class="adm-fade">
+    <h1 class="text-[30px] font-bold leading-tight tracking-tight text-adm-ink md:text-[36px]">Users</h1>
+    <p class="mt-2 text-[18px] text-adm-muted">Manage students and businesses on the platform</p>
+  </div>
+
+  <div class="mt-7 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+    @for (c of summary(); track c.label; let i = $index) {
+      <div class="adm-fade rounded-[20px] border border-adm-line bg-white p-5 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-adm-blue/10" [style.--d]="i * 80 + 'ms'">
+        <p class="text-[14px] text-adm-muted">{{ c.label }}</p>
+        <p class="mt-1 text-[32px] font-bold leading-none text-adm-ink">{{ c.value }}</p>
+      </div>
+    }
+  </div>
+
+  <div class="adm-fade mt-5 rounded-[20px] border border-adm-line bg-white" style="--d: 300ms">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-adm-line p-4 md:p-5">
+      <div class="flex gap-1.5 rounded-2xl bg-adm-bg p-1.5">
+        @for (t of tabs; track t) {
+          <button type="button" (click)="roleFilter.set(t)" class="rounded-xl px-4 py-2 text-[14px] font-semibold transition"
+                  [class]="roleFilter() === t ? 'bg-white text-adm-ink shadow-sm' : 'text-adm-muted hover:text-adm-ink'">
+            {{ t === 'All' ? 'All' : t + 's' }}
+          </button>
+        }
+      </div>
+      <label class="flex w-full items-center gap-2 rounded-2xl bg-adm-bg px-4 py-2.5 focus-within:ring-2 focus-within:ring-adm-blue/30 md:w-[300px]">
+        <svg viewBox="0 0 24 24" class="h-5 w-5 text-adm-muted" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+        <input type="text" placeholder="Search by name or email" (input)="onSearch($event)" class="w-full bg-transparent text-[15px] outline-none placeholder:text-adm-muted/70" />
+      </label>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[860px] text-left">
+        <thead>
+          <tr class="text-[12px] font-semibold uppercase tracking-[0.1em] text-adm-muted">
+            <th class="px-5 py-4">User</th>
+            <th class="px-5 py-4">Role</th>
+            <th class="px-5 py-4">Status</th>
+            <th class="px-5 py-4">Joined</th>
+            <th class="px-5 py-4">Projects</th>
+            <th class="px-5 py-4 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (u of filtered(); track u.id; let i = $index) {
+            <tr class="adm-row border-t border-adm-line transition hover:bg-adm-bg/60" [style.--d]="i * 40 + 'ms'">
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-3">
+                  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full text-[13px] font-semibold"
+                        [class]="u.role === 'Student' ? 'bg-adm-soft text-adm-blue' : 'bg-adm-yellow/30 text-adm-ink'">{{ data.initials(u.name) }}</span>
+                  <div class="min-w-0">
+                    <p class="truncate font-semibold text-adm-ink">{{ u.name }}</p>
+                    <p class="truncate text-[13px] text-adm-muted">{{ u.email }}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-5 py-4 text-[15px] text-adm-ink">{{ u.role }}</td>
+              <td class="px-5 py-4"><span [class]="data.badge(u.status)">{{ u.status }}</span></td>
+              <td class="px-5 py-4 text-[14px] text-adm-muted">{{ u.joined }}</td>
+              <td class="px-5 py-4 text-[15px] text-adm-ink">{{ u.role === 'Student' ? u.projects : '—' }}</td>
+              <td class="px-5 py-4 text-right">
+                @if (confirmId() === u.id) {
+                  <span class="inline-flex items-center gap-2 text-[14px] text-adm-ink">
+                    Delete?
+                    <button type="button" (click)="remove(u.id)" class="rounded-lg bg-red-50 px-3 py-1.5 font-semibold text-adm-red transition hover:bg-red-100">Yes</button>
+                    <button type="button" (click)="confirmId.set(null)" class="rounded-lg bg-adm-bg px-3 py-1.5 font-semibold text-adm-ink transition hover:bg-adm-soft">No</button>
+                  </span>
+                } @else {
+                  <div class="inline-flex items-center gap-2">
+                    @if (u.status === 'Pending') {
+                      <button type="button" (click)="data.setUserStatus(u.id, 'Active')" class="rounded-lg bg-adm-yellow px-3.5 py-1.5 text-[13px] font-semibold text-adm-ink transition hover:brightness-95 active:scale-95">Approve</button>
+                    } @else if (u.status === 'Active') {
+                      <button type="button" (click)="data.setUserStatus(u.id, 'Suspended')" class="rounded-lg bg-adm-soft px-3.5 py-1.5 text-[13px] font-semibold text-adm-ink transition hover:bg-adm-soft/70 active:scale-95">Suspend</button>
+                    } @else {
+                      <button type="button" (click)="data.setUserStatus(u.id, 'Active')" class="rounded-lg bg-adm-soft px-3.5 py-1.5 text-[13px] font-semibold text-adm-blue transition hover:bg-adm-soft/70 active:scale-95">Reactivate</button>
+                    }
+                    <button type="button" aria-label="Delete user" (click)="confirmId.set(u.id)" class="grid h-8 w-8 place-items-center rounded-lg text-adm-muted transition hover:bg-red-50 hover:text-adm-red">
+                      <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" /></svg>
+                    </button>
+                  </div>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="6" class="px-5 py-14 text-center text-adm-muted">No users match your search.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

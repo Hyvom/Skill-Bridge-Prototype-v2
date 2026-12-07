@@ -1,0 +1,291 @@
+
+<div class="relative isolate flex min-h-screen flex-col overflow-hidden font-nunito text-sb-navy">
+
+  <!-- Background -->
+  <img
+    class="absolute -inset-[5%] -z-[4] h-[110%] w-[110%] animate-drift object-cover blur-[16px] saturate-[1.15] motion-reduce:animate-none"
+    src="images/register_image_1.jpg"
+    alt=""
+    aria-hidden="true"
+  >
+
+  <div class="absolute inset-0 -z-[3] bg-[linear-gradient(135deg,rgba(19,34,47,0.94)_0%,rgba(19,34,47,0.82)_55%,rgba(35,65,90,0.82)_100%)]"></div>
+
+  <span class="absolute -top-20 -left-20 -z-[2] size-[380px] animate-float rounded-full bg-[#83BCE9] opacity-30 blur-[80px] motion-reduce:animate-none"></span>
+  <span class="absolute -right-[100px] -bottom-[140px] -z-[2] size-[440px] animate-float-reverse rounded-full bg-[#559ED7] opacity-30 blur-[80px] motion-reduce:animate-none"></span>
+
+  <!-- Navbar -->
+  <header class="flex animate-slide-down items-center justify-between px-[clamp(20px,5vw,48px)] py-[22px] motion-reduce:animate-none">
+
+    <a routerLink="/" class="flex items-center gap-3 text-white no-underline">
+      <img class="block h-[38px] w-auto" src="images/logo.png" alt="SkillBridge.IN logo">
+    </a>
+
+    <div class="flex items-center gap-4">
+      <span class="text-[0.95rem] text-[#83BCE9] max-[900px]:hidden">
+        New to SkillBridge?
+      </span>
+
+      <a
+        routerLink="/register"
+        class="inline-flex items-center gap-2 rounded-[10px] border-[1.5px] border-white/85 px-[18px] py-[9px] text-[0.95rem] font-bold text-white no-underline transition duration-250 hover:-translate-y-0.5 hover:border-[#83BCE9] hover:bg-[#83BCE9] hover:text-sb-navy"
+      >
+        Sign Up
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
+    </div>
+  </header>
+
+
+  <!-- Main -->
+  <main class="flex flex-1 flex-col items-center justify-center gap-[18px] px-[clamp(16px,4vw,48px)] pt-2 pb-12">
+
+    <!-- Back home -->
+    <a
+      routerLink="/"
+      class="group/back inline-flex w-[min(1000px,100%)] animate-back-in items-center gap-3.5 font-oswald text-[1.2rem] font-semibold text-[#83BCE9] no-underline motion-reduce:animate-none"
+    >
+      <span class="grid size-[30px] place-items-center rounded-full bg-[#83BCE9] text-[0.85rem] text-sb-navy transition-transform duration-300 group-hover/back:-translate-x-[5px]">
+        <i class="fa-solid fa-arrow-left"></i>
+      </span>
+      Back to Home
+    </a>
+
+
+    <!-- Login Card -->
+    <section class="grid w-[min(1000px,100%)] animate-card-in grid-cols-[1fr_1fr] overflow-hidden rounded-[26px] border border-sb-navy bg-sb-card shadow-[0_0_0_6px_rgba(131,188,233,0.16),0_40px_90px_rgba(0,0,0,0.55)] motion-reduce:animate-none max-[850px]:grid-cols-1">
+
+
+      <!-- LEFT: Welcome visual -->
+      <aside class="relative flex min-h-[570px] flex-col justify-between overflow-hidden bg-sb-navy p-9 text-white max-[850px]:hidden">
+
+        <img
+          class="absolute inset-0 size-full object-cover opacity-35"
+          src="images/register_image_2.jpg"
+          alt="Students collaborating"
+        >
+
+
+        <div class="relative z-10">
+
+          <div class="mb-8 grid size-[62px] place-items-center rounded-2xl border border-[#83BCE9]/50 bg-[#83BCE9]/15 text-3xl text-[#83BCE9]">
+            <i class="fa-solid fa-bridge"></i>
+          </div>
+
+          <p class="mb-3 text-sm font-bold uppercase tracking-[3px] text-[#83BCE9]">
+            Welcome Back
+          </p>
+
+          <h2 class="mb-5 font-oswald text-[2.8rem] leading-[1.15] font-semibold">
+            Your next opportunity
+            <span class="text-[#83BCE9]">starts here.</span>
+          </h2>
+
+          <p class="max-w-sm text-[0.95rem] leading-8 text-white/75">
+            Continue your journey with SkillBridge. Discover opportunities,
+            connect with people and turn your ambitions into achievements.
+          </p>
+
+        </div>
+
+
+        <!-- Bottom message -->
+        <div class="relative z-10">
+
+          <div class="mb-6 h-px w-full bg-white/20"></div>
+
+          <div class="flex items-center gap-3">
+
+            <div class="grid size-11 place-items-center rounded-full bg-[#83BCE9] text-lg text-sb-navy">
+              <i class="fa-solid fa-lightbulb"></i>
+            </div>
+
+            <div>
+              <p class="font-bold text-white">Connect. Learn. Grow.</p>
+              <p class="mt-1 text-xs text-white/60">
+                Your journey continues with SkillBridge.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Decorative circles -->
+        <span class="absolute -right-24 -bottom-24 size-64 rounded-full border border-[#83BCE9]/20"></span>
+        <span class="absolute -right-14 -bottom-14 size-44 rounded-full border border-[#83BCE9]/20"></span>
+
+      </aside>
+
+
+      <!-- RIGHT: Login Form -->
+      <div class="flex items-center px-[clamp(22px,4vw,48px)] py-12">
+
+        <div class="w-full">
+
+          <!-- Icon -->
+          <div class="mb-7 flex justify-center">
+
+            <div class="grid size-[68px] place-items-center rounded-2xl border border-[#83BCE9]/60 bg-[#EFF7FD] text-3xl text-sb-navy shadow-[0_0_0_5px_rgba(131,188,233,0.16)]">
+              <i class="fa-solid fa-user-lock"></i>
+            </div>
+
+          </div>
+
+
+          <!-- Heading -->
+          <div class="mb-9 text-center">
+
+            <p class="mb-2 text-xs font-extrabold uppercase tracking-[3px] text-[#559ED7]">
+              Your Account
+            </p>
+
+            <h1 class="font-oswald text-[clamp(2.3rem,4vw,3rem)] leading-tight font-bold text-sb-navy">
+              Welcome Back!
+            </h1>
+
+            <p class="mt-3 text-[0.94rem] leading-6 text-sb-muted">
+              Log in to continue your SkillBridge experience.
+            </p>
+
+          </div>
+
+
+          <!-- Form -->
+          <form class="space-y-6" (ngSubmit)="onSubmit()">
+
+            <!-- Email -->
+            <div>
+
+              <label for="email" class="mb-2 block text-[0.88rem] font-extrabold text-sb-navy">
+                Email address
+              </label>
+
+              <div class="group/input flex h-[52px] items-center gap-3 rounded-[10px] border border-sb-line bg-white px-4 transition duration-250 focus-within:border-[#83BCE9] focus-within:shadow-[0_0_0_4px_rgba(131,188,233,0.25)]">
+
+                <i class="fa-regular fa-envelope w-[18px] text-center text-sb-navy transition-colors group-focus-within/input:text-[#559ED7]"></i>
+
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  [(ngModel)]="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                  class="h-full min-w-0 flex-1 bg-transparent text-[0.93rem] text-sb-navy outline-none placeholder:text-[#9a9fa8]"
+                >
+
+              </div>
+            </div>
+
+
+            <!-- Password -->
+            <div>
+
+              <label for="password" class="mb-2 block text-[0.88rem] font-extrabold text-sb-navy">
+                Password
+              </label>
+
+              <div class="group/input flex h-[52px] items-center gap-3 rounded-[10px] border border-sb-line bg-white px-4 transition duration-250 focus-within:border-[#83BCE9] focus-within:shadow-[0_0_0_4px_rgba(131,188,233,0.25)]">
+
+                <i class="fa-solid fa-lock w-[18px] text-center text-sb-navy transition-colors group-focus-within/input:text-[#559ED7]"></i>
+
+                <input
+                  id="password"
+                  [type]="showPassword ? 'text' : 'password'"
+                  name="password"
+                  [(ngModel)]="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                  class="h-full min-w-0 flex-1 bg-transparent text-[0.93rem] text-sb-navy outline-none placeholder:text-[#9a9fa8]"
+                >
+
+                <button
+                  type="button"
+                  (click)="showPassword = !showPassword"
+                  class="cursor-pointer bg-transparent p-1 text-[#7c828b] transition-colors hover:text-sb-navy"
+                  [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+                >
+                  <i class="fa-regular" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
+                </button>
+
+              </div>
+            </div>
+
+
+            <!-- Remember me -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+
+              <label class="flex cursor-pointer items-center gap-2.5 text-[0.85rem] text-sb-muted">
+
+                <input
+                  type="checkbox"
+                  name="rememberMe"
+                  [(ngModel)]="rememberMe"
+                  class="size-4 cursor-pointer accent-[#559ED7]"
+                >
+
+                Remember me
+
+              </label>
+
+              <a
+                routerLink="/login"
+                class="text-[0.84rem] font-extrabold text-[#559ED7] transition hover:underline"
+              >
+                Need help signing in?
+              </a>
+
+            </div>
+
+
+            <!-- Submit -->
+            <button
+              type="submit"
+              class="group/btn relative flex h-[54px] w-full cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-[10px] bg-[#83BCE9] p-3.5 font-oswald text-[1.2rem] font-medium tracking-[0.3px] text-sb-navy shadow-[0_8px_20px_rgba(131,188,233,0.35)] transition duration-250 after:absolute after:top-0 after:-left-[80%] after:h-full after:w-1/2 after:-skew-x-20 after:bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.45),transparent)] after:content-[''] hover:-translate-y-[3px] hover:bg-[#559ED7] hover:shadow-[0_14px_26px_rgba(131,188,233,0.45)] hover:after:animate-shine active:-translate-y-px"
+            >
+
+              <span>Login to Your Account</span>
+
+              <i class="fa-solid fa-arrow-right transition-transform duration-250 group-hover/btn:translate-x-1.5"></i>
+
+            </button>
+
+          </form>
+
+
+          <!-- Register link -->
+          <p class="mt-8 text-center text-[0.9rem] text-sb-muted">
+
+            Don't have an account?
+
+            <a
+              routerLink="/register"
+              class="ml-1 font-extrabold text-[#559ED7] transition hover:underline"
+            >
+              Create Account
+            </a>
+
+          </p>
+
+
+          <!-- Security -->
+          <div class="mt-9 flex items-center justify-center gap-2 border-t border-sb-line pt-6 text-center text-xs text-sb-muted">
+
+            <i class="fa-solid fa-shield-halved text-[#559ED7]"></i>
+
+            Secure access to your SkillBridge account.
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>

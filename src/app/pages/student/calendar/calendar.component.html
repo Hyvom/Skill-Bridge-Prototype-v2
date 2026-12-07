@@ -1,0 +1,94 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <i class="ph ph-graduation-cap"></i>
+      <span>SkillBridge.TN</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-button"><i class="ph ph-bell"></i></button>
+      <button class="icon-button"><i class="ph ph-moon"></i></button>
+      <button class="icon-button"><i class="ph ph-user"></i></button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-content">
+      <div class="nav-item" (click)="navigateToHome()"><i class="ph ph-house"></i></div>
+      <div class="nav-item" (click)="navigateToProjects()"><i class="ph ph-folder"></i></div>
+      <div class="nav-item" (click)="navigateToRequests()"><i class="ph ph-clipboard-text"></i></div>
+      <div class="nav-item" (click)="navigateToMessages()"><i class="ph ph-chats"></i></div>
+      <div class="nav-item active" (click)="navigateToCalendar()"><i class="ph ph-calendar-dots"></i></div>
+      <div class="nav-item" (click)="navigateToOrders()"><i class="ph ph-shopping-bag"></i></div>
+      <div class="nav-item" (click)="navigateToEarnings()"><i class="ph ph-chart-bar"></i></div>
+      <div class="nav-divider"></div>
+      <div class="nav-item" (click)="navigateToSettings()"><i class="ph ph-gear"></i></div>
+      <div class="nav-item" (click)="logout()"><i class="ph ph-sign-out"></i></div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="calendar-content">
+      <!-- Calendar Header -->
+      <div class="calendar-header">
+        <div class="calendar-controls">
+          <button class="nav-button" (click)="previousMonth()">
+            <i class="ph ph-caret-left"></i>
+          </button>
+          <h2 class="month-title">{{ monthYear }}</h2>
+          <button class="nav-button" (click)="nextMonth()">
+            <i class="ph ph-caret-right"></i>
+          </button>
+        </div>
+        <div class="view-toggle">
+          <button 
+            class="view-button" 
+            [class.active]="viewMode === 'Month'"
+            (click)="setViewMode('Month')">
+            Month
+          </button>
+          <button 
+            class="view-button" 
+            [class.active]="viewMode === 'Week'"
+            (click)="setViewMode('Week')">
+            Week
+          </button>
+          <button 
+            class="view-button" 
+            [class.active]="viewMode === 'Day'"
+            (click)="setViewMode('Day')">
+            Day
+          </button>
+        </div>
+      </div>
+
+      <!-- Calendar Grid -->
+      <div class="card calendar-card">
+        <!-- Week days header -->
+        <div class="calendar-grid-header">
+          <div class="day-label" *ngFor="let day of weekDays">{{ day }}</div>
+        </div>
+
+        <!-- Calendar days -->
+        <div class="calendar-grid">
+          <div 
+            class="calendar-day" 
+            *ngFor="let day of calendarDays"
+            [class.other-month]="!day.isCurrentMonth">
+            <span class="day-number">{{ day.date }}</span>
+            <div class="day-events">
+              <div 
+                class="event-badge" 
+                *ngFor="let event of day.events"
+                [style.background-color]="event.color">
+                {{ event.title }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

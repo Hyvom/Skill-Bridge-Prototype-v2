@@ -1,0 +1,26 @@
+{
+  "routes": {
+    "/": {},
+    "/about": {},
+    "/add-project": {},
+    "/admin/dashboard": {},
+    "/admin/projects": {},
+    "/admin/reports": {},
+    "/admin/settings": {},
+    "/admin/transactions": {},
+    "/admin/users": {},
+    "/calendar": {},
+    "/contact": {},
+    "/earnings": {},
+    "/home": {},
+    "/login": {},
+    "/messages": {},
+    "/my-orders": {},
+    "/my-projects": {},
+    "/project-details": {},
+    "/projects": {},
+    "/register": {},
+    "/settings": {},
+    "/student-dashboard": {}
+  }
+}

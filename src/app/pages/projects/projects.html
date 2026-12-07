@@ -1,0 +1,295 @@
+
+<main class="projects-page overflow-hidden bg-[#F8F8F6] text-[#172B4D]">
+
+  <!-- HERO -->
+  <section class="relative px-5 pb-20 pt-32 md:pb-28 md:pt-40">
+    <div class="container-x">
+
+      <div class="grid items-end gap-12 lg:grid-cols-[1.4fr_0.6fr]">
+
+        <div>
+          <p reveal class="pre-title mb-7 flex items-center gap-3">
+            <span class="text-[#ffad18]">✳</span>
+            OUR CREATIVE UNIVERSE
+          </p>
+
+          <h1 reveal [revealDelay]="100"
+            class="font-oswald text-6xl font-medium uppercase leading-[0.92] tracking-tight md:text-8xl lg:text-[110px]">
+            Ideas into
+            <span class="block text-[#83BCE9]">impactful</span>
+            projects<span class="text-[#ffad18]">.</span>
+          </h1>
+        </div>
+
+        <div reveal [revealDelay]="200" class="max-w-sm pb-2 lg:justify-self-end">
+          <p class="text-lg leading-8 text-[#68758A]">
+            A space where creative thinking meets real-world possibilities.
+            Discover the ideas, collaborations and projects taking shape
+            through SkillBridge.
+          </p>
+
+          <div class="mt-8 flex items-center gap-4">
+            <span class="h-px w-12 bg-[#ffad18]"></span>
+            <span class="text-xs font-bold uppercase tracking-[0.2em]">
+              Selected projects
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-[#172B4D]/15 pt-6">
+        <p class="text-sm text-[#68758A]">
+          Creativity <span class="mx-2 text-[#ffad18]">/</span>
+          Collaboration <span class="mx-2 text-[#ffad18]">/</span>
+          Real-world experience
+        </p>
+
+        <a routerLink="/contact"
+          class="group inline-flex items-center gap-3 text-sm font-bold transition hover:text-[#6A9CC5]">
+          Have a project in mind?
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#ffad18] text-[#172B4D] transition-transform duration-300 group-hover:translate-x-1">
+            ↗
+          </span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- PROJECTS -->
+  <section class="px-5 pb-28 md:pb-36">
+    <div class="container-x">
+
+      <!-- SECTION HEADER -->
+      <div class="mb-14 grid gap-6 md:grid-cols-2 md:items-end">
+
+        <div reveal>
+          <p class="pre-title">01 / THE COLLECTION</p>
+
+          <h2 class="mt-4 font-oswald text-5xl uppercase leading-none md:text-7xl">
+            Selected
+            <span class="text-[#83BCE9]">work.</span>
+          </h2>
+        </div>
+
+        <p class="max-w-sm text-sm leading-7 text-[#68758A] md:justify-self-end">
+          Every project tells a story. Explore a collection of ideas,
+          creative experiments and collaborations built with purpose.
+        </p>
+
+      </div>
+
+
+      <!-- PROJECT GRID -->
+      <div class="grid gap-x-10 gap-y-16 sm:grid-cols-2">
+
+        @for (project of visibleProjects; track project.name; let i = $index) {
+
+          <article reveal [revealDelay]="(i % 2) * 120"
+            class="project-card group min-w-0">
+
+            <!-- IMAGE -->
+            <div class="relative overflow-hidden rounded-[28px] bg-[#E9E9E5] shadow-sm transition-shadow duration-500 group-hover:shadow-xl group-hover:shadow-[#172B4D]/10">
+  <div class="project-image relative aspect-[5/4] overflow-hidden rounded-[28px]">
+
+                <img
+                  [src]="project.image"
+                  [alt]="project.name"
+                  loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+                />
+
+                <div class="absolute inset-0 bg-gradient-to-t from-[#172B4D]/40 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100"></div>
+
+                <!-- NUMBER -->
+<div class="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-[#F8F8F6]/95 px-4 py-2.5 shadow-sm backdrop-blur-sm">                  <span class="h-1.5 w-1.5 rounded-full bg-[#ffad18]"></span>
+                  <span class="font-mono text-[11px] font-semibold tracking-wider text-[#172B4D]">
+                    PROJECT / {{ (i + 1).toString().padStart(2, '0') }}
+                  </span>
+                </div>
+
+                <!-- CATEGORY -->
+                <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between">
+                  <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-white">
+                    {{ project.category }}
+                  </span>
+
+                  <a routerLink="/contact"
+                    [attr.aria-label]="'Ask about ' + project.name"
+                    class="flex h-11 w-11 items-center justify-center rounded-full bg-[#ffad18] text-xl text-[#172B4D] transition-all duration-300 hover:rotate-45 hover:bg-white">
+                    ↗
+                  </a>
+                </div>
+
+              </div>
+            </div>
+
+
+            <!-- PROJECT INFORMATION -->
+            <div class="pt-6">
+
+              <div class="flex items-center gap-4">
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B17A15]">
+                  {{ project.category }}
+                </span>
+
+                <span class="h-px flex-1 bg-[#172B4D]/15"></span>
+
+                <span class="font-mono text-[10px] text-[#68758A]">
+                  {{ (i + 1).toString().padStart(2, '0') }}
+                </span>
+              </div>
+
+              <div class="mt-4 flex items-start justify-between gap-4">
+
+                <h3 class="font-oswald text-2xl font-medium uppercase leading-tight tracking-wide transition-colors duration-300 group-hover:text-[#6A9CC5] md:text-3xl">
+                  {{ project.name }}
+                </h3>
+
+                <span class="mt-1 text-xl text-[#ffad18] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+                  ↗
+                </span>
+
+              </div>
+
+              <p class="mt-4 max-w-lg text-sm leading-7 text-[#68758A]">
+                {{ project.description }}
+              </p>
+
+              <a routerLink="/contact"
+                class="mt-6 inline-flex items-center gap-3 border-b border-[#172B4D]/25 pb-2 text-[10px] font-bold uppercase tracking-[0.18em] transition-all hover:border-[#ffad18] hover:text-[#B17A15]">
+                Discuss this project
+                <span class="text-base">→</span>
+              </a>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+
+      <!-- LOAD MORE -->
+      <div class="mt-20 flex justify-center">
+
+        <button
+          type="button"
+          (click)="loadMore()"
+          class="group inline-flex items-center gap-5 border-b border-[#172B4D] pb-3 text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300 hover:border-[#ffad18] hover:text-[#B17A15]">
+
+          {{ showAll ? 'Show Less Projects' : 'Explore More Projects' }}
+
+          <span class="text-xl text-[#ffad18] transition-transform duration-300 group-hover:translate-y-1">
+            {{ showAll ? '↑' : '↓' }}
+          </span>
+
+        </button>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- STATEMENT -->
+  <section class="relative overflow-hidden bg-[#172B4D] px-5 py-24 text-white md:py-36">
+
+    <div class="container-x">
+
+      <div class="grid gap-14 lg:grid-cols-[0.65fr_1.35fr] lg:items-start">
+
+        <div reveal>
+          <p class="text-xs font-bold uppercase tracking-[0.25em] text-[#83BCE9]">
+            02 / BEYOND THE PROJECT
+          </p>
+
+          <div class="mt-7 h-px w-16 bg-[#ffad18]"></div>
+
+          <p class="mt-6 max-w-[200px] text-sm leading-7 text-white/50">
+            More than ideas. More than connections. Real possibilities.
+          </p>
+        </div>
+
+        <div reveal [revealDelay]="150">
+
+          <h2 class="font-oswald text-5xl font-medium uppercase leading-[1.05] md:text-7xl">
+            Great things happen
+            when
+            <span class="text-[#83BCE9]">people create together.</span>
+          </h2>
+
+          <div class="mt-12 flex flex-wrap items-end justify-between gap-8">
+
+            <p class="max-w-md text-sm leading-7 text-white/60">
+              Have an idea worth exploring? Connect your vision with
+              talented people and discover what you can create together.
+            </p>
+
+            <a routerLink="/contact"
+              class="group inline-flex items-center gap-5 bg-[#ffad18] px-7 py-4 text-sm font-bold text-[#172B4D] transition-all duration-300 hover:bg-white rounded-2xl">
+              Start a conversation
+              <span class="text-lg transition-transform duration-300 group-hover:translate-x-1">
+                ↗
+              </span>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FINAL CTA -->
+  <section class="px-5 py-24 md:py-36">
+
+    <div class="container-x">
+
+      <div class="grid gap-10 border-b border-[#172B4D]/15 pb-14 md:grid-cols-[1fr_auto] md:items-end">
+
+        <div reveal>
+
+          <p class="pre-title">03 / YOUR NEXT CHAPTER</p>
+
+          <h2 class="mt-6 max-w-4xl font-oswald text-5xl font-medium uppercase leading-[1.05] md:text-7xl lg:text-8xl">
+            An idea is just
+            <span class="text-[#83BCE9]">the beginning.</span>
+          </h2>
+
+          <p class="mt-7 max-w-md text-sm leading-7 text-[#68758A]">
+            Find the right people, share your skills and turn your
+            next idea into something real.
+          </p>
+
+        </div>
+
+        <div reveal [revealDelay]="150">
+
+          <a routerLink="/register"
+            class="group inline-flex items-center gap-7 bg-[#172B4D] px-8 py-5 text-sm font-bold text-white transition-all duration-300 hover:bg-[#2E5E97] rounded-2xl">
+            Join SkillBridge
+            <span class="text-xl text-[#ffad18] transition-transform duration-300 group-hover:translate-x-1">
+              ↗
+            </span>
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-6 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#68758A]">
+        <span>SKILLBRIDGE / CREATIVE UNIVERSE</span>
+        <span>DISCOVER · CONNECT · CREATE</span>
+      </div>
+
+    </div>
+  </section>
+
+</main>

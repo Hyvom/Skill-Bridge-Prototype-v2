@@ -1,0 +1,1077 @@
+
+<!-- =====================================================
+     SKILLBRIDGE HOME — EDITORIAL REDESIGN
+     ===================================================== -->
+
+<!-- ============ HERO ============ -->
+<section class="relative isolate flex min-h-[720px] items-center overflow-hidden pb-24 pt-36 md:min-h-[820px] md:pt-40">
+
+  <!-- Background decoration -->
+  <div aria-hidden="true"
+       class="pointer-events-none absolute -right-40 top-20 -z-10 size-[600px] rounded-full bg-[#83BCE9]/15 blur-[110px]">
+  </div>
+
+  <div aria-hidden="true"
+       class="pointer-events-none absolute -left-32 bottom-0 -z-10 size-[350px] rounded-full bg-[#F6D879]/20 blur-[100px]">
+  </div>
+
+  <!-- Decorative typography -->
+ 
+
+  <div class="container-x relative z-10">
+
+    <div class="mx-auto max-w-[1100px] text-center">
+
+      <div reveal class="mb-10 flex items-center justify-center gap-3">
+        <span class="h-px w-10 bg-[#83BCE9]"></span>
+        <span class="text-xs font-bold uppercase tracking-[3px] text-body">
+          The bridge between talent & opportunity
+        </span>
+        <span class="h-px w-10 bg-[#83BCE9]"></span>
+      </div>
+
+      <h1 reveal [revealDelay]="100"
+          class="font-oswald text-[clamp(3.5rem,9vw,8rem)] font-semibold leading-[0.95] tracking-[-0.055em] text-ink">
+        Your projects
+        <br>
+        deserve
+        <span class="relative inline-block text-[#83BCE9]">
+          a future.
+          <svg class="absolute -bottom-3 left-0 w-full"
+               viewBox="0 0 300 15" fill="none">
+            <path d="M3 10C75 1 215 1 297 9"
+                  stroke="currentColor" stroke-width="5"
+                  stroke-linecap="round"/>
+          </svg>
+        </span>
+      </h1>
+
+      <p reveal [revealDelay]="200"
+         class="mx-auto mt-10 max-w-[620px] text-[17px] leading-8 text-body md:text-[19px]">
+        Discover student-created projects, connect with talented creators,
+        and bring innovative ideas to life.
+      </p>
+
+      <div reveal [revealDelay]="300"
+           class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <a routerLink="/register"
+           class="btn btn-accent rounded-full px-8 py-4">
+          Explore projects
+          <i class="fa-solid fa-arrow-right ml-2"></i>
+        </a>
+<a href="http://localhost:4201/"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="inline-flex items-center gap-3 rounded-full px-7 py-4 font-semibold text-ink transition hover:text-[#83BCE9]">
+  Discover our services
+  <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+</a>
+      </div>
+
+      <div reveal [revealDelay]="400"
+           class="mx-auto mt-16 flex max-w-[650px] items-center justify-center gap-4 text-left">
+       
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Small decorative elements -->
+  <div aria-hidden="true"
+       class="pointer-events-none absolute bottom-[12%] left-[9%] hidden lg:block">
+    <div class="size-16 rounded-full border border-dashed border-[#83BCE9]"></div>
+    <span class="absolute -right-2 top-1 size-4 rounded-full bg-[#F6D879]"></span>
+  </div>
+
+  <div aria-hidden="true"
+       class="pointer-events-none absolute right-[10%] top-[35%] hidden lg:block">
+    <span class="text-5xl text-[#83BCE9]/50">✳</span>
+  </div>
+
+</section>
+
+
+
+
+<!-- ============ FLOATING EDITORIAL PROJECT GALLERY ============ -->
+
+<ng-template #tile let-src="src" let-n="n">
+  <figure
+    class="gallery-tile group relative shrink-0 overflow-hidden rounded-[28px] bg-white shadow-lg"
+    [class.tile-large]="n % 4 === 0"
+    [class.tile-small]="n % 4 === 1"
+    [class.tile-wide]="n % 4 === 2"
+    [class.tile-tall]="n % 4 === 3">
+
+    <img
+      [src]="src"
+      [alt]="'Student project ' + n"
+      loading="lazy"
+      draggable="false"
+      class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+      (error)="onImgError($event)" />
+
+    <div class="gallery-number">
+      0{{ n }}
+    </div>
+
+  </figure>
+</ng-template>
+
+
+<section class="project-gallery relative isolate overflow-hidden">
+
+  <!-- Background -->
+  <div class="gallery-glow gallery-glow-one"></div>
+  <div class="gallery-glow gallery-glow-two"></div>
+
+  <!-- TOP MOVING ROW -->
+  <div class="gallery-row gallery-row-top">
+
+    <div class="gallery-track gallery-track-left">
+
+      @for (c of [0, 1]; track c) {
+        <div class="gallery-group">
+          @for (p of rowTop; track p.n) {
+            <ng-container
+              [ngTemplateOutlet]="tile"
+              [ngTemplateOutletContext]="{ src: p.src, n: p.n }" />
+          }
+        </div>
+      }
+
+    </div>
+
+  </div>
+
+
+  <!-- BOTTOM MOVING ROW -->
+  <div class="gallery-row gallery-row-bottom">
+
+    <div class="gallery-track gallery-track-right">
+
+      @for (c of [0, 1]; track c) {
+        <div class="gallery-group">
+          @for (p of rowBottom; track p.n) {
+            <ng-container
+              [ngTemplateOutlet]="tile"
+              [ngTemplateOutletContext]="{ src: p.src, n: p.n }" />
+          }
+        </div>
+      }
+
+    </div>
+
+  </div>
+
+
+  <!-- Soft edge fades -->
+  <div class="gallery-fade-left"></div>
+  <div class="gallery-fade-right"></div>
+
+
+  <!-- CENTER BUBBLE -->
+  <div class="gallery-center">
+
+    <div class="bubble-decoration"></div>
+
+    <div class="bubble-content">
+
+      <img
+        src="/images/logo.svg"
+        alt="SkillBridge"
+        class="h-12 w-12 rounded-xl bg-white object-contain p-1"
+        (error)="onImgError($event)" />
+
+      <span class="mt-5 text-[10px] font-bold uppercase tracking-[3px] text-[#83BCE9]">
+        Discover · Connect · Create
+      </span>
+
+      <h2 class="mt-4 max-w-[280px] text-[25px] font-semibold leading-tight tracking-[-0.04em] text-ink md:text-[30px]">
+        {{ galleryTitle }}
+      </h2>
+
+      <a routerLink="/register"
+         class="btn btn-accent mt-6 rounded-full px-7">
+        Explore all projects
+        <i class="fa-solid fa-arrow-right ml-2"></i>
+      </a>
+
+    </div>
+
+  </div>
+
+
+  <!-- Small decorative details -->
+  <span class="gallery-sparkle sparkle-one">✳</span>
+  <span class="gallery-sparkle sparkle-two">✦</span>
+  <span class="gallery-sparkle sparkle-three">✳</span>
+
+</section>
+
+
+
+
+<!-- ============ COMPARE ============ -->
+
+<section class="py-24 md:py-32">
+
+  <div class="container-x">
+
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-end">
+
+      <div>
+        <span reveal class="pre-title section-label">
+          Why SkillBridge?
+        </span>
+
+        <h2 reveal [revealDelay]="100"
+            class="mt-5 max-w-[550px] font-oswald text-[clamp(2.8rem,5vw,5rem)] font-medium leading-[1.05] tracking-[-0.04em] text-ink">
+          Great ideas deserve to be
+          <span class="text-[#83BCE9]">seen.</span>
+        </h2>
+      </div>
+
+      <p reveal [revealDelay]="200"
+         class="max-w-[480px] text-[17px] leading-8 text-body lg:pb-2">
+        Student projects often have incredible potential, but finding
+        visibility and the right connections can be difficult.
+        We want to change that.
+      </p>
+
+    </div>
+
+    <div class="mt-20 grid gap-12 border-y border-ink/10 py-12 md:grid-cols-2 md:gap-16">
+
+      <!-- Traditional -->
+      <div>
+        <div class="mb-8 flex items-center gap-4">
+          <span class="font-oswald text-[50px] font-semibold text-ink/15">01</span>
+          <h3 class="text-xl font-semibold text-ink">
+            The traditional way
+          </h3>
+        </div>
+
+        <ul class="space-y-6">
+          @for (b of before; track b; let i = $index) {
+            <li reveal [revealDelay]="i * 80"
+                class="flex items-start gap-4 text-[16px] leading-7 text-body">
+              <span class="mt-1 text-lg text-ink/30">—</span>
+              {{ b }}
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- SkillBridge -->
+      <div class="md:border-l md:border-ink/10 md:pl-12">
+
+        <div class="mb-8 flex items-center gap-4">
+          <span class="font-oswald text-[50px] font-semibold text-[#83BCE9]">02</span>
+          <h3 class="text-xl font-semibold text-ink">
+            The SkillBridge way
+          </h3>
+        </div>
+
+        <ul class="space-y-6">
+          @for (a of after; track a; let i = $index) {
+            <li reveal [revealDelay]="i * 80"
+                class="flex items-start gap-4 text-[16px] font-medium leading-7 text-ink">
+              <span class="mt-1 text-[#83BCE9]">✳</span>
+              {{ a }}
+            </li>
+          }
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ============ PLATFORM OVERVIEW ============ -->
+
+<section class="overflow-hidden bg-[#F4F5F2] py-16 md:py-24">
+
+  <div class="container-x">
+
+    <!-- BENTO GRID -->
+    <div class="grid grid-cols-1 gap-3 md:grid-cols-12">
+
+      <!-- TOP LEFT: STUDENT VOICES -->
+      <div reveal
+           class="flex min-h-[250px] flex-col justify-between rounded-xl bg-white p-6 md:col-span-3">
+
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[2px] text-[#83BCE9]">
+            Student voices
+          </span>
+
+          <h2 class="mt-4 font-oswald text-2xl font-medium leading-tight text-ink">
+            Real experiences.
+            <br>
+            Creative projects.
+            <br>
+            New opportunities.
+          </h2>
+        </div>
+
+        <div>
+          <p class="mb-3 text-[10px] font-bold uppercase tracking-widest text-[#E5AE35]">
+            Excellence starts here
+          </p>
+
+          <div class="flex gap-2">
+            @for (n of [1, 2, 3, 4, 5]; track n) {
+              <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#FCE6D4] text-xs text-[#D97828]">
+                ★
+              </span>
+            }
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TOP CENTER: PROJECT IMAGE -->
+      <div reveal [revealDelay]="100"
+           class="relative min-h-[250px] overflow-hidden rounded-xl bg-[#E5E8E5] md:col-span-4">
+
+        <img src="/images/student-team.jpg"
+             alt="Students collaborating on a project"
+             class="absolute inset-0 h-full w-full object-cover">
+
+      </div>
+
+      <!-- TOP RIGHT: INTRODUCTION -->
+      <div reveal [revealDelay]="150"
+           class="flex min-h-[250px] flex-col justify-center rounded-xl bg-white p-7 md:col-span-5">
+
+        <div class="mb-8 flex justify-between">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F4F5F2] text-ink">
+            <i class="fa-solid fa-lightbulb"></i>
+          </span>
+
+          <div class="flex gap-2">
+            <button class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F4F5F2]">
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F4F5F2]">
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <h3 class="font-oswald text-2xl font-medium text-ink">
+          Projects worth discovering.
+        </h3>
+
+        <p class="mt-3 max-w-[300px] text-sm leading-6 text-body">
+          Explore innovative projects created by talented students
+          and discover their potential.
+        </p>
+
+      </div>
+
+      
+<!-- MIDDLE LEFT: PROJECT CTA -->
+<div reveal
+     class="relative flex min-h-[220px] flex-col items-center overflow-hidden rounded-xl bg-[#FFCB4D] px-5 pt-5 text-center md:col-span-6">
+
+  <h3 class="font-oswald text-[19px] font-medium text-[#20242A]">
+    Have a project to share?
+  </h3>
+
+  <a routerLink="/register"
+     class="mt-7 inline-flex items-center rounded-lg border border-[#D99C0D] bg-[#F2B51E] px-5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#E5A710]">
+    Publish your project
+    <i class="fa-solid fa-arrow-right ml-2"></i>
+  </a>
+
+  <p class="mt-2 text-[12px] text-[#80652D]">
+    Give your academic work the visibility it deserves.
+  </p>
+
+  <!-- Overlapping student photos -->
+  <div class="absolute -bottom-7 left-1/2 flex -translate-x-1/2 items-end justify-center">
+
+    <img src="/images/student-1.jpg"
+         alt="Student"
+         class="h-[95px] w-[76px] rotate-[-15deg] rounded-lg border-[3px] border-white object-cover shadow-md">
+
+    <img src="/images/student-2.jpg"
+         alt="Student"
+         class="h-[105px] w-[76px] rotate-[-7deg] rounded-lg border-[3px] border-white object-cover shadow-md">
+
+    <img src="/images/student-3.jpg"
+         alt="Student"
+         class="h-[105px] w-[76px] rotate-[7deg] rounded-lg border-[3px] border-white object-cover shadow-md">
+
+    <img src="/images/student-4.jpg"
+         alt="Student"
+         class="h-[95px] w-[76px] rotate-[15deg] rounded-lg border-[3px] border-white object-cover shadow-md">
+
+  </div>
+
+</div>
+
+
+<!-- MIDDLE RIGHT: SKILLBRIDGE ADVANTAGE -->
+<div reveal [revealDelay]="150"
+     class="flex min-h-[220px] flex-col items-center rounded-xl bg-white px-5 py-5 text-center md:col-span-6">
+
+  <h3 class="font-oswald text-[19px] font-medium text-[#20242A]">
+    Discover the SkillBridge advantage
+  </h3>
+
+  <p class="mt-1 max-w-[290px] text-[12px] leading-[17px] text-[#858585]">
+    A platform designed to make project
+    <br>
+    discovery and collaboration easier.
+  </p>
+
+  <!-- Statistics -->
+  <div class="mt-7 grid w-full grid-cols-3 items-center gap-2">
+
+    <!-- STAT 1 -->
+    <div class="flex flex-col items-center">
+      <div class="flex h-[62px] w-[62px] items-center justify-center rounded-full border-[3px] border-[#F5B900]">
+        <span class="font-oswald text-sm font-medium text-[#292929]">
+          100%
+        </span>
+      </div>
+
+      <p class="mt-2 text-[9px] font-bold uppercase leading-[11px] tracking-[1.5px] text-[#555]">
+        Project<br>visibility
+      </p>
+    </div>
+
+    <!-- STAT 2 -->
+    <div class="flex flex-col items-center">
+      <div class="flex h-[86px] w-[86px] items-center justify-center rounded-full border-[4px] border-[#F5B900]">
+        <span class="font-oswald text-lg font-medium text-[#292929]">
+          100%
+        </span>
+      </div>
+
+      <p class="mt-2 text-[9px] font-bold uppercase leading-[11px] tracking-[1.5px] text-[#555]">
+        Direct access
+      </p>
+    </div>
+
+    <!-- STAT 3 -->
+    <div class="flex flex-col items-center">
+      <div class="flex h-[62px] w-[62px] items-center justify-center rounded-full border-[3px] border-[#F5B900]">
+        <span class="font-oswald text-sm font-medium text-[#292929]">
+          100%
+        </span>
+      </div>
+
+      <p class="mt-2 text-[9px] font-bold uppercase leading-[11px] tracking-[1.5px] text-[#555]">
+        Easy<br>discovery
+      </p>
+    </div>
+
+  </div>
+
+</div>
+
+
+      <!-- BOTTOM LEFT: RECENT PROJECTS -->
+      <div reveal
+           class="min-h-[230px] rounded-xl bg-white p-6 md:col-span-3">
+
+        <h3 class="font-oswald text-xl font-medium text-ink">
+          Recently published
+        </h3>
+
+        <p class="mt-2 text-xs leading-5 text-body">
+          Discover what students are building.
+        </p>
+
+        <div class="mt-5 overflow-hidden rounded-lg">
+          <img src="/images/recent-projects.jpg"
+               alt="Recently published student projects"
+               class="h-28 w-full object-cover transition duration-500 hover:scale-105">
+        </div>
+
+      </div>
+
+      
+<!-- BOTTOM CENTER: DISCIPLINES -->
+<div reveal [revealDelay]="100"
+     class="flex min-h-[230px] flex-col rounded-xl bg-white p-4 text-center md:col-span-6">
+
+  <h3 class="mb-4 font-oswald text-xl font-medium text-ink">
+    Explore projects across disciplines.
+  </h3>
+
+  <!-- Scrolling topics frame -->
+  <div class="topics-window">
+
+    <div class="topics-track">
+
+      @for (t of topics; track t) {
+        <div class="topic-row">
+          <span class="topic-dot"></span>
+          <span>{{ t }}</span>
+          <span class="topic-dot"></span>
+        </div>
+      }
+
+      <!-- Duplicate for infinite scrolling -->
+      @for (t of topics; track $index) {
+        <div class="topic-row" aria-hidden="true">
+          <span class="topic-dot"></span>
+          <span>{{ t }}</span>
+          <span class="topic-dot"></span>
+        </div>
+      }
+
+    </div>
+
+  </div>
+
+</div>
+
+      <!-- BOTTOM RIGHT: COLLABORATION IMAGE -->
+      <div reveal [revealDelay]="200"
+           class="relative min-h-[230px] overflow-hidden rounded-xl bg-[#E5E8E5] md:col-span-3">
+
+        <img src="/images/student-collaboration.jpg"
+             alt="Students discussing a project"
+             class="absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105">
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ============ SERVICES ============ -->
+
+<section id="service" class="py-24 md:py-32">
+
+  <div class="container-x">
+
+    <div class="grid gap-12 lg:grid-cols-[0.85fr_1.5fr]">
+
+      <!-- Left introduction -->
+      <div class="lg:sticky lg:top-32 lg:self-start">
+
+        <span class="pre-title section-label">
+          What we do
+        </span>
+
+        <h2 class="mt-5 font-oswald text-[clamp(2.8rem,5vw,5rem)] font-medium leading-[1.05] tracking-[-0.04em] text-ink">
+          Services built to drive
+          <span class="text-[#83BCE9]">impact.</span>
+        </h2>
+
+        <p class="mt-6 max-w-[350px] leading-7 text-body">
+          From discovering talent to showcasing ideas,
+          we help create meaningful connections.
+        </p>
+
+        <a routerLink="/register"
+           class="mt-8 inline-flex items-center gap-3 font-semibold text-ink transition hover:text-[#83BCE9]">
+          Get started
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+      </div>
+
+      <!-- Right numbered services -->
+      <div class="border-t border-ink/15">
+
+        @for (s of services; track s.n; let i = $index) {
+
+          <article reveal [revealDelay]="i * 100"
+                   class="group grid gap-4 border-b border-ink/15 py-9 transition md:grid-cols-[75px_1fr] md:gap-8">
+
+            <span class="font-oswald text-3xl font-medium text-[#83BCE9] transition group-hover:translate-x-1">
+              {{ s.n }}
+            </span>
+
+            <div>
+
+              <div class="flex items-center justify-between gap-4">
+                <h3 class="font-oswald text-2xl font-medium tracking-[-0.02em] text-ink md:text-3xl">
+                  {{ s.title }}
+                </h3>
+
+                <i class="fa-solid fa-arrow-up-right-from-square text-sm text-ink/30 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#83BCE9]"></i>
+              </div>
+
+              <p class="mt-4 max-w-[550px] leading-7 text-body">
+                {{ s.text }}
+              </p>
+
+              <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+                @for (t of s.tags; track t) {
+                  <span class="text-xs font-semibold uppercase tracking-wider text-ink/45">
+                    {{ t }}
+                  </span>
+                }
+              </div>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ============ PROCESS — ROTATING WHEEL ============ -->
+
+<section #process class="relative mt-[20px]" [style.height]="processHeight">
+
+  <div class="process-scale sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden bg-[#F4F5F2] pt-[84px]">
+
+    <div class="container-x text-center">
+
+      <span class="pre-title section-label">How it works</span>
+
+      <h2 class="mx-auto mt-4 max-w-[850px] font-oswald text-[34px] font-medium leading-[1.1] tracking-[-0.03em] text-ink md:text-[42px] lg:text-[48px]">
+        Where student talent
+        <span class="text-[#83BCE9]">meets</span>
+        business needs.
+      </h2>
+
+    </div>
+
+    <div class="relative mt-6 h-[380px] w-full max-w-[1200px] overflow-hidden [--R:250px] md:h-[390px] md:[--R:380px] lg:h-[400px] lg:[--R:520px]">
+
+      <!-- Disc -->
+      <div class="absolute left-[calc(50%-var(--R))] top-[60px] h-[calc(var(--R)*2)] w-[calc(var(--R)*2)] rounded-full border-[8px] border-[#e8e6e4] bg-white/50">
+
+        @for (s of steps; track s.title; let i = $index) {
+          <div class="absolute inset-0 rounded-full transition-opacity duration-700"
+               [style.opacity]="active() === i ? 1 : 0"
+               [style.background]="'linear-gradient(180deg, ' + s.tint + ' 0%, rgba(255,255,255,0) 72%)'">
+          </div>
+        }
+
+      </div>
+
+      <!-- Step content -->
+      <div class="absolute left-1/2 top-[155px] grid w-[min(88vw,380px)] -translate-x-1/2">
+
+        @for (s of steps; track s.title; let i = $index) {
+
+          <div class="col-start-1 row-start-1 text-center transition-all duration-500"
+               [class]="active() === i ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'">
+
+            <h3 class="text-[24px] font-semibold tracking-[-0.03em] text-ink md:text-[28px]">
+              {{ s.title }}
+            </h3>
+
+            <p class="mx-auto mt-3 max-w-[300px] text-[16px] leading-[1.5] text-body">
+              {{ s.text }}
+            </p>
+
+            <div class="mt-5 hidden border-y border-dashed border-ink/20 py-3 sm:block">
+              <span class="pre-title text-ink/60">
+                {{ s.tags.join(' • ') }}
+              </span>
+            </div>
+
+            <a routerLink="/register"
+               class="btn btn-accent mt-5"
+               [attr.tabindex]="active() === i ? 0 : -1">
+              {{ s.cta }}
+            </a>
+
+          </div>
+
+        }
+
+      </div>
+
+      <!-- Rotating wheel -->
+      <div class="pointer-events-none absolute left-[calc(50%-var(--R))] top-[60px] h-[calc(var(--R)*2)] w-[calc(var(--R)*2)] transition-transform duration-200 ease-out"
+           [style.transform]="'rotate(' + wheelDeg() + 'deg)'">
+
+        @for (s of steps; track s.title; let i = $index) {
+
+          <div class="absolute left-1/2 top-1/2 h-0 w-0"
+               [style.transform]="'rotate(' + i * stepAngle + 'deg)'">
+
+            <div class="absolute left-0 top-0"
+                 style="transform: translate(-50%, calc(-50% - var(--R) + 4px))">
+
+              <span class="pre-title absolute -top-6 left-1/2 -translate-x-1/2 text-ink/60"
+                    [style.opacity]="labelOpacity(i)">
+                Step
+              </span>
+
+              <div class="grid place-items-center rounded-xl border text-[15px] font-semibold transition-all duration-300"
+                   [class]="active() === i
+                     ? 'h-11 w-11 border-[#83BCE9] bg-[#83BCE9] text-white shadow-lg'
+                     : 'h-9 w-9 border-ink/10 bg-white text-ink/60 shadow-sm'">
+                0{{ i + 1 }}
+              </div>
+
+            </div>
+          </div>
+
+        }
+
+      </div>
+
+      <div class="fade-bottom pointer-events-none absolute inset-x-0 bottom-0 h-20"></div>
+
+    </div>
+
+    <!-- Counter -->
+    <div class="mt-3 flex flex-col items-center gap-3">
+
+      <p class="text-[13px] font-semibold tracking-[0.15em] text-ink/60">
+        0{{ active() + 1 }}/0{{ steps.length }}
+      </p>
+
+      <div class="flex items-center gap-2">
+        @for (s of steps; track s.title; let i = $index) {
+          <button type="button"
+                  (click)="goTo(i)"
+                  [attr.aria-label]="'Go to step ' + (i + 1)"
+                  class="h-2 rounded-full transition-all duration-300"
+                  [class]="active() === i ? 'w-6 bg-[#83BCE9]' : 'w-2 bg-ink/15 hover:bg-ink/30'">
+          </button>
+        }
+      </div>
+
+      <p class="text-[12px] text-ink/40 transition-opacity duration-300"
+         [style.opacity]="progress() < 0.3 ? 1 : 0">
+        Scroll to explore the steps
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ============ PRICING ============ -->
+
+<section class="py-24 md:py-32">
+
+  <div class="container-x">
+
+    <div class="mb-16 max-w-[700px]">
+
+      <span reveal class="pre-title section-label">
+        Simple pricing
+      </span>
+
+      <h2 reveal [revealDelay]="100"
+          class="mt-5 font-oswald text-[clamp(2.8rem,6vw,5rem)] font-medium leading-[1.05] tracking-[-0.04em] text-ink">
+        Choose your
+        <span class="text-[#83BCE9]">way forward.</span>
+      </h2>
+
+      <p reveal [revealDelay]="200"
+         class="mt-5 max-w-[500px] leading-7 text-body">
+        Whether you're a student with an idea or a business
+        looking for fresh talent, there's a place for you.
+      </p>
+
+    </div>
+
+    <div class="grid gap-12 border-y border-ink/15 py-12 md:grid-cols-2 md:gap-16">
+
+      <!-- Student plan -->
+      <div reveal>
+
+        <div class="flex items-center justify-between gap-4">
+          <p class="text-sm font-bold uppercase tracking-[2px] text-body">
+            For students
+          </p>
+          <span class="rounded-full bg-[#F4F5F2] px-4 py-2 text-xs font-semibold text-ink">
+            Start free
+          </span>
+        </div>
+
+        <p class="mt-8 font-oswald text-[60px] font-medium leading-none tracking-[-0.04em] text-ink">
+          Free
+        </p>
+
+        <p class="mt-3 text-sm text-body">
+          Up to 3 projects
+        </p>
+
+        <p class="mt-6 max-w-[350px] leading-7 text-body">
+          Get started and showcase your talent to a wider audience.
+        </p>
+
+        <ul class="mt-8 space-y-4">
+          @for (f of studentFeatures; track f) {
+            <li class="flex items-start gap-3 text-[15px] text-ink">
+              <span class="text-[#83BCE9]">✓</span>
+              {{ f }}
+            </li>
+          }
+        </ul>
+
+        <a routerLink="/register"
+           class="mt-10 inline-flex items-center gap-3 border-b-2 border-[#83BCE9] pb-2 font-semibold text-ink transition hover:gap-5">
+          Join as a student
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+      </div>
+
+      <!-- Business plan -->
+      <div reveal [revealDelay]="150"
+           class="border-t border-ink/15 pt-10 md:border-l md:border-t-0 md:pl-12 md:pt-0">
+
+        <div class="flex items-center justify-between gap-4">
+          <p class="text-sm font-bold uppercase tracking-[2px] text-body">
+            For businesses
+          </p>
+          <span class="rounded-full bg-[#F6D879]/50 px-4 py-2 text-xs font-semibold text-ink">
+            Professional
+          </span>
+        </div>
+
+        <p class="mt-8 font-oswald text-[60px] font-medium leading-none tracking-[-0.04em] text-ink">
+          20%
+          <span class="text-xl font-normal text-body">/ project</span>
+        </p>
+
+        <p class="mt-6 max-w-[350px] leading-7 text-body">
+          Find innovative ideas, discover talented creators
+          and connect with future collaborators.
+        </p>
+
+        <ul class="mt-8 space-y-4">
+          @for (f of businessFeatures; track f) {
+            <li class="flex items-start gap-3 text-[15px] text-ink">
+              <span class="text-[#83BCE9]">✓</span>
+              {{ f }}
+            </li>
+          }
+        </ul>
+
+        <a routerLink="/register"
+           class="mt-10 inline-flex items-center gap-3 border-b-2 border-[#F6D879] pb-2 font-semibold text-ink transition hover:gap-5">
+          Join as a business
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ============ TESTIMONIALS ============ -->
+
+<section class="overflow-hidden bg-[#172B4D] py-24 text-white md:py-28">
+
+  <div class="container-x">
+
+    <div class="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+
+      <div>
+        <span reveal class="text-xs font-bold uppercase tracking-[3px] text-[#83BCE9]">
+          Testimonials
+        </span>
+
+        <h2 reveal [revealDelay]="100"
+            class="mt-5 max-w-[650px] font-oswald text-[clamp(2.8rem,5vw,5rem)] font-medium leading-[1.05] tracking-[-0.04em] text-white">
+          Real voices.
+          <span class="text-[#83BCE9]">Real experiences.</span>
+        </h2>
+      </div>
+
+      <p class="max-w-[300px] text-sm leading-7 text-white/60">
+        A few words from the people who are part of the SkillBridge journey.
+      </p>
+
+    </div>
+
+    <!-- Moving gallery -->
+    <div class="overflow-hidden">
+      <div class="flex w-max animate-testimonial-gallery">
+
+        @for (t of testimonials; track t.name) {
+
+          <article class="w-[85vw] max-w-[420px] shrink-0 px-5 md:w-[420px]">
+
+            <div class="flex min-h-[280px] flex-col justify-between border-l border-white/20 pl-7 py-5 md:pl-9">
+
+              <div>
+                <span class="font-oswald text-6xl leading-none text-[#83BCE9]">“</span>
+
+                <blockquote class="mt-4 font-nunito text-lg leading-8 text-white/90">
+                  {{ t.quote }}
+                </blockquote>
+              </div>
+
+              <div class="mt-8">
+                <p class="font-semibold text-white">
+                  {{ t.name }}
+                </p>
+
+                <p class="mt-1 text-sm text-white/50">
+                  {{ t.role }}
+                </p>
+              </div>
+
+            </div>
+
+          </article>
+
+        }
+
+        <!-- Duplicate for seamless animation -->
+        @for (t of testimonials; track t.name + '-duplicate') {
+
+          <article aria-hidden="true"
+                   class="w-[85vw] max-w-[420px] shrink-0 px-5 md:w-[420px]">
+
+            <div class="flex min-h-[280px] flex-col justify-between border-l border-white/20 pl-7 py-5 md:pl-9">
+
+              <div>
+                <span class="font-oswald text-6xl leading-none text-[#83BCE9]">“</span>
+
+                <blockquote class="mt-4 font-nunito text-lg leading-8 text-white/90">
+                  {{ t.quote }}
+                </blockquote>
+              </div>
+
+              <div class="mt-8">
+                <p class="font-semibold text-white">
+                  {{ t.name }}
+                </p>
+
+                <p class="mt-1 text-sm text-white/50">
+                  {{ t.role }}
+                </p>
+              </div>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+    </div>
+
+    <div class="mt-10 flex items-center justify-between border-t border-white/15 pt-6">
+      <span class="text-xs uppercase tracking-[2px] text-white/50">
+        The SkillBridge experience
+      </span>
+
+      <span class="text-sm text-white/60">
+        People. Projects. Opportunities.
+      </span>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ============ FAQ ============ -->
+
+<section class="py-24 md:py-32">
+
+  <div class="container-x">
+
+    <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+
+      <!-- FAQ heading -->
+      <div>
+
+        <span reveal class="pre-title section-label">
+          Got questions?
+        </span>
+
+        <h2 reveal [revealDelay]="100"
+            class="mt-5 font-oswald text-[clamp(2.8rem,5vw,5rem)] font-medium leading-[1.05] tracking-[-0.04em] text-ink">
+          We've got
+          <span class="text-[#83BCE9]">answers.</span>
+        </h2>
+
+        <p reveal [revealDelay]="200"
+           class="mt-6 max-w-[350px] leading-7 text-body">
+          Everything you need to know about discovering projects
+          and joining the SkillBridge community.
+        </p>
+
+      </div>
+
+      <!-- FAQ list -->
+      <div class="border-t border-ink/15">
+
+        @for (f of faqs; track f.q; let i = $index) {
+
+          <div reveal [revealDelay]="i * 80"
+               class="border-b border-ink/15">
+
+            <button type="button"
+                    (click)="toggleFaq(i)"
+                    [attr.aria-expanded]="openFaq() === i"
+                    class="flex w-full items-center justify-between gap-5 py-7 text-left">
+
+              <span class="text-[17px] font-semibold text-ink md:text-lg">
+                <span class="mr-3 font-oswald text-[#83BCE9]">
+                  0{{ i + 1 }}
+                </span>
+                {{ f.q }}
+              </span>
+
+              <span class="grid size-9 shrink-0 place-items-center rounded-full border border-ink/15 text-xl text-ink transition duration-300"
+                    [class]="openFaq() === i ? 'rotate-45 bg-[#83BCE9] border-[#83BCE9]' : ''">
+                +
+              </span>
+
+            </button>
+
+            <div class="grid transition-[grid-template-rows] duration-300 ease-out"
+                 [class]="openFaq() === i ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'">
+
+              <div class="overflow-hidden">
+
+                <p class="max-w-[600px] pb-7 pl-9 text-[15px] leading-7 text-body">
+                  {{ f.a }}
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

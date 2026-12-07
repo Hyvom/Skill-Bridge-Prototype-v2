@@ -1,0 +1,331 @@
+
+<main class="overflow-hidden bg-[#F8F8F6] text-[#172B4D]">
+
+  <!-- HERO -->
+  <section class="relative px-5 pb-20 pt-36 md:pt-44">
+    <div class="container-x relative">
+
+      <div class="absolute right-[5%] top-0 hidden h-40 w-40 rounded-full border border-[#83BCE9]/40 lg:block">
+        <div class="absolute -right-3 top-8 h-8 w-8 rounded-full bg-[#F6D879]"></div>
+        <div class="absolute -bottom-3 left-8 h-5 w-5 rounded-full bg-[#83BCE9]"></div>
+      </div>
+
+      <p class="mb-8 flex items-center gap-3 text-xs font-bold uppercase tracking-[3px] text-body">
+        <span class="h-px w-10 bg-[#F6D879]"></span>
+        Let's connect · SkillBridge
+      </p>
+
+      <div class="grid gap-10 lg:grid-cols-[1.5fr_0.5fr] lg:items-end">
+
+        <h1 class="font-oswald text-[clamp(4.5rem,11vw,9rem)] font-semibold leading-[0.83] tracking-[-0.06em]">
+          Have an
+          <span class="block pl-[12%] text-[#83BCE9]">idea?</span>
+          <span class="block">Let's talk<span class="text-[#F6D879]">.</span></span>
+        </h1>
+
+        <div class="max-w-[280px] pb-2 lg:justify-self-end">
+          <div class="mb-6 grid h-14 w-14 place-items-center rounded-2xl bg-[#F6D879] text-2xl">
+            <i class="fa-regular fa-paper-plane"></i>
+          </div>
+          <p class="text-lg leading-8 text-body">
+            Every great opportunity starts with a conversation. Tell us what you're thinking.
+          </p>
+          <p class="mt-5 text-xs font-bold uppercase tracking-[2px] text-[#83BCE9]">
+            Good things start here ✳
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CONTACT SECTION -->
+  <section class="px-5 pb-28">
+    <div class="container-x">
+
+      <div class="grid gap-5 lg:grid-cols-12">
+
+        <!-- CONTACT DETAILS -->
+        <div class="relative overflow-hidden rounded-[30px] bg-[#172B4D] p-8 text-white md:p-12 lg:col-span-5">
+
+          <div class="absolute -right-20 -top-16 h-72 w-72 rounded-full border border-white/10"></div>
+          <div class="absolute -right-5 -top-1 h-44 w-44 rounded-full border border-white/10"></div>
+          <div class="absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-[#83BCE9]/20 blur-3xl"></div>
+
+          <div class="relative flex min-h-[550px] flex-col justify-between">
+
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[3px] text-[#83BCE9]">
+                Get in touch
+              </p>
+
+              <h2 class="mt-8 max-w-xs font-oswald text-5xl font-semibold leading-[1.05] md:text-6xl">
+                Let's build connections that matter.
+              </h2>
+
+              <p class="mt-6 max-w-xs text-sm leading-7 text-white/60">
+                Questions, collaborations or exciting ideas? Our team is ready to hear from you.
+              </p>
+            </div>
+
+            <div class="mt-16 space-y-8">
+
+              <div class="flex items-center gap-5">
+                <div class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white/10 text-xl text-[#83BCE9]">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-widest text-white/40">Phone</p>
+                  <p class="mt-2 font-semibold">+216 XX XXX XXX</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-5">
+                <div class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white/10 text-xl text-[#83BCE9]">
+                  <i class="fa-regular fa-envelope"></i>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-widest text-white/40">Email</p>
+                  <p class="mt-2 font-semibold">hello@skillbridge.tn</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-5">
+                <div class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white/10 text-xl text-[#83BCE9]">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-widest text-white/40">Location</p>
+                  <p class="mt-2 font-semibold">Tunisia</p>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="mt-12 border-t border-white/15 pt-6">
+              <p class="font-hand text-2xl text-[#F6D879]">
+                Your next connection starts with hello.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- FORM -->
+        <div class="relative rounded-[30px] border border-[#172B4D]/10 bg-white p-7 shadow-[0_20px_70px_rgba(23,43,77,0.06)] md:p-12 lg:col-span-7">
+
+          <div class="mb-12 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[3px] text-[#83BCE9]">
+                Send a message / 01
+              </p>
+              <h2 class="mt-5 font-oswald text-4xl font-semibold md:text-5xl">
+                Tell us your idea.
+              </h2>
+              <p class="mt-4 max-w-md text-sm leading-7 text-body">
+                Fill out the form and let us know how we can help you.
+              </p>
+            </div>
+
+            <span class="hidden text-6xl text-[#F6D879] sm:block">✳</span>
+          </div>
+
+          @if (!submitted) {
+            <form (ngSubmit)="onSubmit()" class="space-y-8">
+
+              <div class="grid gap-7 sm:grid-cols-2">
+
+                <div>
+                  <label class="mb-3 block text-xs font-bold uppercase tracking-widest text-ink/60">
+                    Your name *
+                  </label>
+                  <input
+                    type="text"
+                    name="name"
+                    [(ngModel)]="name"
+                    required
+                    placeholder="Enter your name"
+                    class="w-full border-b border-ink/20 bg-transparent px-0 py-4 text-sm outline-none transition placeholder:text-ink/30 focus:border-[#83BCE9] focus:ring-0"
+                  />
+                </div>
+
+                <div>
+                  <label class="mb-3 block text-xs font-bold uppercase tracking-widest text-ink/60">
+                    Your email *
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    [(ngModel)]="email"
+                    required
+                    placeholder="Enter your email"
+                    class="w-full border-b border-ink/20 bg-transparent px-0 py-4 text-sm outline-none transition placeholder:text-ink/30 focus:border-[#83BCE9] focus:ring-0"
+                  />
+                </div>
+
+              </div>
+
+              <div>
+                <label class="mb-3 block text-xs font-bold uppercase tracking-widest text-ink/60">
+                  What is this about?
+                </label>
+                <select
+                  name="subject"
+                  [(ngModel)]="subject"
+                  class="w-full border-b border-ink/20 bg-transparent px-0 py-4 text-sm outline-none transition focus:border-[#83BCE9]"
+                >
+                  <option value="">Select a subject</option>
+                  <option value="Student inquiry">Student inquiry</option>
+                  <option value="Business collaboration">Business collaboration</option>
+                  <option value="Project opportunity">Project opportunity</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="mb-3 block text-xs font-bold uppercase tracking-widest text-ink/60">
+                  Your message *
+                </label>
+                <textarea
+                  name="message"
+                  [(ngModel)]="message"
+                  required
+                  rows="4"
+                  placeholder="Write your message here..."
+                  class="w-full resize-none border-b border-ink/20 bg-transparent px-0 py-4 text-sm leading-7 outline-none transition placeholder:text-ink/30 focus:border-[#83BCE9]"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-col justify-between gap-5 border-t border-ink/10 pt-7 sm:flex-row sm:items-center">
+                <p class="max-w-[230px] text-xs leading-6 text-body">
+                  We look forward to hearing from you and exploring new possibilities.
+                </p>
+
+                <button
+                  type="submit"
+                  class="group inline-flex items-center justify-center gap-5 rounded-full bg-[#F6D879] px-8 py-4 font-bold text-[#172B4D] transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                >
+                  Send your message
+                  <span class="text-xl transition-transform group-hover:translate-x-2">→</span>
+                </button>
+              </div>
+
+            </form>
+          } @else {
+            <div class="flex min-h-[400px] flex-col items-center justify-center text-center">
+              <div class="grid h-20 w-20 place-items-center rounded-full bg-[#EAF5ED] text-3xl text-green-700">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <h3 class="mt-7 font-oswald text-4xl font-semibold">Message received!</h3>
+              <p class="mt-4 max-w-sm text-sm leading-7 text-body">
+                Thank you for reaching out. Your message has been captured in this demo.
+              </p>
+            </div>
+          }
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FAQ -->
+  <section class="bg-[#F0F4F6] px-5 py-24 md:py-32">
+    <div class="container-x">
+
+      <div class="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[3px] text-[#83BCE9]">
+            Need to know / 02
+          </p>
+
+          <h2 class="mt-6 font-oswald text-5xl font-semibold leading-[1.05] md:text-7xl">
+            Before we
+            <span class="text-[#83BCE9]">connect.</span>
+          </h2>
+
+          <p class="mt-7 max-w-xs text-sm leading-7 text-body">
+            A few answers to help you understand how SkillBridge works.
+          </p>
+
+          <div class="mt-10 flex items-center gap-4">
+            <div class="h-px w-12 bg-[#F6D879]"></div>
+            <span class="font-hand text-2xl">Curiosity is welcome!</span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          @for (faq of faqs; track faq.question; let i = $index) {
+            <div class="border-b border-ink/15">
+
+              <button
+                type="button"
+                (click)="toggleFaq(i)"
+                [attr.aria-expanded]="activeFaq === i"
+                class="flex w-full items-center justify-between gap-5 py-7 text-left"
+              >
+                <span class="flex items-start gap-5">
+                  <span class="font-oswald text-lg text-[#83BCE9]">0{{ i + 1 }}</span>
+                  <span class="text-base font-semibold md:text-lg">{{ faq.question }}</span>
+                </span>
+
+                <span
+                  class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/15 text-xl transition duration-300"
+                  [class.rotate-45]="activeFaq === i"
+                  [class.bg-[#F6D879]]="activeFaq === i"
+                >+</span>
+              </button>
+
+              @if (activeFaq === i) {
+                <p class="max-w-xl pb-7 pl-10 text-sm leading-7 text-body">
+                  {{ faq.answer }}
+                </p>
+              }
+
+            </div>
+          }
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FINAL CTA -->
+  <section class="px-5 py-24">
+    <div class="container-x">
+
+      <div class="relative overflow-hidden rounded-[32px] bg-[#83BCE9] px-8 py-14 md:px-16 md:py-20">
+
+        <div class="absolute -right-16 -top-20 h-72 w-72 rounded-full border-[35px] border-white/15"></div>
+        <div class="absolute bottom-[-100px] right-[28%] h-64 w-64 rounded-full bg-white/15 blur-2xl"></div>
+
+        <div class="relative flex flex-col justify-between gap-10 md:flex-row md:items-end">
+
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-[3px] text-ink/60">
+              Your next opportunity
+            </p>
+
+            <h2 class="mt-6 font-oswald text-5xl font-semibold leading-[1.05] md:text-7xl">
+              Don't just imagine it. Make it happen.
+            </h2>
+          </div>
+
+          <a
+            routerLink="/register"
+            class="group inline-flex shrink-0 items-center justify-center gap-5 rounded-full bg-[#172B4D] px-8 py-5 font-semibold text-white transition hover:-translate-y-1 hover:shadow-xl"
+          >
+            Join SkillBridge
+            <span class="text-xl transition-transform group-hover:translate-x-2">→</span>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>

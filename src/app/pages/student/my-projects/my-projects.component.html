@@ -1,0 +1,88 @@
+<div class="projects-container">
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <i class="ph ph-graduation-cap"></i>
+      <span>SkillBridge.TN</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-button"><i class="ph ph-bell"></i></button>
+      <button class="icon-button"><i class="ph ph-moon"></i></button>
+      <button class="icon-button"><i class="ph ph-user"></i></button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-content">
+      <div class="nav-item" (click)="navigateToHome()"><i class="ph ph-house"></i></div>
+      <div class="nav-item active" (click)="navigateToProjects()"><i class="ph ph-folder"></i></div>
+      <div class="nav-item" (click)="navigateToRequests()"><i class="ph ph-clipboard-text"></i></div>
+      <div class="nav-item" (click)="navigateToMessages()"><i class="ph ph-chats"></i></div>
+      <div class="nav-item" (click)="navigateToCalendar()"><i class="ph ph-calendar-dots"></i></div>
+      <div class="nav-item" (click)="navigateToOrders()"><i class="ph ph-shopping-bag"></i></div>
+      <div class="nav-item" (click)="navigateToEarnings()"><i class="ph ph-chart-bar"></i></div>
+      <div class="nav-divider"></div>
+      <div class="nav-item" (click)="navigateToSettings()"><i class="ph ph-gear"></i></div>
+      <div class="nav-item" (click)="logout()"><i class="ph ph-sign-out"></i></div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="page-title">
+        <h1>My Projects <span class="count">({{ getTotalProjects() }})</span></h1>
+      </div>
+      <button class="add-project-button" (click)="onAddNewProject()">
+        <i class="ph ph-plus"></i>
+        <span>Add New Project</span>
+      </button>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="projects-grid">
+      <div class="project-card" *ngFor="let project of projects">
+        <!-- Project Image -->
+        <div class="project-image">
+          <img [src]="project.image" [alt]="project.name" (error)="$any($event.target).src='images/recent-projects.jpg'">
+          <div class="image-overlay"></div>
+        </div>
+
+        <!-- Project Info -->
+        <div class="project-info">
+          <div class="project-header">
+            <h3 class="project-name">{{ project.name }}</h3>
+            <div class="project-rating">
+              <i
+                class="ph"
+                [ngClass]="isStarFilled(i, project.rating) ? 'ph-star-fill' : 'ph-star'"
+                *ngFor="let i of getStars(project.rating)">
+              </i>
+            </div>
+          </div>
+
+          <div class="project-footer">
+            <div class="project-price-status">
+              <span class="project-price">{{ project.price }}</span>
+              <span class="project-status" [class.sold]="project.status === 'Sold'">
+                {{ project.status }}
+              </span>
+            </div>
+
+            <div class="project-actions">
+              <button class="action-button view-button" (click)="onViewProject(project)">
+                View
+              </button>
+              <button class="action-button edit-button" (click)="onEditProject(project)">
+                <i class="ph ph-pencil-simple"></i>
+                Edit
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

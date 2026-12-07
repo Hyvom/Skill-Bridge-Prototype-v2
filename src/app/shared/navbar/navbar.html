@@ -1,0 +1,129 @@
+
+<header
+  class="fixed inset-x-0 top-4 z-50 px-4 transition-all duration-300 ease-in-out"
+  [style.transform]="isNavbarVisible ? 'translateY(0)' : 'translateY(-150%)'"
+  [style.opacity]="isNavbarVisible ? '1' : '0'"
+  [style.pointer-events]="isNavbarVisible ? 'auto' : 'none'"
+>
+
+  <!-- LEFT DECORATION -->
+  <div class="pointer-events-none absolute -left-12 top-1 -z-10 hidden md:block">
+    <div class="relative h-28 w-36">
+      <div class="absolute left-0 top-3 h-24 w-24 rounded-full bg-[#83BCE9]/20 blur-[2px]"></div>
+      <div class="absolute left-16 top-0 h-9 w-9 rounded-full bg-[#F6D879]/70"></div>
+      <div class="absolute left-10 top-20 h-3 w-3 rounded-full bg-[#83BCE9]"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT DECORATION -->
+  <div class="pointer-events-none absolute -right-8 top-0 -z-10 hidden md:block">
+    <div class="relative h-28 w-36">
+      <div class="absolute right-8 top-2 h-20 w-20 rounded-full border-2 border-[#83BCE9]/30"></div>
+      <div class="absolute right-0 top-12 h-12 w-12 rounded-full bg-[#F6D879]/50"></div>
+      <span class="absolute right-24 top-20 text-2xl text-[#83BCE9]">✳</span>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav
+    class="mx-auto flex max-w-[960px] items-center justify-between rounded-2xl border px-4 py-3 transition-all duration-500"
+    [class.bg-white/80]="!isScrolled"
+    [class.border-ink/10]="!isScrolled"
+    [class.shadow-sm]="!isScrolled"
+    [class.bg-white/60]="isScrolled"
+    [class.backdrop-blur-2xl]="isScrolled"
+    [class.border-white/40]="isScrolled"
+    [class.shadow-lg]="isScrolled"
+  >
+
+    <!-- LOGO -->
+    <a
+      routerLink="/"
+      class="flex items-center gap-2 text-[13px] font-medium tracking-[-0.03em] text-ink"
+      (click)="close()"
+    >
+      <span class="grid h-8 w-8 place-items-center rounded-lg bg-accent">
+        <svg viewBox="0 0 24 24" class="h-5 w-5 text-ink" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M3 17c3-7 15-7 18 0M3 17h18M8 17v-4M12 17v-5M16 17v-4" />
+        </svg>
+      </span>
+      SkillBridge
+    </a>
+
+    <!-- DESKTOP LINKS -->
+    <ul class="hidden items-center gap-8 md:flex">
+      @for (l of links; track l.path) {
+        <li>
+          <a
+            [routerLink]="l.path"
+            routerLinkActive="!text-[#2E5E97] !font-bold"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="text-[13px] font-medium text-body transition-all duration-300 hover:text-[#2E5E97]"
+          >
+            {{ l.label }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <!-- DESKTOP BUTTONS -->
+    <div class="hidden items-center gap-3 md:flex">
+      <a routerLink="/login" class="text-[13px] font-medium text-ink">
+        Log in
+      </a>
+      <a routerLink="/register" class="text-[13px] btn btn-accent !py-2">
+        Register
+      </a>
+    </div>
+
+    <!-- MOBILE TOGGLE -->
+    <button
+      type="button"
+      class="grid h-10 w-10 place-items-center rounded-lg border border-ink/10 md:hidden"
+      (click)="toggle()"
+      [attr.aria-expanded]="open()"
+      aria-label="Toggle menu"
+    >
+      <svg viewBox="0 0 24 24" class="h-5 w-5 text-ink" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        @if (open()) {
+          <path d="M6 6l12 12M18 6L6 18" />
+        } @else {
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        }
+      </svg>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  @if (open()) {
+    <div class="mx-auto mt-2 max-w-[960px] rounded-2xl border border-ink/10 bg-white p-4 shadow-lg md:hidden">
+      <ul class="flex flex-col gap-1">
+        @for (l of links; track l.path) {
+          <li>
+            <a
+  [routerLink]="l.path"
+  routerLinkActive="!text-[#2E5E97] !font-bold bg-[#2E5E97]/10"
+  [routerLinkActiveOptions]="{ exact: true }"
+  (click)="close()"
+  class="block rounded-lg px-3 py-3 text-[17px] font-medium text-ink transition-all duration-300 hover:bg-ivory"
+>
+  {{ l.label }}
+</a>
+          </li>
+        }
+      </ul>
+
+      <div class="mt-3 flex gap-3">
+        <a routerLink="/login" (click)="close()" class="btn btn-dark flex-1">
+          Log in
+        </a>
+        <a routerLink="/register" (click)="close()" class="btn btn-accent flex-1">
+          Register
+        </a>
+      </div>
+    </div>
+  }
+
+</header>

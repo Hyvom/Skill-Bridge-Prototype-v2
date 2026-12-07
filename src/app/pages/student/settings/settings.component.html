@@ -1,0 +1,147 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <i class="ph ph-graduation-cap"></i>
+      <span>SkillBridge.TN</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-button"><i class="ph ph-bell"></i></button>
+      <button class="icon-button"><i class="ph ph-moon"></i></button>
+      <button class="icon-button"><i class="ph ph-user"></i></button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-content">
+      <div class="nav-item" (click)="navigateToHome()"><i class="ph ph-house"></i></div>
+      <div class="nav-item" (click)="navigateToProjects()"><i class="ph ph-folder"></i></div>
+      <div class="nav-item" (click)="navigateToRequests()"><i class="ph ph-clipboard-text"></i></div>
+      <div class="nav-item" (click)="navigateToMessages()"><i class="ph ph-chats"></i></div>
+      <div class="nav-item" (click)="navigateToCalendar()"><i class="ph ph-calendar-dots"></i></div>
+      <div class="nav-item" (click)="navigateToOrders()"><i class="ph ph-shopping-bag"></i></div>
+      <div class="nav-item" (click)="navigateToEarnings()"><i class="ph ph-chart-bar"></i></div>
+      <div class="nav-divider"></div>
+      <div class="nav-item active" (click)="navigateToSettings()"><i class="ph ph-gear"></i></div>
+      <div class="nav-item" (click)="logout()"><i class="ph ph-sign-out"></i></div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="settings-content">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 class="page-title">Settings</h1>
+      </div>
+
+      <!-- Settings Grid -->
+      <div class="settings-grid">
+        <!-- Account Settings Card -->
+        <div class="card account-card">
+          <div class="card-header">
+            <h3>Account Settings</h3>
+          </div>
+
+          <div class="profile-section">
+            <div class="profile-photo">
+              <div class="photo-placeholder">
+                <i class="ph ph-user"></i>
+              </div>
+              <span class="photo-label">Profile photo</span>
+            </div>
+            <button class="change-photo-btn" (click)="changePhoto()">Change Photo</button>
+          </div>
+
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input 
+              type="text" 
+              id="fullName" 
+              [(ngModel)]="settings.fullName" 
+              class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input 
+              type="email" 
+              id="email" 
+              [(ngModel)]="settings.email" 
+              class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label for="bio">Bio</label>
+            <textarea 
+              id="bio" 
+              rows="4" 
+              [(ngModel)]="settings.bio" 
+              class="form-textarea"></textarea>
+          </div>
+        </div>
+
+        <!-- Preferences & Security Card -->
+        <div class="card preferences-card">
+          <div class="card-header">
+            <h3>Preferences</h3>
+          </div>
+
+          <div class="preference-item">
+            <div class="preference-label">Email Notifications</div>
+            <label class="toggle-switch">
+              <input 
+                type="checkbox" 
+                [(ngModel)]="settings.emailNotifications">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="preference-item">
+            <div class="preference-label">New Request Alerts</div>
+            <label class="toggle-switch">
+              <input 
+                type="checkbox" 
+                [(ngModel)]="settings.newRequestAlerts">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="preference-item">
+            <div class="preference-label">Marketing Updates</div>
+            <label class="toggle-switch">
+              <input 
+                type="checkbox" 
+                [(ngModel)]="settings.marketingUpdates">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="card-header">
+            <h3>Security</h3>
+          </div>
+
+          <div class="security-item" (click)="changePassword()">
+            <div class="security-label">Change Password</div>
+            <i class="ph ph-arrow-right"></i>
+          </div>
+
+          <div class="preference-item">
+            <div class="preference-label">Two-Factor Authentication</div>
+            <label class="toggle-switch">
+              <input 
+                type="checkbox" 
+                [(ngModel)]="settings.twoFactorAuth">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <button class="save-btn" (click)="saveChanges()">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

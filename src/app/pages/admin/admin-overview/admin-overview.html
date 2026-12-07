@@ -1,0 +1,146 @@
+<div>
+  <!-- header -->
+  <div class="adm-fade flex flex-wrap items-start justify-between gap-4">
+    <div>
+      <h1 class="text-[30px] font-bold leading-tight tracking-tight text-adm-ink md:text-[36px]">Analytics Overview</h1>
+      <p class="mt-2 text-[18px] text-adm-muted">Track your platform performance</p>
+    </div>
+    <div class="relative">
+      <button type="button" (click)="periodOpen.set(!periodOpen())"
+              class="flex items-center gap-3 rounded-2xl bg-adm-soft px-6 py-3.5 text-[17px] font-medium text-adm-ink transition hover:bg-adm-soft/70">
+        {{ periodLabel() }}
+        <svg viewBox="0 0 24 24" class="h-4 w-4 transition-transform duration-200" [class]="periodOpen() ? 'rotate-180' : ''" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+      </button>
+      @if (periodOpen()) {
+        <div class="fixed inset-0 z-10" (click)="periodOpen.set(false)"></div>
+        <ul class="adm-menu absolute right-0 z-20 mt-2 w-52 overflow-hidden rounded-2xl border border-adm-line bg-white shadow-xl">
+          @for (p of periods; track p.value) {
+            <li>
+              <button type="button" (click)="setPeriod(p.value)" class="w-full px-5 py-3 text-left text-[15px] transition hover:bg-adm-bg"
+                      [class]="p.value === period() ? 'font-semibold text-adm-blue' : 'text-adm-ink'">{{ p.label }}</button>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+
+  <!-- stat cards -->
+  <div class="mt-7 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+    @for (s of stats(); track s.key; let i = $index) {
+      <div class="adm-fade rounded-[20px] border border-adm-line bg-white p-6 text-center transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-adm-blue/10"
+           [style.--d]="i * 90 + 'ms'">
+        <svg viewBox="0 0 24 24" class="mx-auto h-11 w-11 text-adm-blue" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          @switch (s.key) {
+            @case ('users') { <circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /> }
+            @case ('projects') { <rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 2v4M15 2v4M8 16l3-3 2 2 3-4" /> }
+            @case ('requests') { <path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" /> }
+            @case ('revenue') { <path d="M3 17l6-6 4 4 8-8M15 7h6v6" /> }
+          }
+        </svg>
+        <p class="mt-3 text-[36px] font-bold leading-none tracking-tight text-adm-ink">{{ fmt(shown()[i]) }}</p>
+        <p class="mt-2 text-[16px] text-adm-ink/80">{{ s.label }}</p>
+        <p class="mt-3 text-[15px] font-semibold text-adm-green">↑ +{{ s.trend }}%</p>
+      </div>
+    }
+  </div>
+
+  <!-- chart + quick actions -->
+  <div class="mt-5 grid gap-5 xl:grid-cols-[1.7fr_1fr]">
+    <section class="adm-fade rounded-[20px] border border-adm-line bg-white p-6" style="--d: 400ms">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[22px] font-bold text-adm-ink">Project Activity</h2>
+        <span class="text-[13px] text-adm-muted">Projects published</span>
+      </div>
+      <svg viewBox="0 0 640 260" class="mt-4 h-auto w-full overflow-visible" role="img" aria-label="Project activity chart">
+        <defs>
+          <linearGradient id="admArea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1a73f0" stop-opacity="0.18" />
+            <stop offset="1" stop-color="#1a73f0" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        @for (t of ticks; track t.v) {
+          <line x1="48" x2="624" [attr.y1]="t.y" [attr.y2]="t.y" stroke="#e3ebfa" stroke-width="2" />
+          <text x="38" [attr.y]="t.y + 4" text-anchor="end" fill="#4a6491" font-size="12">{{ t.v }}</text>
+        }
+        @for (k of [period()]; track k) {
+          <g>
+            <path [attr.d]="chart().area" fill="url(#admArea)" class="adm-fade-in" />
+            <path [attr.d]="chart().line" pathLength="1" fill="none" stroke="#1a73f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="adm-line" />
+            @for (p of chart().pts; track p.label; let i = $index) {
+              <text [attr.x]="p.x" y="252" text-anchor="middle" fill="#4a6491" font-size="12">{{ p.label }}</text>
+              <circle [attr.cx]="p.x" [attr.cy]="p.y" r="5.5" fill="#1a73f0" stroke="white" stroke-width="2" class="adm-dot" [style.--d]="700 + i * 110 + 'ms'" />
+              <circle [attr.cx]="p.x" [attr.cy]="p.y" r="18" fill="transparent" class="cursor-pointer" (mouseenter)="hover.set(i)" (mouseleave)="hover.set(null)" />
+            }
+          </g>
+        }
+        @if (tip(); as t) {
+          <g class="pointer-events-none">
+            <rect [attr.x]="t.x - 48" [attr.y]="t.y - 46" width="96" height="30" rx="9" fill="#0a1f4d" />
+            <text [attr.x]="t.x" [attr.y]="t.y - 26" text-anchor="middle" fill="white" font-size="13" font-weight="600">{{ t.v }} projects</text>
+          </g>
+        }
+      </svg>
+    </section>
+
+    <section class="adm-fade rounded-[20px] border border-adm-line bg-white p-6" style="--d: 500ms">
+      <h2 class="text-[22px] font-bold text-adm-ink">Quick Actions</h2>
+      <div class="mt-5 space-y-3.5">
+        <a routerLink="/admin/transactions" class="group flex items-center gap-3 rounded-2xl bg-adm-yellow px-5 py-4 text-[17px] font-semibold text-adm-ink transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-adm-yellow/40 active:scale-[0.98]">
+          <svg viewBox="0 0 24 24" class="h-5 w-5 transition-transform group-hover:translate-x-1" fill="currentColor"><path d="M3 11l18-8-8 18-2-8z" /></svg>
+          Confirm Transactions
+        </a>
+        <a routerLink="/admin/users" class="flex items-center gap-3 rounded-2xl bg-adm-soft px-5 py-4 text-[17px] font-medium text-adm-ink transition hover:-translate-y-0.5 hover:bg-adm-soft/70 active:scale-[0.98]">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+          Manage Users
+        </a>
+        <a routerLink="/admin/reports" class="flex items-center gap-3 rounded-2xl bg-adm-soft px-5 py-4 text-[17px] font-medium text-adm-ink transition hover:-translate-y-0.5 hover:bg-adm-soft/70 active:scale-[0.98]">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 21V11M12 21V4M19 21v-7" /></svg>
+          View Reports
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- pending + activity -->
+  <div class="mt-5 grid gap-5 xl:grid-cols-2">
+    <section class="adm-fade rounded-[20px] border border-adm-line bg-white p-6" style="--d: 600ms">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[22px] font-bold text-adm-ink">Pending confirmations</h2>
+        <a routerLink="/admin/transactions" class="text-[14px] font-semibold text-adm-blue hover:underline">View all</a>
+      </div>
+      <ul class="mt-3 divide-y divide-adm-line">
+        @for (t of data.pendingTransactions(); track t.id) {
+          <li class="adm-fade flex items-center justify-between gap-3 py-3.5">
+            <div class="min-w-0">
+              <p class="truncate font-semibold text-adm-ink">{{ t.project }}</p>
+              <p class="truncate text-[14px] text-adm-muted">{{ t.business }} → {{ t.student }}</p>
+            </div>
+            <div class="flex shrink-0 items-center gap-3">
+              <span class="font-bold text-adm-ink">{{ t.amount }} TND</span>
+              <button type="button" (click)="data.setTransactionStatus(t.id, 'Confirmed')"
+                      class="rounded-xl bg-adm-yellow px-4 py-2 text-[14px] font-semibold text-adm-ink transition hover:brightness-95 active:scale-95">Confirm</button>
+            </div>
+          </li>
+        } @empty {
+          <li class="py-10 text-center text-adm-muted">All caught up. No pending transactions.</li>
+        }
+      </ul>
+    </section>
+
+    <section class="adm-fade rounded-[20px] border border-adm-line bg-white p-6" style="--d: 700ms">
+      <h2 class="text-[22px] font-bold text-adm-ink">Recent activity</h2>
+      <ul class="mt-4 space-y-4">
+        @for (a of activity; track a.text; let i = $index) {
+          <li class="adm-fade flex items-start gap-3" [style.--d]="750 + i * 90 + 'ms'">
+            <span class="mt-2 h-2.5 w-2.5 shrink-0 rounded-full" [class]="a.color"></span>
+            <div>
+              <p class="text-[15px] text-adm-ink">{{ a.text }}</p>
+              <p class="text-[13px] text-adm-muted">{{ a.time }}</p>
+            </div>
+          </li>
+        }
+      </ul>
+    </section>
+  </div>
+</div>

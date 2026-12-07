@@ -1,0 +1,365 @@
+
+<main class="overflow-hidden bg-white text-[#172B4D]">
+
+  <!-- ============ HERO ============ -->
+  <section class="relative overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40">
+
+    <div aria-hidden="true"
+         class="pointer-events-none absolute -right-32 top-20 size-[500px] rounded-full bg-[#83BCE9]/15 blur-[110px]">
+    </div>
+
+    <div class="container-x relative z-10">
+
+      <div class="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+
+        <!-- LEFT -->
+        <div>
+
+          <div reveal class="mb-8 flex items-center gap-3">
+            <span class="h-px w-10 bg-[#83BCE9]"></span>
+            <span class="text-xs font-bold uppercase tracking-[3px] text-body">
+              About SkillBridge
+            </span>
+          </div>
+
+          <h1 reveal [revealDelay]="100"
+              class="font-oswald text-[clamp(4rem,8vw,6rem)] font-medium leading-[0.92] tracking-[-0.055em] text-ink">
+            We connect.
+            We empower.
+            
+            <span class="text-[#83BCE9] font-bold text-9xl">We create.</span>
+          </h1>
+
+          <p reveal [revealDelay]="200"
+             class="mt-9 max-w-[480px] text-[17px] leading-8 text-body">
+            SkillBridge brings student talent and businesses together
+            to transform promising ideas into meaningful opportunities.
+          </p>
+
+          <div reveal [revealDelay]="300"
+               class="mt-9 flex flex-wrap items-center gap-5">
+
+            <a routerLink="/projects"
+               class="btn btn-accent rounded-full px-7 py-4">
+              Explore projects
+              <i class="fa-solid fa-arrow-right ml-2"></i>
+            </a>
+
+            <a routerLink="/contact"
+               class="font-semibold text-ink transition hover:text-[#83BCE9]">
+              Get to know us
+            </a>
+
+          </div>
+
+          <div class="mt-14 flex items-center gap-4">
+            <span class="text-4xl font-oswald font-semibold text-[#83BCE9]">01</span>
+            <span class="h-px w-12 bg-ink/20"></span>
+            <span class="text-xs uppercase tracking-[2px] text-body">
+              Our story starts with connection
+            </span>
+          </div>
+
+        </div>
+
+        <!-- RIGHT IMAGE -->
+        <div reveal [revealDelay]="150"
+             class="relative mx-auto w-full max-w-[520px]">
+
+          <div class="relative overflow-hidden rounded-[180px_180px_12px_12px]">
+            <img
+              src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1100"
+              alt="A team collaborating around a table"
+              class="h-[420px] w-full object-cover md:h-[570px]"
+            />
+          </div>
+
+          <div class="absolute -bottom-7 -left-5 flex items-center gap-3 bg-[#F6D879] px-5 py-4 shadow-lg md:-left-10 rounded-2xl">
+            <span class="text-2xl">✳</span>
+            <span class="font-hand text-xl text-ink">
+              Ideas deserve a future.
+            </span>
+          </div>
+
+          <span aria-hidden="true"
+                class="absolute -right-5 -top-5 size-20 rounded-full border border-[#83BCE9]">
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============ MISSION ============ -->
+  <section class="bg-[#F4F5F2] py-24 md:py-32">
+
+    <div class="container-x">
+
+      <div class="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+
+        <!-- IMAGE -->
+        <div reveal class="relative">
+
+          <img
+            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1100"
+            alt="Collaborative workspace"
+            loading="lazy"
+            class="h-[350px] w-full object-cover md:h-[500px]"
+          />
+
+          <div class="absolute -bottom-5 -right-4 bg-[#83BCE9] px-6 py-5 md:-right-7">
+            <span class="font-oswald text-4xl font-semibold text-ink">Together</span>
+            <p class="mt-1 text-xs uppercase tracking-wider text-ink/70">
+              We go further
+            </p>
+          </div>
+
+        </div>
+
+        <!-- CONTENT -->
+        <div class="pt-4 lg:pl-5">
+
+          <span reveal class="pre-title section-label">
+            Our mission
+          </span>
+
+          <h2 reveal [revealDelay]="100"
+              class="mt-6 font-oswald text-[clamp(2.8rem,5vw,5rem)] font-medium leading-[1.03] tracking-[-0.045em] text-ink">
+            Empowering talent through
+            <span class="text-[#83BCE9]">meaningful collaboration.</span>
+          </h2>
+
+          <p reveal [revealDelay]="200"
+             class="mt-7 text-[17px] leading-8 text-body">
+            We believe that every student has potential.
+            The challenge is making that potential visible.
+          </p>
+
+          <p reveal [revealDelay]="250"
+             class="mt-5 text-[16px] leading-8 text-body">
+            By creating a bridge between education and the professional
+            world, we make it easier to discover opportunities,
+            exchange knowledge, gain experience and bring ideas to life.
+          </p>
+
+          <a routerLink="/contact"
+             class="mt-9 inline-flex items-center gap-3 border-b-2 border-[#83BCE9] pb-2 font-semibold text-ink transition hover:gap-5">
+            Let's collaborate
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============ IMPACT ============ -->
+  <section class="py-24 md:py-32">
+
+    <div class="container-x">
+
+      <div class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+
+        <div>
+          <span reveal class="pre-title section-label">
+            Our impact
+          </span>
+
+          <h2 reveal [revealDelay]="100"
+              class="mt-5 font-oswald text-[clamp(3rem,6vw,5.5rem)] font-medium leading-none tracking-[-0.045em] text-ink">
+            Small connections.
+            <br>
+            <span class="text-[#83BCE9]">Big possibilities.</span>
+          </h2>
+        </div>
+
+        <p reveal [revealDelay]="200"
+           class="max-w-[320px] leading-7 text-body">
+          Every project, collaboration and connection contributes
+          to a community built around innovation.
+        </p>
+
+      </div>
+
+      <div class="mt-16 grid gap-10 border-y border-ink/15 py-12 sm:grid-cols-2 lg:grid-cols-3">
+
+        @for (stat of stats; track stat.label; let i = $index) {
+
+          <div reveal [revealDelay]="i * 100"
+               class="relative">
+
+            <span class="font-oswald text-6xl font-semibold tracking-[-0.04em] text-[#83BCE9] md:text-7xl">
+              {{ stat.number }}
+            </span>
+
+            <p class="mt-5 max-w-[230px] text-base font-semibold leading-6 text-ink">
+              {{ stat.label }}
+            </p>
+
+            <div class="mt-7 h-1 w-12 bg-[#F6D879]"></div>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ============ AWARDS & RECOGNITION ============ -->
+  <section class="bg-[#172B4D] py-24 text-white md:py-32">
+
+    <div class="container-x">
+
+      <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+
+        <!-- INTRO -->
+        <div>
+
+          <span reveal class="text-xs font-bold uppercase tracking-[3px] text-[#83BCE9]">
+            Recognition
+          </span>
+
+          <h2 reveal [revealDelay]="100"
+              class="mt-6 font-oswald text-[clamp(3rem,6vw,5.5rem)] font-medium leading-[1.02] tracking-[-0.045em]">
+            Our journey.
+            <br>
+            <span class="text-[#83BCE9]">Our milestones.</span>
+          </h2>
+
+          <p reveal [revealDelay]="200"
+             class="mt-7 max-w-[350px] leading-7 text-white/60">
+            Every achievement represents dedication, creativity
+            and the ambition to make a difference.
+          </p>
+
+        </div>
+
+        <!-- TIMELINE -->
+        <div class="border-t border-white/20">
+
+          @for (award of awards; track award.name; let i = $index) {
+
+            <article reveal [revealDelay]="i * 100"
+                     class="group grid grid-cols-[75px_1fr] gap-5 border-b border-white/20 py-8 md:grid-cols-[100px_1fr] md:gap-8">
+
+              <span class="font-oswald text-2xl font-medium text-[#83BCE9] md:text-3xl">
+                {{ award.year }}
+              </span>
+
+              <div>
+
+                <div class="flex items-start justify-between gap-4">
+
+                  <div>
+                    <h3 class="text-lg font-semibold leading-snug text-white md:text-xl">
+                      {{ award.name }}
+                    </h3>
+
+                    <p class="mt-3 text-sm leading-6 text-white/50">
+                      {{ award.category }}
+                    </p>
+                  </div>
+
+                  <span class="text-xl text-[#F6D879] transition group-hover:translate-x-1 group-hover:-translate-y-1">
+                    ↗
+                  </span>
+
+                </div>
+
+              </div>
+
+            </article>
+
+          }
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ============ TEAM SECTION ============ -->
+  <section class="overflow-hidden bg-[#F8F8F6] py-24 md:py-32">
+
+    <div class="container-x">
+
+      <div class="grid items-center gap-12 lg:grid-cols-[0.8fr_1.8fr] lg:gap-12">
+
+        <!-- LEFT INTRODUCTION -->
+        <div reveal class="team-intro">
+
+          <p class="text-xs font-bold uppercase tracking-[3px] text-body">
+            The people behind SkillBridge
+          </p>
+
+          <h2 class="mt-7 font-oswald text-[clamp(3.5rem,6vw,5.5rem)] font-semibold leading-[0.98] tracking-tight text-ink">
+            Meet.
+            <br>
+            Create.
+            <br>
+            <span class="text-accent">Connect.</span>
+          </h2>
+
+          <p class="mt-7 max-w-[300px] text-base leading-7 text-body">
+            A team of passionate founders bringing students,
+            businesses and opportunities together.
+          </p>
+
+          <div class="mt-9 flex items-center gap-3">
+            <span class="h-px w-10 bg-[#83BCE9]"></span>
+            <span class="text-xs font-bold uppercase tracking-[2px] text-ink/50">
+              One vision. One team.
+            </span>
+          </div>
+
+        </div>
+
+        <!-- RIGHT INTERACTIVE TEAM GALLERY -->
+        <div class="team-gallery">
+
+          @for (person of team.slice(0, 4); track person.name + person.role; let i = $index) {
+
+            <article
+              class="team-member group"
+              [class.team-member-first]="i === 0">
+
+              <img
+                [src]="person.image"
+                [alt]="person.name"
+                loading="lazy"
+                class="team-photo"
+              />
+
+              <div class="team-overlay"></div>
+
+              <div class="team-info">
+                <p class="team-name">{{ person.name }}</p>
+                <p class="team-role">{{ person.role }}</p>
+              </div>
+
+            </article>
+
+          }
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>

@@ -1,0 +1,200 @@
+<div class="project-details-container">
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <i class="ph ph-graduation-cap"></i>
+      <span>SkillBridge.TN</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-button"><i class="ph ph-bell"></i></button>
+      <button class="icon-button"><i class="ph ph-moon"></i></button>
+      <button class="icon-button"><i class="ph ph-user"></i></button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-content">
+      <div class="nav-item" (click)="navigateToHome()"><i class="ph ph-house"></i></div>
+      <div class="nav-item active" (click)="navigateToProjects()"><i class="ph ph-folder"></i></div>
+      <div class="nav-item" (click)="navigateToRequests()"><i class="ph ph-clipboard-text"></i></div>
+      <div class="nav-item" (click)="navigateToMessages()"><i class="ph ph-chats"></i></div>
+      <div class="nav-item" (click)="navigateToCalendar()"><i class="ph ph-calendar-dots"></i></div>
+      <div class="nav-item" (click)="navigateToOrders()"><i class="ph ph-shopping-bag"></i></div>
+      <div class="nav-item" (click)="navigateToEarnings()"><i class="ph ph-chart-bar"></i></div>
+      <div class="nav-divider"></div>
+      <div class="nav-item" (click)="navigateToSettings()"><i class="ph ph-gear"></i></div>
+      <div class="nav-item" (click)="logout()"><i class="ph ph-sign-out"></i></div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Project Header -->
+    <div class="project-header">
+      <div class="header-info">
+        <h1 class="project-title">{{ project.name }}</h1>
+        <div class="project-meta">
+          <span class="meta-item">{{ project.category }}</span>
+          <span class="meta-separator">·</span>
+          <span class="meta-item">Created {{ project.createdDate }}</span>
+          <span class="meta-separator">·</span>
+          <span class="meta-item">Updated {{ project.updatedDate }}</span>
+        </div>
+      </div>
+      <div class="header-actions-group">
+        <button class="btn btn-outline" (click)="onPreview()">
+          <i class="ph ph-eye"></i>
+          Preview
+        </button>
+        <button class="btn btn-primary" (click)="onEdit()">
+          <i class="ph ph-pencil-simple"></i>
+          Edit Project
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs glass-card">
+      <button 
+        class="tab-button" 
+        [class.active]="activeTab === 'overview'"
+        (click)="setActiveTab('overview')">
+        Overview
+      </button>
+      <button 
+        class="tab-button" 
+        [class.active]="activeTab === 'requests'"
+        (click)="setActiveTab('requests')">
+        Requests ({{ project.performance.requests }})
+      </button>
+      <button 
+        class="tab-button" 
+        [class.active]="activeTab === 'activity'"
+        (click)="setActiveTab('activity')">
+        Activity
+      </button>
+    </div>
+
+    <!-- Content Grid -->
+    <div class="content-grid">
+      <!-- Left Column -->
+      <div class="left-column">
+        <!-- Project Preview -->
+        <div class="glass-card project-preview">
+          <div class="preview-header">
+            <span class="preview-label">Project preview</span>
+            <button class="expand-btn">
+              <i class="ph ph-arrows-out"></i>
+            </button>
+          </div>
+          <div class="video-preview">
+            <img [src]="project.videoUrl" alt="Project preview">
+            <div class="play-overlay">
+              <i class="ph ph-play-circle"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- About Section -->
+        <div class="glass-card about-section">
+          <h2 class="section-title">About this project</h2>
+          <p class="project-description">{{ project.description }}</p>
+          <div class="project-tags">
+            <span class="tag" *ngFor="let tag of project.tags">{{ tag }}</span>
+          </div>
+        </div>
+
+        <!-- Project Files -->
+        <div class="glass-card files-section">
+          <div class="section-header">
+            <h2 class="section-title">Project files ({{ project.files.length }})</h2>
+            <button class="link-button" (click)="manageFiles()">Manage files</button>
+          </div>
+          <div class="files-list">
+            <div class="file-item" *ngFor="let file of project.files">
+              <div class="file-info-group">
+                <i class="ph ph-file-zip" *ngIf="file.type === 'ZIP'"></i>
+                <i class="ph ph-file-pdf" *ngIf="file.type === 'PDF'"></i>
+                <div class="file-details">
+                  <span class="file-name">{{ file.name }}</span>
+                  <span class="file-meta">{{ file.type }} · {{ file.size }}</span>
+                </div>
+              </div>
+              <button class="download-btn" (click)="downloadFile(file)">
+                <i class="ph ph-download-simple"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="right-column">
+        <!-- Listing Details -->
+        <div class="glass-card listing-details">
+          <h2 class="section-title">Listing details</h2>
+          
+          <div class="detail-group">
+            <span class="detail-label">Price</span>
+            <span class="detail-value price-value">{{ project.price }}</span>
+          </div>
+
+          <div class="detail-row">
+            <div class="detail-group">
+              <span class="detail-label">Status</span>
+              <span class="detail-value">{{ project.status }}</span>
+            </div>
+            <span class="status-badge active">{{ project.status }}</span>
+          </div>
+
+          <div class="detail-row">
+            <div class="detail-group">
+              <span class="detail-label">Visibility</span>
+              <span class="detail-value">{{ project.visibility }}</span>
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <div class="detail-group">
+              <span class="detail-label">Category</span>
+              <span class="detail-value">{{ project.category }}</span>
+            </div>
+          </div>
+
+          <button class="btn btn-outline-danger" (click)="onUnpublish()">
+            <i class="ph ph-eye-slash"></i>
+            Unpublish project
+          </button>
+
+          <div class="visibility-info">
+            <p class="info-text">Your project is visible in the marketplace.</p>
+          </div>
+        </div>
+
+        <!-- Performance -->
+        <div class="glass-card performance-section">
+          <div class="section-header">
+            <h2 class="section-title">Performance</h2>
+            <span class="time-label">All time</span>
+          </div>
+
+          <div class="performance-grid">
+            <div class="performance-item">
+              <span class="performance-value">{{ project.performance.views }}</span>
+              <span class="performance-label">Views</span>
+            </div>
+            <div class="performance-item">
+              <span class="performance-value">{{ project.performance.requests }}</span>
+              <span class="performance-label">Requests</span>
+            </div>
+            <div class="performance-item">
+              <span class="performance-value">{{ project.performance.sales }}</span>
+              <span class="performance-label">Sales</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,84 @@
+<div class="orders-container">
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <i class="ph ph-graduation-cap"></i>
+      <span>SkillBridge.TN</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-button"><i class="ph ph-bell"></i></button>
+      <button class="icon-button"><i class="ph ph-moon"></i></button>
+      <button class="icon-button"><i class="ph ph-user"></i></button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-content">
+      <div class="nav-item" (click)="navigateToHome()"><i class="ph ph-house"></i></div>
+      <div class="nav-item" (click)="navigateToProjects()"><i class="ph ph-folder"></i></div>
+      <div class="nav-item" (click)="navigateToRequests()"><i class="ph ph-clipboard-text"></i></div>
+      <div class="nav-item" (click)="navigateToMessages()"><i class="ph ph-chats"></i></div>
+      <div class="nav-item" (click)="navigateToCalendar()"><i class="ph ph-calendar-dots"></i></div>
+      <div class="nav-item active" (click)="navigateToOrders()"><i class="ph ph-shopping-bag"></i></div>
+      <div class="nav-item" (click)="navigateToEarnings()"><i class="ph ph-chart-bar"></i></div>
+      <div class="nav-divider"></div>
+      <div class="nav-item" (click)="navigateToSettings()"><i class="ph ph-gear"></i></div>
+      <div class="nav-item" (click)="logout()"><i class="ph ph-sign-out"></i></div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1 class="page-title">My Orders</h1>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs glass-card">
+      <button 
+        class="filter-tab" 
+        [class.active]="selectedFilter === 'all'"
+        (click)="setFilter('all')">
+        All
+      </button>
+      <button 
+        class="filter-tab" 
+        [class.active]="selectedFilter === 'in-progress'"
+        (click)="setFilter('in-progress')">
+        In Progress
+      </button>
+      <button 
+        class="filter-tab" 
+        [class.active]="selectedFilter === 'completed'"
+        (click)="setFilter('completed')">
+        Completed
+      </button>
+    </div>
+
+    <!-- Project List -->
+    <div class="project-list">
+      <div class="project-card glass-card" *ngFor="let project of filteredProjects">
+        <div class="project-image">
+          <img [src]="project.image" [alt]="project.name">
+        </div>
+        <div class="project-content">
+          <div class="project-info">
+            <h4 class="project-title">{{ project.name }}</h4>
+            <p class="project-company">{{ project.companyName }}</p>
+            <p class="project-date" *ngIf="project.deadline">Deadline: {{ project.deadline }}</p>
+            <p class="project-date" *ngIf="project.delivered">Delivered: {{ project.delivered }}</p>
+          </div>
+          <div class="project-actions">
+            <span class="status-badge" [ngClass]="{
+              'in-progress': project.status === 'In Progress',
+              'completed': project.status === 'Completed'
+            }">{{ project.status }}</span>
+            <button class="btn btn-outline" (click)="viewProjectDetails(project)">View Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,362 @@
+<div class="order-details-container" *ngIf="order">
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <i class="ph ph-graduation-cap"></i>
+      <span>SkillBridge.TN</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-button"><i class="ph ph-bell"></i></button>
+      <button class="icon-button"><i class="ph ph-moon"></i></button>
+      <button class="icon-button"><i class="ph ph-user"></i></button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-content">
+      <div class="nav-item" (click)="navigateToHome()"><i class="ph ph-house"></i></div>
+      <div class="nav-item" (click)="navigateToProjects()"><i class="ph ph-folder"></i></div>
+      <div class="nav-item" (click)="navigateToRequests()"><i class="ph ph-clipboard-text"></i></div>
+      <div class="nav-item" (click)="navigateToMessages()"><i class="ph ph-chats"></i></div>
+      <div class="nav-item" (click)="navigateToCalendar()"><i class="ph ph-calendar-dots"></i></div>
+      <div class="nav-item active" (click)="navigateToOrders()"><i class="ph ph-shopping-bag"></i></div>
+      <div class="nav-item" (click)="navigateToEarnings()"><i class="ph ph-chart-bar"></i></div>
+      <div class="nav-divider"></div>
+      <div class="nav-item" (click)="navigateToSettings()"><i class="ph ph-gear"></i></div>
+      <div class="nav-item" (click)="logout()"><i class="ph ph-sign-out"></i></div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Back Button and Header -->
+    <div class="page-header">
+      <button class="back-button" (click)="backToOrders()">
+        <i class="ph ph-arrow-left"></i>
+        <span>Back to Orders</span>
+      </button>
+      <div class="header-info">
+        <h1 class="page-title">{{ order.name }}</h1>
+        <span class="status-badge" [ngClass]="{
+          'in-progress': order.status === 'In Progress',
+          'completed': order.status === 'Completed'
+        }">{{ order.status }}</span>
+      </div>
+    </div>
+
+    <!-- Order Summary Card -->
+    <div class="order-summary glass-card">
+      <div class="summary-row">
+        <div class="summary-item">
+          <span class="label">Company</span>
+          <span class="value">{{ order.companyName }}</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Order Date</span>
+          <span class="value">{{ order.orderDate }}</span>
+        </div>
+        <div class="summary-item" *ngIf="order.deadline">
+          <span class="label">Deadline</span>
+          <span class="value">{{ order.deadline }}</span>
+        </div>
+        <div class="summary-item" *ngIf="order.delivered">
+          <span class="label">Delivered</span>
+          <span class="value">{{ order.delivered }}</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Total Amount</span>
+          <span class="value amount">{{ order.totalAmount }}</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Payment</span>
+          <span class="payment-badge" [ngClass]="order.paymentStatus.toLowerCase()">
+            {{ order.paymentStatus }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs Navigation -->
+    <div class="tabs-container glass-card">
+      <button 
+        class="tab-button" 
+        [class.active]="activeTab === 'overview'"
+        (click)="setActiveTab('overview')">
+        <i class="ph ph-info"></i>
+        <span>Overview</span>
+      </button>
+      <button 
+        class="tab-button" 
+        [class.active]="activeTab === 'tasks'"
+        (click)="setActiveTab('tasks')">
+        <i class="ph ph-list-checks"></i>
+        <span>Tasks ({{ order.tasks.length }})</span>
+      </button>
+      <button 
+        class="tab-button" 
+        [class.active]="activeTab === 'files'"
+        (click)="setActiveTab('files')">
+        <i class="ph ph-file"></i>
+        <span>Files ({{ order.files.length }})</span>
+      </button>
+      <button 
+        class="tab-button" 
+        [class.active]="activeTab === 'activity'"
+        (click)="setActiveTab('activity')">
+        <i class="ph ph-clock-clockwise"></i>
+        <span>Activity</span>
+      </button>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+      <!-- Overview Tab -->
+      <div class="overview-tab" *ngIf="activeTab === 'overview'">
+        <div class="content-grid">
+          <!-- Project Image -->
+          <div class="project-image-card glass-card">
+            <h3 class="section-title">Project Preview</h3>
+            <div class="project-image">
+              <img [src]="order.image" [alt]="order.name">
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="description-card glass-card">
+            <h3 class="section-title">Description</h3>
+            <p class="description-text">{{ order.description }}</p>
+          </div>
+
+          <!-- Requirements -->
+          <div class="requirements-card glass-card">
+            <h3 class="section-title">Requirements</h3>
+            <ul class="requirements-list">
+              <li *ngFor="let requirement of order.requirements">
+                <i class="ph ph-check-circle"></i>
+                <span>{{ requirement }}</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Progress Stats -->
+          <div class="stats-card glass-card">
+            <h3 class="section-title">Progress</h3>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-icon todo">
+                  <i class="ph ph-circle"></i>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-value">{{ getTaskCount('To Do') }}</span>
+                  <span class="stat-label">To Do</span>
+                </div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-icon in-progress">
+                  <i class="ph ph-arrow-clockwise"></i>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-value">{{ getTaskCount('In Progress') }}</span>
+                  <span class="stat-label">In Progress</span>
+                </div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-icon in-review">
+                  <i class="ph ph-eye"></i>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-value">{{ getTaskCount('In Review') }}</span>
+                  <span class="stat-label">In Review</span>
+                </div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-icon completed">
+                  <i class="ph ph-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-value">{{ getTaskCount('Completed') }}</span>
+                  <span class="stat-label">Completed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tasks Tab -->
+      <div class="tasks-tab" *ngIf="activeTab === 'tasks'">
+        <div class="tasks-board">
+          <!-- To Do Column -->
+          <div class="task-column">
+            <div class="column-header">
+              <h3 class="column-title">
+                <i class="ph ph-circle"></i>
+                To Do
+                <span class="task-count">{{ getTaskCount('To Do') }}</span>
+              </h3>
+            </div>
+            <div class="task-list">
+              <div class="task-card glass-card" *ngFor="let task of getTasksByStatus('To Do')">
+                <h4 class="task-title">{{ task.title }}</h4>
+                <div class="task-meta">
+                  <span class="task-priority" [ngClass]="getPriorityClass(task.priority)">
+                    {{ task.priority }}
+                  </span>
+                  <span class="task-due">
+                    <i class="ph ph-calendar"></i>
+                    {{ task.dueDate }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- In Progress Column -->
+          <div class="task-column">
+            <div class="column-header">
+              <h3 class="column-title">
+                <i class="ph ph-arrow-clockwise"></i>
+                In Progress
+                <span class="task-count">{{ getTaskCount('In Progress') }}</span>
+              </h3>
+            </div>
+            <div class="task-list">
+              <div class="task-card glass-card" *ngFor="let task of getTasksByStatus('In Progress')">
+                <h4 class="task-title">{{ task.title }}</h4>
+                <div class="task-meta">
+                  <span class="task-priority" [ngClass]="getPriorityClass(task.priority)">
+                    {{ task.priority }}
+                  </span>
+                  <span class="task-due">
+                    <i class="ph ph-calendar"></i>
+                    {{ task.dueDate }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- In Review Column -->
+          <div class="task-column">
+            <div class="column-header">
+              <h3 class="column-title">
+                <i class="ph ph-eye"></i>
+                In Review
+                <span class="task-count">{{ getTaskCount('In Review') }}</span>
+              </h3>
+            </div>
+            <div class="task-list">
+              <div class="task-card glass-card" *ngFor="let task of getTasksByStatus('In Review')">
+                <h4 class="task-title">{{ task.title }}</h4>
+                <div class="task-meta">
+                  <span class="task-priority" [ngClass]="getPriorityClass(task.priority)">
+                    {{ task.priority }}
+                  </span>
+                  <span class="task-due">
+                    <i class="ph ph-calendar"></i>
+                    {{ task.dueDate }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Completed Column -->
+          <div class="task-column">
+            <div class="column-header">
+              <h3 class="column-title">
+                <i class="ph ph-check-circle"></i>
+                Completed
+                <span class="task-count">{{ getTaskCount('Completed') }}</span>
+              </h3>
+            </div>
+            <div class="task-list">
+              <div class="task-card glass-card" *ngFor="let task of getTasksByStatus('Completed')">
+                <h4 class="task-title">{{ task.title }}</h4>
+                <div class="task-meta">
+                  <span class="task-priority" [ngClass]="getPriorityClass(task.priority)">
+                    {{ task.priority }}
+                  </span>
+                  <span class="task-due">
+                    <i class="ph ph-calendar"></i>
+                    {{ task.dueDate }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Files Tab -->
+      <div class="files-tab" *ngIf="activeTab === 'files'">
+        <div class="files-grid">
+          <div class="file-card glass-card" *ngFor="let file of order.files">
+            <div class="file-icon">
+              <i class="ph ph-file-{{ file.type.toLowerCase() }}"></i>
+            </div>
+            <div class="file-info">
+              <h4 class="file-name">{{ file.name }}</h4>
+              <div class="file-meta">
+                <span class="file-type">{{ file.type }}</span>
+                <span class="file-size">{{ file.size }}</span>
+              </div>
+            </div>
+            <button class="download-button" (click)="downloadFile(file)">
+              <i class="ph ph-download-simple"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity Tab -->
+      <div class="activity-tab" *ngIf="activeTab === 'activity'">
+        <div class="activity-timeline glass-card">
+          <div class="timeline-item">
+            <div class="timeline-icon completed">
+              <i class="ph ph-check"></i>
+            </div>
+            <div class="timeline-content">
+              <h4 class="timeline-title">Order Placed</h4>
+              <p class="timeline-text">Order was successfully placed and confirmed</p>
+              <span class="timeline-date">{{ order.orderDate }}</span>
+            </div>
+          </div>
+          
+          <div class="timeline-item" *ngIf="order.status === 'In Progress' || order.status === 'Completed'">
+            <div class="timeline-icon" [ngClass]="order.status === 'Completed' ? 'completed' : 'in-progress'">
+              <i class="ph ph-arrow-clockwise"></i>
+            </div>
+            <div class="timeline-content">
+              <h4 class="timeline-title">Work Started</h4>
+              <p class="timeline-text">Development and design work has begun</p>
+              <span class="timeline-date">In Progress</span>
+            </div>
+          </div>
+
+          <div class="timeline-item" *ngIf="order.status === 'Completed' && order.delivered">
+            <div class="timeline-icon completed">
+              <i class="ph ph-check-circle"></i>
+            </div>
+            <div class="timeline-content">
+              <h4 class="timeline-title">Order Delivered</h4>
+              <p class="timeline-text">Project has been completed and delivered successfully</p>
+              <span class="timeline-date">{{ order.delivered }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- No Order Found -->
+<div class="no-order" *ngIf="!order">
+  <div class="glass-card error-card">
+    <i class="ph ph-warning-circle"></i>
+    <h2>Order Not Found</h2>
+    <p>The order you're looking for doesn't exist or has been removed.</p>
+    <button class="btn btn-primary" (click)="backToOrders()">Back to Orders</button>
+  </div>
+</div>

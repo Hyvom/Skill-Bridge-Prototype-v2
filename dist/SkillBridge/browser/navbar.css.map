@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/shared/navbar/navbar.css"],
+  "sourcesContent": ["@keyframes navbar-float {\n  0%, 100% {\n    transform: translateY(0);\n  }\n  50% {\n    transform: translateY(-8px);\n  }\n}\n\nheader > div {\n  animation: navbar-float 5s ease-in-out infinite;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  header > div {\n    animation: none;\n  }\n}"],
+  "mappings": ";AAAA,WAAA;AACE;AACE,eAAA,WAAA;AACF;AACA;AACE,eAAA,WAAA;AACF;AACF;AAEA,OAAA,EAAA;AACE,aAAA,aAAA,GAAA,YAAA;AACF;AAEA,QAAA,wBAAA;AACE,SAAA,EAAA;AACE,eAAA;AACF;AACF;",
+  "names": []
+}

@@ -1,0 +1,120 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <i class="ph ph-graduation-cap"></i>
+      <span>SkillBridge.TN</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-button"><i class="ph ph-bell"></i></button>
+      <button class="icon-button"><i class="ph ph-moon"></i></button>
+      <button class="icon-button"><i class="ph ph-user"></i></button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-content">
+      <div class="nav-item active" (click)="navigateToHome()"><i class="ph ph-house"></i></div>
+      <div class="nav-item" (click)="navigateToProjects()"><i class="ph ph-folder"></i></div>
+      <div class="nav-item" (click)="navigateToRequests()"><i class="ph ph-clipboard-text"></i></div>
+      <div class="nav-item" (click)="navigateToMessages()"><i class="ph ph-chats"></i></div>
+      <div class="nav-item" (click)="navigateToCalendar()"><i class="ph ph-calendar-dots"></i></div>
+      <div class="nav-item" (click)="navigateToOrders()"><i class="ph ph-shopping-bag"></i></div>
+      <div class="nav-item" (click)="navigateToEarnings()"><i class="ph ph-chart-bar"></i></div>
+      <div class="nav-divider"></div>
+      <div class="nav-item" (click)="navigateToSettings()"><i class="ph ph-gear"></i></div>
+      <div class="nav-item" (click)="logout()"><i class="ph ph-sign-out"></i></div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="dashboard-content">
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card" *ngFor="let card of statCards">
+          <i class="ph" [ngClass]="card.icon"></i>
+          <h2 [style.color]="card.countColor">{{ card.count }}</h2>
+          <p>{{ card.label }}</p>
+        </div>
+      </div>
+
+      <!-- Recent Activity + Earnings -->
+      <div class="content-grid">
+        <div class="card activity-card">
+          <button class="expand-button"><i class="ph ph-arrow-up-right"></i></button>
+          <div class="card-header"><h3>Recent Activity</h3></div>
+          <div class="activity-list">
+            <div class="activity-item" *ngFor="let activity of recentActivities">
+              <div class="activity-icon">
+                <i class="ph" [ngClass]="activity.icon"></i>
+              </div>
+              <div class="activity-content">
+                <h4>{{ activity.title }}</h4>
+                <p>{{ activity.company }} · {{ activity.time }}</p>
+              </div>
+              <span class="badge" *ngIf="activity.badge">{{ activity.badge }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card earnings-card">
+          <button class="expand-button"><i class="ph ph-arrow-up-right"></i></button>
+          <div class="card-header"><h3>Earnings Overview</h3></div>
+          <div class="chart-container">
+            <div class="chart">
+              <div class="chart-y-axis">
+                <span>750</span><span>500</span><span>250</span><span>0</span>
+              </div>
+
+              <div class="chart-area">
+                <div class="grid-line"></div>
+                <div class="grid-line"></div>
+                <div class="grid-line"></div>
+                <div class="grid-line"></div>
+
+                <div class="plot">
+                  <svg class="chart-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <polyline [attr.points]="linePoints"></polyline>
+                  </svg>
+                  <span class="dot"
+                        *ngFor="let p of chartPoints; let i = index"
+                        [style.left.%]="i * 10"
+                        [style.top.%]="100 - p"></span>
+                  <span class="current-value">{{ currentEarnings }}</span>
+                </div>
+              </div>
+
+              <div class="chart-x-axis">
+                <span *ngFor="let m of chartMonths">{{ m }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Projects -->
+      <div class="card projects-card">
+        <button class="expand-button"><i class="ph ph-arrow-up-right"></i></button>
+        <div class="card-header"><h3>My Projects</h3></div>
+        <div class="projects-grid">
+          <div class="project-item" *ngFor="let project of projects">
+            <div class="project-thumbnail">
+              <img [src]="project.image" [alt]="project.title" (error)="$any($event.target).src='images/recent-projects.jpg'">
+            </div>
+            <div class="project-info">
+              <h4>{{ project.title }}</h4>
+              <div class="project-footer">
+                <span class="project-price">{{ project.price }}</span>
+                <button class="project-status">{{ project.status }}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
