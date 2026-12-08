@@ -36,21 +36,20 @@
     [class.shadow-lg]="isScrolled"
   >
 
-    <!-- LOGO -->
-    <a
-      routerLink="/"
-      class="flex items-center gap-2 text-[13px] font-medium tracking-[-0.03em] text-ink"
-      (click)="close()"
-    >
-      <span class="grid h-8 w-8 place-items-center rounded-lg bg-accent">
-        <svg viewBox="0 0 24 24" class="h-5 w-5 text-ink" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="M3 17c3-7 15-7 18 0M3 17h18M8 17v-4M12 17v-5M16 17v-4" />
-        </svg>
-      </span>
-      SkillBridge
-    </a>
-
+      <!-- LOGO -->
+      <a
+        routerLink="/"
+        class="flex items-center"
+        aria-label="Go to home page"
+        (click)="close()"
+      >
+        <img
+          src="/images/logo.png"
+          alt="Logo"
+          class="h-10 w-auto object-contain"
+        />
+      </a>
+      
     <!-- DESKTOP LINKS -->
     <ul class="hidden items-center gap-8 md:flex">
       @for (l of links; track l.path) {
