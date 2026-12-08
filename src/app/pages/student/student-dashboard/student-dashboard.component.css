@@ -117,6 +117,7 @@ html, body {
   color: var(--ink);
   cursor: pointer;
   transition: background-color .25s ease, box-shadow .25s ease;
+  text-decoration: none;
 }
 .nav-item i { font-size: clamp(22px, 3.2vh, 28px); }
 .nav-item:hover { background: rgba(253,185,19,.15); }
@@ -124,6 +125,10 @@ html, body {
 .nav-item.active {
   background: linear-gradient(145deg, #FFCB3D, var(--amber));
   box-shadow: 0 8px 18px rgba(253,185,19,.45), inset 0 1px 0 rgba(255,255,255,.5);
+}
+
+a.nav-item {
+  color: inherit;
 }
 
 .nav-divider {

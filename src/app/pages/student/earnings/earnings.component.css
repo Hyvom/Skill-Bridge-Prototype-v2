@@ -251,8 +251,12 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: clamp(24px, 3vw, 30px);
-  color: var(--ink);
+  font-size: clamp(55px, 3vw, 30px);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-card:hover .stat-icon {
+  transform: scale(1.15) rotate(5deg);
 }
 
 .stat-content {
@@ -271,13 +275,18 @@ html, body {
 .stat-value {
   font-size: clamp(24px, 3.2vw, 32px);
   font-weight: 600;
-  color: var(--ink);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .stat-value-large {
   font-size: clamp(32px, 4.2vw, 42px);
   font-weight: 600;
-  color: var(--ink);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-card:hover .stat-value,
+.stat-card:hover .stat-value-large {
+  transform: scale(1.05);
 }
 
 .stat-change {
@@ -376,6 +385,16 @@ html, body {
   inset: 0;
 }
 
+.chart-svg polyline {
+  fill: none;
+  stroke: url(#earningsGradient);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 8px rgba(123, 189, 232, .4));
+}
+
+/* Add gradient definition */
 .chart-svg {
   position: absolute;
   inset: 0;
@@ -383,35 +402,35 @@ html, body {
   height: 100%;
 }
 
-.chart-svg polyline {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 .dot {
   position: absolute;
   width: clamp(8px, 1.1vw, 11px);
   height: clamp(8px, 1.1vw, 11px);
-  background: var(--ink);
+  background: linear-gradient(145deg, #7BBDE8, #5AA8D8);
   border: 2px solid white;
   border-radius: 50%;
   transform: translate(-50%, -50%);
+  box-shadow: 0 2px 8px rgba(123, 189, 232, .4);
+  transition: all 0.3s ease;
+}
+
+.dot:hover {
+  transform: translate(-50%, -50%) scale(1.4);
+  box-shadow: 0 4px 12px rgba(123, 189, 232, .6);
 }
 
 .current-value {
   position: absolute;
   right: 0;
   top: 0;
-  background: var(--ink);
+  background: linear-gradient(145deg, #7BBDE8, #5AA8D8);
   color: white;
   padding: clamp(6px, 0.9vh, 9px) clamp(10px, 1.4vw, 14px);
   border-radius: 10px;
   font-size: clamp(12px, 1.5vw, 14px);
   font-weight: 600;
   transform: translateY(-50%);
+  box-shadow: 0 4px 12px rgba(123, 189, 232, .4);
 }
 
 .chart-x-axis {
@@ -462,13 +481,16 @@ html, body {
 .transaction-icon {
   width: clamp(42px, 5.4vw, 54px);
   height: clamp(42px, 5.4vw, 54px);
-  background: #E5E7EB;
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: clamp(20px, 2.6vw, 24px);
-  color: var(--ink-soft);
+  transition: transform 0.3s ease;
+}
+
+.transaction-item:hover .transaction-icon {
+  transform: scale(1.1) rotate(-5deg);
 }
 
 .transaction-details {
@@ -492,7 +514,11 @@ html, body {
 .transaction-amount {
   font-size: clamp(15px, 2vw, 17px);
   font-weight: 600;
-  color: var(--ink);
+  transition: transform 0.3s ease;
+}
+
+.transaction-item:hover .transaction-amount {
+  transform: scale(1.1);
 }
 
 /* ---------- Responsive adjustments ---------- */

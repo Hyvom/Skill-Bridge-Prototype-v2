@@ -1,0 +1,154 @@
+<div class="requests-container">
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <i class="ph ph-graduation-cap"></i>
+      <span>SkillBridge.TN</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-button"><i class="ph ph-bell"></i></button>
+      <button class="icon-button"><i class="ph ph-moon"></i></button>
+      <button class="icon-button"><i class="ph ph-user"></i></button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-content">
+      <div class="nav-item" (click)="navigateToHome()"><i class="ph ph-house"></i></div>
+      <div class="nav-item" (click)="navigateToProjects()"><i class="ph ph-folder"></i></div>
+      <div class="nav-item active" (click)="navigateToRequests()"><i class="ph ph-clipboard-text"></i></div>
+      <div class="nav-item" (click)="navigateToMessages()"><i class="ph ph-chats"></i></div>
+      <div class="nav-item" (click)="navigateToCalendar()"><i class="ph ph-calendar-dots"></i></div>
+      <div class="nav-item" (click)="navigateToOrders()"><i class="ph ph-shopping-bag"></i></div>
+      <div class="nav-item" (click)="navigateToEarnings()"><i class="ph ph-chart-bar"></i></div>
+      <div class="nav-divider"></div>
+      <div class="nav-item" (click)="navigateToSettings()"><i class="ph ph-gear"></i></div>
+      <div class="nav-item" (click)="logout()"><i class="ph ph-sign-out"></i></div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="header-left">
+        <h1 class="page-title">Customization Requests ({{ requestCount }})</h1>
+      </div>
+      <div class="header-right">
+        <div class="filter-dropdown glass-card">
+          <button class="dropdown-toggle">
+            <i class="ph ph-funnel"></i>
+            <span>All Statuses</span>
+            <i class="ph ph-caret-down"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs glass-card">
+      <button 
+        class="filter-tab" 
+        [class.active]="selectedFilter === 'all'"
+        (click)="setFilter('all')">
+        All ({{ requests.length }})
+      </button>
+      <button 
+        class="filter-tab" 
+        [class.active]="selectedFilter === 'new'"
+        (click)="setFilter('new')">
+        New ({{ requests.filter(r => r.status === 'New').length }})
+      </button>
+      <button 
+        class="filter-tab" 
+        [class.active]="selectedFilter === 'pending'"
+        (click)="setFilter('pending')">
+        Pending ({{ requests.filter(r => r.status === 'Pending').length }})
+      </button>
+      <button 
+        class="filter-tab" 
+        [class.active]="selectedFilter === 'accepted'"
+        (click)="setFilter('accepted')">
+        Accepted ({{ requests.filter(r => r.status === 'Accepted').length }})
+      </button>
+      <button 
+        class="filter-tab" 
+        [class.active]="selectedFilter === 'rejected'"
+        (click)="setFilter('rejected')">
+        Rejected ({{ requests.filter(r => r.status === 'Rejected').length }})
+      </button>
+    </div>
+
+    <!-- Requests List -->
+    <div class="requests-list">
+      <div 
+        class="request-card glass-card" 
+        *ngFor="let request of filteredRequests"
+        (click)="viewRequestDetails(request)">
+        <div class="request-header">
+          <div class="company-info">
+            <div class="company-logo">
+              <span class="logo-text">{{ request.companyLogo }}</span>
+            </div>
+            <div class="company-details">
+              <h3 class="company-name">{{ request.companyName }}</h3>
+              <p class="project-title">{{ request.projectTitle }}</p>
+            </div>
+          </div>
+          <div class="request-status">
+            <span class="status-badge" [ngClass]="request.status.toLowerCase()">
+              {{ request.status }}
+            </span>
+          </div>
+        </div>
+
+        <div class="request-body">
+          <div class="request-meta">
+            <div class="meta-item">
+              <i class="ph ph-currency-circle-dollar"></i>
+              <span class="meta-label">Budget:</span>
+              <span class="meta-value">{{ request.budget }}</span>
+            </div>
+            <div class="meta-item">
+              <i class="ph ph-calendar-blank"></i>
+              <span class="meta-label">Deadline:</span>
+              <span class="meta-value">{{ request.deadline }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="request-footer">
+          <button 
+            class="btn btn-view"
+            (click)="viewRequestDetails(request)">
+            View Details
+          </button>
+          <div class="action-buttons" *ngIf="request.status === 'New' || request.status === 'Pending'">
+            <button 
+              class="btn btn-accept"
+              (click)="acceptRequest(request, $event)">
+              <i class="ph ph-check"></i>
+              Accept
+            </button>
+            <button 
+              class="btn btn-reject"
+              (click)="rejectRequest(request, $event)">
+              <i class="ph ph-x"></i>
+              Reject
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="filteredRequests.length === 0">
+      <div class="glass-card empty-card">
+        <i class="ph ph-clipboard-text"></i>
+        <h3>No Requests Found</h3>
+        <p>You don't have any {{ selectedFilter !== 'all' ? selectedFilter : '' }} requests at the moment.</p>
+      </div>
+    </div>
+  </main>
+</div>

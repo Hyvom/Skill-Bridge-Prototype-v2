@@ -112,6 +112,7 @@
   color: var(--ink);
   cursor: pointer;
   transition: background-color .25s ease, box-shadow .25s ease;
+  text-decoration: none;
 }
 .nav-item i { font-size: clamp(22px, 3.2vh, 28px); }
 .nav-item:hover { background: rgba(253,185,19,.15); }
@@ -119,6 +120,10 @@
 .nav-item.active {
   background: linear-gradient(145deg, #FFCB3D, var(--amber));
   box-shadow: 0 8px 18px rgba(253,185,19,.45), inset 0 1px 0 rgba(255,255,255,.5);
+}
+
+a.nav-item {
+  color: inherit;
 }
 
 .nav-divider {
@@ -189,7 +194,7 @@
 /* ---------- Projects Grid ---------- */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: clamp(20px, 2.5vw, 32px);
   padding-bottom: clamp(20px, 3vh, 32px);
 }
@@ -437,19 +442,19 @@
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1200px) {
+@media (max-width: 1400px) {
   .projects-grid {
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .projects-container {
     grid-template-columns: 70px minmax(0, 1fr);
   }
 
   .projects-grid {
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 interface Project {
   id: number;
@@ -14,7 +14,7 @@ interface Project {
 @Component({
   selector: 'app-my-projects',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './my-projects.component.html',
   styleUrl: './my-projects.component.css'
 })
@@ -28,7 +28,7 @@ export class MyProjectsComponent {
       price: '250 DT',
       status: 'Sold',
       rating: 4,
-      image: 'images/projects/projet1.jpg'
+      image: 'images/projects/Proj1.jpg'
     },
     {
       id: 2,
@@ -36,7 +36,7 @@ export class MyProjectsComponent {
       price: '180 DT',
       status: 'Active',
       rating: 5,
-      image: 'images/projects/projet2.jpg'
+      image: 'images/projects/Proj2.jpg'
     },
     {
       id: 3,
@@ -44,7 +44,7 @@ export class MyProjectsComponent {
       price: '300 DT',
       status: 'Active',
       rating: 4,
-      image: 'images/projects/projet3.jpg'
+      image: 'images/projects/Proj3.jpg'
     },
     {
       id: 4,
@@ -52,7 +52,7 @@ export class MyProjectsComponent {
       price: '200 DT',
       status: 'Active',
       rating: 5,
-      image: 'images/projects/projet1.jpg'
+      image: 'images/projects/Proj4.jpg'
     },
     {
       id: 5,
@@ -60,7 +60,7 @@ export class MyProjectsComponent {
       price: '150 DT',
       status: 'Active',
       rating: 4,
-      image: 'images/projects/projet2.jpg'
+      image: 'images/projects/Proj5.jpg'
     },
     {
       id: 6,
@@ -68,7 +68,7 @@ export class MyProjectsComponent {
       price: '220 DT',
       status: 'Sold',
       rating: 5,
-      image: 'images/projects/projet3.jpg'
+      image: 'images/projects/Proj6.jpg'
     },
     {
       id: 7,
@@ -76,7 +76,7 @@ export class MyProjectsComponent {
       price: '280 DT',
       status: 'Active',
       rating: 4,
-      image: 'images/projects/projet1.jpg'
+      image: 'images/projects/Proj7.jpg'
     },
     {
       id: 8,
@@ -84,7 +84,7 @@ export class MyProjectsComponent {
       price: '320 DT',
       status: 'Active',
       rating: 5,
-      image: 'images/projects/projet2.jpg'
+      image: 'images/projects/Proj8.jpg'
     }
   ];
 
@@ -110,39 +110,6 @@ export class MyProjectsComponent {
 
   onEditProject(project: Project): void {
     this.router.navigate(['/add-project'], { queryParams: { id: project.id } });
-  }
-
-  // Navigation methods
-  navigateToHome(): void {
-    this.router.navigate(['/student-dashboard']);
-  }
-
-  navigateToProjects(): void {
-    this.router.navigate(['/my-projects']);
-  }
-
-  navigateToRequests(): void {
-    console.log('Navigate to requests');
-  }
-
-  navigateToMessages(): void {
-    this.router.navigate(['/messages']);
-  }
-
-  navigateToCalendar(): void {
-    console.log('Navigate to calendar');
-  }
-
-  navigateToOrders(): void {
-    console.log('Navigate to orders');
-  }
-
-  navigateToEarnings(): void {
-    console.log('Navigate to earnings');
-  }
-
-  navigateToSettings(): void {
-    console.log('Navigate to settings');
   }
 
   logout(): void {

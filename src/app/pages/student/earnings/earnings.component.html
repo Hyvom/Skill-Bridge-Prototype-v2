@@ -45,12 +45,12 @@
       <!-- Stats Cards -->
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-icon">
+          <div class="stat-icon" style="color: #7BBDE8;">
             <i class="ph ph-wallet"></i>
           </div>
           <div class="stat-content">
             <div class="stat-label">Total Earnings</div>
-            <div class="stat-value">{{ totalEarnings }}</div>
+            <div class="stat-value" style="color: #7BBDE8;">{{ totalEarnings }}</div>
             <div class="stat-change positive">
               <i class="ph ph-arrow-up"></i>
               {{ earningsGrowth }}%
@@ -59,22 +59,22 @@
         </div>
 
         <div class="stat-card">
-          <div class="stat-icon">
+          <div class="stat-icon" style="color: #FDB913;">
             <i class="ph ph-check-circle"></i>
           </div>
           <div class="stat-content">
             <div class="stat-label">Completed Orders</div>
-            <div class="stat-value-large">{{ completedOrders }}</div>
+            <div class="stat-value-large" style="color: #FDB913;">{{ completedOrders }}</div>
           </div>
         </div>
 
         <div class="stat-card">
-          <div class="stat-icon">
+          <div class="stat-icon" style="color: #FF8A1F;">
             <i class="ph ph-clock"></i>
           </div>
           <div class="stat-content">
             <div class="stat-label">Pending Orders</div>
-            <div class="stat-value-large">{{ pendingOrders }}</div>
+            <div class="stat-value-large" style="color: #FF8A1F;">{{ pendingOrders }}</div>
           </div>
         </div>
       </div>
@@ -103,6 +103,13 @@
 
                 <div class="plot">
                   <svg class="chart-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="earningsGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#7BBDE8;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#5AA8D8;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#7BBDE8;stop-opacity:1" />
+                      </linearGradient>
+                    </defs>
                     <polyline [attr.points]="linePoints"></polyline>
                   </svg>
                   <span class="dot"
@@ -126,15 +133,15 @@
             <h3>Recent Transactions</h3>
           </div>
           <div class="transactions-list">
-            <div class="transaction-item" *ngFor="let transaction of transactions">
-              <div class="transaction-icon">
-                <i class="ph" [ngClass]="transaction.icon"></i>
+            <div class="transaction-item" *ngFor="let transaction of transactions; let i = index">
+              <div class="transaction-icon" [style.background-color]="getTransactionColor(i)">
+                <i class="ph" [ngClass]="transaction.icon" style="color: white;"></i>
               </div>
               <div class="transaction-details">
                 <div class="transaction-name">{{ transaction.projectName }}</div>
                 <div class="transaction-date">{{ transaction.date }}</div>
               </div>
-              <div class="transaction-amount">{{ transaction.amount }}</div>
+              <div class="transaction-amount" [style.color]="getTransactionColor(i)">{{ transaction.amount }}</div>
             </div>
           </div>
         </div>

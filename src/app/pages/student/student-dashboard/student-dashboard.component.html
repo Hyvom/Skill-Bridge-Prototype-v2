@@ -15,15 +15,15 @@
   <!-- Sidebar -->
   <aside class="sidebar">
     <div class="sidebar-content">
-      <div class="nav-item active" (click)="navigateToHome()"><i class="ph ph-house"></i></div>
-      <div class="nav-item" (click)="navigateToProjects()"><i class="ph ph-folder"></i></div>
-      <div class="nav-item" (click)="navigateToRequests()"><i class="ph ph-clipboard-text"></i></div>
-      <div class="nav-item" (click)="navigateToMessages()"><i class="ph ph-chats"></i></div>
-      <div class="nav-item" (click)="navigateToCalendar()"><i class="ph ph-calendar-dots"></i></div>
-      <div class="nav-item" (click)="navigateToOrders()"><i class="ph ph-shopping-bag"></i></div>
-      <div class="nav-item" (click)="navigateToEarnings()"><i class="ph ph-chart-bar"></i></div>
+      <a class="nav-item" routerLink="/student-dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i class="ph ph-house"></i></a>
+      <a class="nav-item" routerLink="/my-projects" routerLinkActive="active"><i class="ph ph-folder"></i></a>
+      <a class="nav-item" routerLink="/requests" routerLinkActive="active"><i class="ph ph-clipboard-text"></i></a>
+      <a class="nav-item" routerLink="/messages" routerLinkActive="active"><i class="ph ph-chats"></i></a>
+      <a class="nav-item" routerLink="/calendar" routerLinkActive="active"><i class="ph ph-calendar-dots"></i></a>
+      <a class="nav-item" routerLink="/my-orders" routerLinkActive="active"><i class="ph ph-shopping-bag"></i></a>
+      <a class="nav-item" routerLink="/earnings" routerLinkActive="active"><i class="ph ph-chart-bar"></i></a>
       <div class="nav-divider"></div>
-      <div class="nav-item" (click)="navigateToSettings()"><i class="ph ph-gear"></i></div>
+      <a class="nav-item" routerLink="/settings" routerLinkActive="active"><i class="ph ph-gear"></i></a>
       <div class="nav-item" (click)="logout()"><i class="ph ph-sign-out"></i></div>
     </div>
   </aside>
@@ -102,7 +102,7 @@
         <div class="projects-grid">
           <div class="project-item" *ngFor="let project of projects">
             <div class="project-thumbnail">
-              <img [src]="project.image" [alt]="project.title" (error)="$any($event.target).src='images/recent-projects.jpg'">
+              <img [src]="project.image" [alt]="project.title" (error)="$any($event.target).src='images/projects/Proj1.jpg'">
             </div>
             <div class="project-info">
               <h4>{{ project.title }}</h4>

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 interface StatCard {
   icon: string;
@@ -27,7 +27,7 @@ interface Project {
 @Component({
   selector: 'app-student-dashboard',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './student-dashboard.component.html',
   styleUrls: ['./student-dashboard.component.css']
 })
@@ -58,43 +58,10 @@ export class StudentDashboardComponent {
   }
 
   projects: Project[] = [
-    { title: 'Online Banking platform', price: '250 DT', status: 'Active', image: 'images/projects/projet1.jpg' },
-    { title: 'Design Class',            price: '500 DT', status: 'Active', image: 'images/projects/projet2.jpg' },
-    { title: 'Project Name',            price: '250 DT', status: 'Active', image: 'images/projects/projet3.jpg' },
+    { title: 'Online Banking platform', price: '250 DT', status: 'Active', image: 'images/projects/Proj1.jpg' },
+    { title: 'Design Class',            price: '500 DT', status: 'Active', image: 'images/projects/Proj2.jpg' },
+    { title: 'Project Name',            price: '250 DT', status: 'Active', image: 'images/projects/Proj3.jpg' },
   ];
-
-  // Navigation methods
-  navigateToHome(): void {
-    this.router.navigate(['/student-dashboard']);
-  }
-
-  navigateToProjects(): void {
-    this.router.navigate(['/my-projects']);
-  }
-
-  navigateToRequests(): void {
-    console.log('Navigate to requests');
-  }
-
-  navigateToMessages(): void {
-    this.router.navigate(['/messages']);
-  }
-
-  navigateToCalendar(): void {
-    this.router.navigate(['/calendar']);
-  }
-
-  navigateToOrders(): void {
-    this.router.navigate(['/my-orders']);
-  }
-
-  navigateToEarnings(): void {
-    this.router.navigate(['/earnings']);
-  }
-
-  navigateToSettings(): void {
-    this.router.navigate(['/settings']);
-  }
 
   logout(): void {
     console.log('Logout');
