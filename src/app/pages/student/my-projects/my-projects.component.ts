@@ -122,7 +122,11 @@ export class MyProjectsComponent {
   }
 
   navigateToRequests(): void {
-    console.log('Navigate to requests');
+    this.router.navigate(['/requests']);
+  }
+
+  navigateToMessages(): void {
+    this.router.navigate(['/messages']);
   }
 
   navigateToCalendar(): void {

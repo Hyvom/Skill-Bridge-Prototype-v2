@@ -1,36 +1,20 @@
 
-<<<<<<< HEAD
-<main class="overflow-hidden bg-[#F8F8F6] text-[#172B4D]">
-=======
 <main class="projects-page overflow-hidden bg-[#F8F8F6] text-[#172B4D]">
->>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
 
   <!-- HERO -->
   <section class="relative px-5 pb-20 pt-32 md:pb-28 md:pt-40">
     <div class="container-x">
 
-<<<<<<< HEAD
-      <div class="grid items-end gap-10 lg:grid-cols-[1.4fr_0.6fr]">
-
-        <div>
-          <p reveal class="pre-title mb-6">
-            <span class="mr-2 text-[#ffad18]">✳</span>
-=======
       <div class="grid items-end gap-12 lg:grid-cols-[1.4fr_0.6fr]">
 
         <div>
           <p reveal class="pre-title mb-7 flex items-center gap-3">
             <span class="text-[#ffad18]">✳</span>
->>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
             OUR CREATIVE UNIVERSE
           </p>
 
           <h1 reveal [revealDelay]="100"
-<<<<<<< HEAD
-            class="font-oswald text-6xl font-medium uppercase leading-[0.95] tracking-tight md:text-8xl lg:text-[110px]">
-=======
             class="font-oswald text-6xl font-medium uppercase leading-[0.92] tracking-tight md:text-8xl lg:text-[110px]">
->>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
             Ideas into
             <span class="block text-[#83BCE9]">impactful</span>
             projects<span class="text-[#ffad18]">.</span>
@@ -39,43 +23,21 @@
 
         <div reveal [revealDelay]="200" class="max-w-sm pb-2 lg:justify-self-end">
           <p class="text-lg leading-8 text-[#68758A]">
-<<<<<<< HEAD
-            Every project starts with an idea. We bring people, skills and
-            creativity together to turn those ideas into meaningful results.
-=======
             A space where creative thinking meets real-world possibilities.
             Discover the ideas, collaborations and projects taking shape
             through SkillBridge.
->>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
           </p>
 
           <div class="mt-8 flex items-center gap-4">
             <span class="h-px w-12 bg-[#ffad18]"></span>
             <span class="text-xs font-bold uppercase tracking-[0.2em]">
-<<<<<<< HEAD
-              Explore our work
-=======
               Selected projects
->>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
             </span>
           </div>
         </div>
 
       </div>
 
-<<<<<<< HEAD
-      <!-- HERO BOTTOM -->
-      <div class="mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-[#172B4D]/15 pt-6">
-        <p class="text-sm text-[#68758A]">
-          Creativity · Collaboration · Real-world experience
-        </p>
-
-        <a routerLink="/contact"
-          class="group inline-flex items-center gap-3 text-sm font-bold">
-          Have a project in mind?
-          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#ffad18] transition group-hover:translate-x-1">
-            →
-=======
       <div class="mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-[#172B4D]/15 pt-6">
         <p class="text-sm text-[#68758A]">
           Creativity <span class="mx-2 text-[#ffad18]">/</span>
@@ -88,7 +50,6 @@
           Have a project in mind?
           <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#ffad18] text-[#172B4D] transition-transform duration-300 group-hover:translate-x-1">
             ↗
->>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
           </span>
         </a>
       </div>
@@ -98,73 +59,6 @@
 
 
   <!-- PROJECTS -->
-<<<<<<< HEAD
-  <section class="px-5 pb-24 md:pb-32">
-    <div class="container-x">
-
-      <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
-        <div reveal>
-          <p class="pre-title">01 — SELECTED WORK</p>
-          <h2 class="mt-3 font-oswald text-4xl uppercase md:text-6xl">
-            Made with purpose<span class="text-[#ffad18]">.</span>
-          </h2>
-        </div>
-
-        <p class="max-w-xs text-sm leading-6 text-[#68758A]">
-          A collection of ideas, experiments and collaborations shaped into
-          real experiences.
-        </p>
-      </div>
-
-      <div class="grid gap-x-8 gap-y-16 sm:grid-cols-2">
-
-        @for (project of visibleProjects; track project.name; let i = $index) {
-
-          <article reveal [revealDelay]="i * 100"
-            class="group min-w-0">
-
-            <!-- IMAGE -->
-            <div class="relative overflow-hidden bg-[#EAE9E5]">
-              <div class="aspect-[4/3] overflow-hidden">
-                <img
-                  [src]="project.image"
-                  [alt]="project.name"
-                  class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
-                />
-              </div>
-
-              <span class="absolute left-5 top-5 font-oswald text-4xl text-white drop-shadow-lg">
-                0{{ i + 1 }}
-              </span>
-
-              <a routerLink="/contact"
-                [attr.aria-label]="'Ask about ' + project.name"
-                class="absolute bottom-5 right-5 flex h-12 w-12 translate-y-3 items-center justify-center rounded-full bg-[#ffad18] text-xl opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                ↗
-              </a>
-            </div>
-
-            <!-- PROJECT INFO -->
-            <div class="pt-6">
-
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#B17A15]">
-                  {{ project.category }}
-                </p>
-
-                <span class="h-px flex-1 bg-[#172B4D]/15"></span>
-              </div>
-
-              <div class="mt-3 flex items-start justify-between gap-4">
-                <h3 class="font-oswald text-3xl uppercase leading-tight transition group-hover:text-[#6A9CC5] md:text-4xl">
-                  {{ project.name }}
-                </h3>
-
-                <span class="mt-1 text-xl text-[#ffad18]">↗</span>
-              </div>
-
-              <p class="mt-3 max-w-lg text-sm leading-7 text-[#68758A]">
-=======
   <section class="px-5 pb-28 md:pb-36">
     <div class="container-x">
 
@@ -261,19 +155,10 @@
               </div>
 
               <p class="mt-4 max-w-lg text-sm leading-7 text-[#68758A]">
->>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
                 {{ project.description }}
               </p>
 
               <a routerLink="/contact"
-<<<<<<< HEAD
-                class="mt-5 inline-flex items-center gap-2 border-b border-[#172B4D]/30 pb-1 text-xs font-bold uppercase tracking-wider transition hover:border-[#ffad18] hover:text-[#B17A15]">
-                Discuss this project
-                <span>→</span>
-              </a>
-
-            </div>
-=======
                 class="mt-6 inline-flex items-center gap-3 border-b border-[#172B4D]/25 pb-2 text-[10px] font-bold uppercase tracking-[0.18em] transition-all hover:border-[#ffad18] hover:text-[#B17A15]">
                 Discuss this project
                 <span class="text-base">→</span>
@@ -281,27 +166,12 @@
 
             </div>
 
->>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
           </article>
 
         }
 
       </div>
 
-<<<<<<< HEAD
-      <!-- LOAD MORE -->
-      <div class="mt-20 flex justify-center">
-        <button
-          (click)="loadMore()"
-          class="group inline-flex items-center gap-4 border-b border-[#172B4D] pb-3 text-sm font-bold uppercase tracking-widest transition hover:border-[#ffad18]">
-
-          {{ showAll ? 'Show Less' : 'Explore More Projects' }}
-
-          <span class="text-xl text-[#ffad18] transition group-hover:translate-y-1">
-            {{ showAll ? '↑' : '↓' }}
-          </span>
-        </button>
-=======
 
       <!-- LOAD MORE -->
       <div class="mt-20 flex justify-center">
@@ -319,7 +189,6 @@
 
         </button>
 
->>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
       </div>
 
     </div>
@@ -327,39 +196,6 @@
 
 
   <!-- STATEMENT -->
-<<<<<<< HEAD
-  <section class="bg-[#172B4D] px-5 py-24 text-white md:py-32">
-    <div class="container-x">
-
-      <div class="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:items-center">
-
-        <div reveal>
-          <p class="text-xs font-bold uppercase tracking-[0.25em] text-[#83BCE9]">
-            BEYOND THE PROJECT
-          </p>
-
-          <div class="mt-6 h-px w-16 bg-[#ffad18]"></div>
-        </div>
-
-        <div reveal [revealDelay]="150">
-          <h2 class="font-oswald text-5xl uppercase leading-[1.05] md:text-7xl">
-            Great things happen when
-            <span class="text-[#83BCE9]">people create together.</span>
-          </h2>
-
-          <div class="mt-10 flex flex-wrap items-center justify-between gap-6">
-            <p class="max-w-md text-sm leading-7 text-white/60">
-              Have an idea worth exploring? Let's connect your vision with
-              the right people and possibilities.
-            </p>
-
-            <a routerLink="/contact"
-              class="inline-flex items-center gap-4 bg-[#ffad18] px-7 py-4 text-sm font-bold text-[#172B4D] transition hover:bg-white">
-              Start a conversation
-              <span class="text-lg">↗</span>
-            </a>
-          </div>
-=======
   <section class="relative overflow-hidden bg-[#172B4D] px-5 py-24 text-white md:py-36">
 
     <div class="container-x">
@@ -403,7 +239,6 @@
 
           </div>
 
->>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
         </div>
 
       </div>
@@ -413,24 +248,6 @@
 
 
   <!-- FINAL CTA -->
-<<<<<<< HEAD
-  <section class="px-5 py-20 md:py-28">
-    <div class="container-x text-center">
-
-      <p class="pre-title">YOUR STORY STARTS HERE</p>
-
-      <h2 class="mx-auto mt-5 max-w-4xl font-oswald text-5xl uppercase leading-tight md:text-7xl">
-        Ready to make your
-        <span class="text-[#83BCE9]">next idea</span>
-        happen<span class="text-[#ffad18]">?</span>
-      </h2>
-
-      <a routerLink="/register"
-        class="mt-9 inline-flex items-center gap-4 bg-[#172B4D] px-8 py-4 text-sm font-bold text-white transition hover:bg-[#83BCE9] hover:text-[#172B4D]">
-        Join SkillBridge
-        <span class="text-lg">→</span>
-      </a>
-=======
   <section class="px-5 py-24 md:py-36">
 
     <div class="container-x">
@@ -471,7 +288,6 @@
         <span>SKILLBRIDGE / CREATIVE UNIVERSE</span>
         <span>DISCOVER · CONNECT · CREATE</span>
       </div>
->>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
 
     </div>
   </section>

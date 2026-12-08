@@ -39,11 +39,7 @@
     <!-- LOGO -->
     <a
       routerLink="/"
-<<<<<<< HEAD
-      class="flex items-center gap-2 text-[22px] font-medium tracking-[-0.03em] text-ink"
-=======
       class="flex items-center gap-2 text-[13px] font-medium tracking-[-0.03em] text-ink"
->>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
       (click)="close()"
     >
       <span class="grid h-8 w-8 place-items-center rounded-lg bg-accent">
@@ -61,15 +57,9 @@
         <li>
           <a
             [routerLink]="l.path"
-<<<<<<< HEAD
-            routerLinkActive="text-accent"
-            [routerLinkActiveOptions]="{ exact: true }"
-            class="text-[15px] font-medium text-body transition hover:text-ink"
-=======
             routerLinkActive="!text-[#2E5E97] !font-bold"
             [routerLinkActiveOptions]="{ exact: true }"
             class="text-[13px] font-medium text-body transition-all duration-300 hover:text-[#2E5E97]"
->>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
           >
             {{ l.label }}
           </a>
@@ -79,17 +69,10 @@
 
     <!-- DESKTOP BUTTONS -->
     <div class="hidden items-center gap-3 md:flex">
-<<<<<<< HEAD
-      <a routerLink="/login" class="text-[15px] font-medium text-ink">
-        Log in
-      </a>
-      <a routerLink="/register" class="btn btn-accent !py-2">
-=======
       <a routerLink="/login" class="text-[13px] font-medium text-ink">
         Log in
       </a>
       <a routerLink="/register" class="text-[13px] btn btn-accent !py-2">
->>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
         Register
       </a>
     </div>
@@ -120,14 +103,6 @@
         @for (l of links; track l.path) {
           <li>
             <a
-<<<<<<< HEAD
-              [routerLink]="l.path"
-              (click)="close()"
-              class="block rounded-lg px-3 py-3 text-[17px] font-medium text-ink hover:bg-ivory"
-            >
-              {{ l.label }}
-            </a>
-=======
   [routerLink]="l.path"
   routerLinkActive="!text-[#2E5E97] !font-bold bg-[#2E5E97]/10"
   [routerLinkActiveOptions]="{ exact: true }"
@@ -136,7 +111,6 @@
 >
   {{ l.label }}
 </a>
->>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
           </li>
         }
       </ul>

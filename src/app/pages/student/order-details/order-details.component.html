@@ -30,12 +30,8 @@
 
   <!-- Main Content -->
   <main class="main-content">
-    <!-- Back Button and Header -->
+    <!-- Page Header with Back Button on Right -->
     <div class="page-header">
-      <button class="back-button" (click)="backToOrders()">
-        <i class="ph ph-arrow-left"></i>
-        <span>Back to Orders</span>
-      </button>
       <div class="header-info">
         <h1 class="page-title">{{ order.name }}</h1>
         <span class="status-badge" [ngClass]="{
@@ -43,6 +39,10 @@
           'completed': order.status === 'Completed'
         }">{{ order.status }}</span>
       </div>
+      <button class="add-ticket-button" (click)="openAddTicketModal()">
+        <i class="ph ph-plus"></i>
+        <span>Add New Ticket</span>
+      </button>
     </div>
 
     <!-- Order Summary Card -->
@@ -122,12 +122,6 @@
             </div>
           </div>
 
-          <!-- Description -->
-          <div class="description-card glass-card">
-            <h3 class="section-title">Description</h3>
-            <p class="description-text">{{ order.description }}</p>
-          </div>
-
           <!-- Requirements -->
           <div class="requirements-card glass-card">
             <h3 class="section-title">Requirements</h3>
@@ -138,49 +132,6 @@
               </li>
             </ul>
           </div>
-
-          <!-- Progress Stats -->
-          <div class="stats-card glass-card">
-            <h3 class="section-title">Progress</h3>
-            <div class="stats-grid">
-              <div class="stat-item">
-                <div class="stat-icon todo">
-                  <i class="ph ph-circle"></i>
-                </div>
-                <div class="stat-info">
-                  <span class="stat-value">{{ getTaskCount('To Do') }}</span>
-                  <span class="stat-label">To Do</span>
-                </div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-icon in-progress">
-                  <i class="ph ph-arrow-clockwise"></i>
-                </div>
-                <div class="stat-info">
-                  <span class="stat-value">{{ getTaskCount('In Progress') }}</span>
-                  <span class="stat-label">In Progress</span>
-                </div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-icon in-review">
-                  <i class="ph ph-eye"></i>
-                </div>
-                <div class="stat-info">
-                  <span class="stat-value">{{ getTaskCount('In Review') }}</span>
-                  <span class="stat-label">In Review</span>
-                </div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-icon completed">
-                  <i class="ph ph-check-circle"></i>
-                </div>
-                <div class="stat-info">
-                  <span class="stat-value">{{ getTaskCount('Completed') }}</span>
-                  <span class="stat-label">Completed</span>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -188,7 +139,12 @@
       <div class="tasks-tab" *ngIf="activeTab === 'tasks'">
         <div class="tasks-board">
           <!-- To Do Column -->
-          <div class="task-column">
+          <div class="task-column"
+               cdkDropList
+               #todoList="cdkDropList"
+               [cdkDropListData]="getTasksByStatus('To Do')"
+               [cdkDropListConnectedTo]="[inProgressList, inReviewList, completedList]"
+               (cdkDropListDropped)="onTaskDrop($event, 'To Do')">
             <div class="column-header">
               <h3 class="column-title">
                 <i class="ph ph-circle"></i>
@@ -197,7 +153,12 @@
               </h3>
             </div>
             <div class="task-list">
-              <div class="task-card glass-card" *ngFor="let task of getTasksByStatus('To Do')">
+              <div class="task-card glass-card" 
+                   *ngFor="let task of getTasksByStatus('To Do')"
+                   cdkDrag>
+                <div class="drag-handle" cdkDragHandle>
+                  <i class="ph ph-dots-six-vertical"></i>
+                </div>
                 <h4 class="task-title">{{ task.title }}</h4>
                 <div class="task-meta">
                   <span class="task-priority" [ngClass]="getPriorityClass(task.priority)">
@@ -213,7 +174,12 @@
           </div>
 
           <!-- In Progress Column -->
-          <div class="task-column">
+          <div class="task-column"
+               cdkDropList
+               #inProgressList="cdkDropList"
+               [cdkDropListData]="getTasksByStatus('In Progress')"
+               [cdkDropListConnectedTo]="[todoList, inReviewList, completedList]"
+               (cdkDropListDropped)="onTaskDrop($event, 'In Progress')">
             <div class="column-header">
               <h3 class="column-title">
                 <i class="ph ph-arrow-clockwise"></i>
@@ -222,7 +188,12 @@
               </h3>
             </div>
             <div class="task-list">
-              <div class="task-card glass-card" *ngFor="let task of getTasksByStatus('In Progress')">
+              <div class="task-card glass-card" 
+                   *ngFor="let task of getTasksByStatus('In Progress')"
+                   cdkDrag>
+                <div class="drag-handle" cdkDragHandle>
+                  <i class="ph ph-dots-six-vertical"></i>
+                </div>
                 <h4 class="task-title">{{ task.title }}</h4>
                 <div class="task-meta">
                   <span class="task-priority" [ngClass]="getPriorityClass(task.priority)">
@@ -238,7 +209,12 @@
           </div>
 
           <!-- In Review Column -->
-          <div class="task-column">
+          <div class="task-column"
+               cdkDropList
+               #inReviewList="cdkDropList"
+               [cdkDropListData]="getTasksByStatus('In Review')"
+               [cdkDropListConnectedTo]="[todoList, inProgressList, completedList]"
+               (cdkDropListDropped)="onTaskDrop($event, 'In Review')">
             <div class="column-header">
               <h3 class="column-title">
                 <i class="ph ph-eye"></i>
@@ -247,7 +223,12 @@
               </h3>
             </div>
             <div class="task-list">
-              <div class="task-card glass-card" *ngFor="let task of getTasksByStatus('In Review')">
+              <div class="task-card glass-card" 
+                   *ngFor="let task of getTasksByStatus('In Review')"
+                   cdkDrag>
+                <div class="drag-handle" cdkDragHandle>
+                  <i class="ph ph-dots-six-vertical"></i>
+                </div>
                 <h4 class="task-title">{{ task.title }}</h4>
                 <div class="task-meta">
                   <span class="task-priority" [ngClass]="getPriorityClass(task.priority)">
@@ -263,7 +244,12 @@
           </div>
 
           <!-- Completed Column -->
-          <div class="task-column">
+          <div class="task-column"
+               cdkDropList
+               #completedList="cdkDropList"
+               [cdkDropListData]="getTasksByStatus('Completed')"
+               [cdkDropListConnectedTo]="[todoList, inProgressList, inReviewList]"
+               (cdkDropListDropped)="onTaskDrop($event, 'Completed')">
             <div class="column-header">
               <h3 class="column-title">
                 <i class="ph ph-check-circle"></i>
@@ -272,7 +258,12 @@
               </h3>
             </div>
             <div class="task-list">
-              <div class="task-card glass-card" *ngFor="let task of getTasksByStatus('Completed')">
+              <div class="task-card glass-card" 
+                   *ngFor="let task of getTasksByStatus('Completed')"
+                   cdkDrag>
+                <div class="drag-handle" cdkDragHandle>
+                  <i class="ph ph-dots-six-vertical"></i>
+                </div>
                 <h4 class="task-title">{{ task.title }}</h4>
                 <div class="task-meta">
                   <span class="task-priority" [ngClass]="getPriorityClass(task.priority)">
@@ -294,7 +285,7 @@
         <div class="files-grid">
           <div class="file-card glass-card" *ngFor="let file of order.files">
             <div class="file-icon">
-              <i class="ph ph-file-{{ file.type.toLowerCase() }}"></i>
+              <i class="ph" [ngClass]="getFileIcon(file.type)"></i>
             </div>
             <div class="file-info">
               <h4 class="file-name">{{ file.name }}</h4>
@@ -349,6 +340,96 @@
       </div>
     </div>
   </main>
+
+  <!-- Add Ticket Modal -->
+  <div class="modal-overlay" *ngIf="showAddTicketModal" (click)="closeAddTicketModal()">
+    <div class="modal-content glass-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">
+          <i class="ph ph-ticket"></i>
+          Add New Ticket
+        </h2>
+        <button class="close-modal-button" (click)="closeAddTicketModal()">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      
+      <form class="ticket-form" (ngSubmit)="submitNewTicket()">
+        <div class="form-group">
+          <label for="ticketTitle">Ticket Title <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="ticketTitle" 
+            class="form-input"
+            [(ngModel)]="newTicket.title"
+            name="title"
+            placeholder="Enter ticket title"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="ticketDescription">Description</label>
+          <textarea 
+            id="ticketDescription" 
+            class="form-textarea"
+            [(ngModel)]="newTicket.description"
+            name="description"
+            placeholder="Enter ticket description"
+            rows="4"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ticketPriority">Priority</label>
+            <select 
+              id="ticketPriority" 
+              class="form-select"
+              [(ngModel)]="newTicket.priority"
+              name="priority">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="ticketDueDate">Due Date <span class="required">*</span></label>
+            <input 
+              type="date" 
+              id="ticketDueDate" 
+              class="form-input"
+              [(ngModel)]="newTicket.dueDate"
+              name="dueDate"
+              required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="ticketStatus">Status</label>
+          <select 
+            id="ticketStatus" 
+            class="form-select"
+            [(ngModel)]="newTicket.status"
+            name="status">
+            <option value="To Do">To Do</option>
+            <option value="In Progress">In Progress</option>
+            <option value="In Review">In Review</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" (click)="closeAddTicketModal()">
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-primary" [disabled]="!newTicket.title || !newTicket.dueDate">
+            <i class="ph ph-plus"></i>
+            Add Ticket
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 </div>
 
 <!-- No Order Found -->

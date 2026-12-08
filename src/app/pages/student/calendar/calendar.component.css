@@ -50,9 +50,8 @@ html, body {
   background: var(--glass);
   border: var(--glass-border);
   box-shadow: var(--glass-shadow);
-  border-radius: clamp(14px, 2vw, 22px);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
 }
 
 /* ---------- Header ---------- */
@@ -61,81 +60,86 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 clamp(16px, 2.6vw, 32px);
+  padding: 0 clamp(20px, 2.4vw, 46px);
+  border-radius: 24px;
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: clamp(10px, 1.2vw, 14px);
-  font-size: clamp(16px, 2vw, 20px);
+  gap: 12px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 22px;
   font-weight: 600;
   color: var(--ink);
 }
 
-.logo i { font-size: clamp(24px, 3vw, 32px); }
+.logo i { 
+  color: var(--amber); 
+  font-size: 32px; 
+}
 
 .header-actions {
   display: flex;
-  gap: clamp(8px, 1vw, 12px);
+  gap: 18px;
 }
 
 .icon-button {
-  width: clamp(38px, 4.8vw, 48px);
-  height: clamp(38px, 4.8vw, 48px);
+  width: 42px;
+  height: 42px;
   border: none;
-  background: rgba(255,255,255,.65);
-  border-radius: 50%;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: clamp(18px, 2.2vw, 22px);
-  color: var(--ink-soft);
-  transition: all 0.2s;
+  transition: background-color .25s ease;
+  font-size: 26px;
 }
 
 .icon-button:hover {
-  background: rgba(255,255,255,.95);
-  transform: translateY(-1px);
+  background: rgba(255,255,255,.7);
 }
 
-/* ---------- Sidebar ---------- */
+/* ---------- Sidebar (floating pill) ---------- */
 .sidebar {
-  display: flex;
-  flex-direction: column;
-  padding: clamp(16px, 2.4vh, 24px) 0;
+  grid-row: 2;
+  align-self: center;
+  border-radius: 999px;
+  padding: clamp(10px, 2vh, 20px) 0;
 }
 
 .sidebar-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(10px, 1.6vh, 16px);
-  flex: 1;
+  gap: clamp(8px, 1.8vh, 18px);
 }
 
 .nav-item {
   position: relative;
-  width: clamp(44px, 5.6vw, 56px);
-  height: clamp(44px, 5.6vw, 56px);
-  border-radius: clamp(12px, 1.6vw, 16px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: clamp(22px, 2.8vw, 28px);
+  width: clamp(40px, 6vh, 54px);
+  height: clamp(40px, 6vh, 54px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
   cursor: pointer;
-  transition: all 0.2s;
-  color: var(--ink-soft);
+  transition: background-color .25s ease, box-shadow .25s ease;
 }
 
-.nav-item:hover {
-  background: rgba(255,255,255,.5);
+.nav-item i { 
+  font-size: clamp(22px, 3.2vh, 28px); 
+}
+
+.nav-item:hover { 
+  background: rgba(253,185,19,.15); 
 }
 
 .nav-item.active {
-  background: var(--ink);
-  color: white;
+  background: linear-gradient(145deg, #FFCB3D, var(--amber));
+  box-shadow: 0 8px 18px rgba(253,185,19,.45), inset 0 1px 0 rgba(255,255,255,.5);
 }
 
 .nav-item .badge {
@@ -153,33 +157,26 @@ html, body {
 }
 
 .nav-divider {
-  width: 32px;
+  width: 38px;
   height: 1px;
-  background: rgba(17, 24, 39, .15);
-  margin: clamp(6px, 1vh, 10px) 0;
+  background: var(--ink);
+  margin: clamp(4px, 1vh, 10px) 0;
 }
 
 /* ---------- Main Content ---------- */
-.main-content {
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(17, 24, 39, .2) transparent;
-}
-
-.main-content::-webkit-scrollbar {
-  width: 6px;
-}
-
-.main-content::-webkit-scrollbar-thumb {
-  background: rgba(17, 24, 39, .2);
-  border-radius: 3px;
+.main-content { 
+  grid-row: 2; 
+  min-width: 0; 
+  min-height: 0; 
+  overflow: hidden;
 }
 
 .calendar-content {
+  height: 100%;
   display: flex;
   flex-direction: column;
-  gap: clamp(20px, 2.8vh, 28px);
-  padding-bottom: clamp(20px, 2.8vh, 28px);
+  gap: clamp(14px, 2vh, 20px);
+  overflow: hidden;
 }
 
 /* ---------- Calendar Header ---------- */
@@ -229,7 +226,7 @@ html, body {
 .view-toggle {
   display: flex;
   background: rgba(255,255,255,.8);
-  border-radius: clamp(10px, 1.4vw, 14px);
+  border-radius: 14px;
   padding: 4px;
   gap: 4px;
   box-shadow: 0 2px 8px rgba(0,0,0,.08);
@@ -239,7 +236,7 @@ html, body {
   padding: clamp(8px, 1.2vh, 12px) clamp(16px, 2vw, 24px);
   border: none;
   background: transparent;
-  border-radius: clamp(8px, 1.2vw, 10px);
+  border-radius: 10px;
   cursor: pointer;
   font-size: clamp(13px, 1.6vw, 15px);
   font-weight: 500;
@@ -259,6 +256,12 @@ html, body {
 /* ---------- Calendar Card ---------- */
 .calendar-card {
   padding: clamp(20px, 2.8vw, 32px);
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
 
 .calendar-grid-header {
@@ -283,25 +286,41 @@ html, body {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: clamp(8px, 1.2vw, 12px);
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .calendar-day {
-  aspect-ratio: 1;
   background: rgba(255,255,255,.5);
-  border-radius: clamp(10px, 1.4vw, 14px);
-  padding: clamp(8px, 1.2vw, 12px);
+  border-radius: 14px;
+  padding: clamp(6px, 1vw, 10px);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: clamp(80px, 10vh, 110px);
+  overflow: hidden;
+}
+
+.calendar-day::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(255,255,255,0.1));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
 }
 
 .calendar-day:hover {
   background: rgba(255,255,255,.85);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,.1);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+
+.calendar-day:hover::before {
+  opacity: 1;
 }
 
 .calendar-day.other-month {

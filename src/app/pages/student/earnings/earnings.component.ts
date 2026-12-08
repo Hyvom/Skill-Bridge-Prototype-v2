@@ -24,6 +24,13 @@ export class EarningsComponent {
   completedOrders = '05';
   pendingOrders = '02';
   
+  // Color scheme matching dashboard
+  statColors = {
+    earnings: '#7BBDE8',      // Blue
+    completed: '#FDB913',     // Amber
+    pending: '#FF8A1F'        // Orange
+  };
+  
   chartMonths = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
   
   // 11 points for the earnings chart
@@ -39,6 +46,13 @@ export class EarningsComponent {
     { projectName: 'Project Name', date: 'Sep 19, 2026', amount: '+150 DT', icon: 'ph-image' },
     { projectName: 'Project Name', date: 'Oct 28, 2026', amount: '+180 DT', icon: 'ph-image' }
   ];
+
+  // Transaction colors (cycling through theme colors)
+  transactionColors = ['#FDB913', '#DDE05A', '#7BBDE8', '#FF8A1F'];
+
+  getTransactionColor(index: number): string {
+    return this.transactionColors[index % this.transactionColors.length];
+  }
 
   selectedPeriod = 'Last 6 Months';
 

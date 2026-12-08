@@ -1,0 +1,137 @@
+<div class="messages-page">
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <i class="ph ph-graduation-cap"></i>
+      <span>SkillBridge.TN</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-button"><i class="ph ph-bell"></i></button>
+      <button class="icon-button"><i class="ph ph-moon"></i></button>
+      <button class="icon-button"><i class="ph ph-user"></i></button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-content">
+      <div class="nav-item" (click)="navigateToHome()"><i class="ph ph-house"></i></div>
+      <div class="nav-item" (click)="navigateToProjects()"><i class="ph ph-folder"></i></div>
+      <div class="nav-item" (click)="navigateToRequests()"><i class="ph ph-clipboard-text"></i></div>
+      <div class="nav-item active" (click)="navigateToMessages()"><i class="ph ph-chats"></i></div>
+      <div class="nav-item" (click)="navigateToCalendar()"><i class="ph ph-calendar-dots"></i></div>
+      <div class="nav-item" (click)="navigateToOrders()"><i class="ph ph-shopping-bag"></i></div>
+      <div class="nav-item" (click)="navigateToEarnings()"><i class="ph ph-chart-bar"></i></div>
+      <div class="nav-divider"></div>
+      <div class="nav-item" (click)="navigateToSettings()"><i class="ph ph-gear"></i></div>
+      <div class="nav-item" (click)="logout()"><i class="ph ph-sign-out"></i></div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <h1 class="page-title">Messages</h1>
+
+    <div class="messages-layout">
+      <!-- Conversations List -->
+      <div class="conversations-panel glass-card">
+        <div class="conversations-list">
+          <div 
+            class="conversation-item"
+            *ngFor="let conversation of conversations"
+            [class.active]="selectedConversation?.id === conversation.id"
+            [class.unread]="conversation.unread"
+            (click)="selectConversation(conversation)">
+            <div class="avatar">
+              <div class="avatar-text">{{ conversation.companyAvatar }}</div>
+              <span class="online-indicator" *ngIf="conversation.online"></span>
+            </div>
+            <div class="conversation-info">
+              <div class="conversation-header">
+                <h4 class="company-name">{{ conversation.companyName }}</h4>
+                <span class="timestamp">{{ conversation.timestamp }}</span>
+              </div>
+              <p class="last-message">{{ conversation.lastMessage }}</p>
+            </div>
+            <div class="unread-badge" *ngIf="conversation.unread"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Area -->
+      <div class="chat-panel glass-card" *ngIf="selectedConversation">
+        <!-- Chat Header -->
+        <div class="chat-header">
+          <div class="chat-contact">
+            <div class="avatar">
+              <div class="avatar-text">{{ selectedConversation.companyAvatar }}</div>
+              <span class="online-indicator" *ngIf="selectedConversation.online"></span>
+            </div>
+            <div class="contact-info">
+              <h3 class="contact-name">{{ selectedConversation.companyName }}</h3>
+              <span class="contact-status" [class.online]="selectedConversation.online">
+                {{ selectedConversation.online ? 'Online' : 'Offline' }}
+              </span>
+            </div>
+          </div>
+          <div class="chat-actions">
+            <button class="icon-button" (click)="startVideoCall()">
+              <i class="ph ph-video-camera"></i>
+            </button>
+            <button class="icon-button" (click)="startVoiceCall()">
+              <i class="ph ph-phone"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Messages Container -->
+        <div class="messages-container">
+          <div 
+            class="message-wrapper"
+            *ngFor="let message of selectedConversation.messages"
+            [class.sent]="message.isSent"
+            [class.received]="!message.isSent">
+            <div class="message-bubble">
+              <p class="message-text">{{ message.text }}</p>
+              <div class="message-meta">
+                <span class="message-time">{{ message.timestamp }}</span>
+                <span class="read-status" *ngIf="message.isSent">
+                  <i class="ph ph-checks" *ngIf="message.isRead"></i>
+                  <i class="ph ph-check" *ngIf="!message.isRead"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message Input -->
+        <div class="message-input-container">
+          <button class="icon-button attach-button" (click)="openAttachments()">
+            <i class="ph ph-paperclip"></i>
+          </button>
+          <input 
+            type="text" 
+            class="message-input" 
+            placeholder="Type a message..."
+            [(ngModel)]="newMessageText"
+            (keyup.enter)="sendMessage()">
+          <button class="icon-button emoji-button" (click)="openEmoji()">
+            <i class="ph ph-smiley"></i>
+          </button>
+          <button class="send-button" (click)="sendMessage()">
+            <i class="ph ph-paper-plane-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="chat-panel glass-card empty-chat" *ngIf="!selectedConversation">
+        <div class="empty-state">
+          <i class="ph ph-chats-circle"></i>
+          <h3>No conversation selected</h3>
+          <p>Choose a conversation from the list to start messaging</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

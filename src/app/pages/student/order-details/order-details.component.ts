@@ -1,11 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
+import { CdkDragDrop, DragDropModule, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
+import { FormsModule } from '@angular/forms';
+
+type TaskStatus = 'To Do' | 'In Progress' | 'In Review' | 'Completed';
 
 interface Task {
   id: number;
   title: string;
-  status: 'To Do' | 'In Progress' | 'In Review' | 'Completed';
+  status: TaskStatus;
   priority: 'Low' | 'Medium' | 'High';
   dueDate: string;
   assignee?: string;
@@ -31,7 +35,7 @@ interface OrderDetails {
 @Component({
   selector: 'app-order-details',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule, DragDropModule],
   templateUrl: './order-details.component.html',
   styleUrl: './order-details.component.css'
 })
@@ -39,6 +43,25 @@ export class OrderDetailsComponent implements OnInit {
   activeTab: 'overview' | 'tasks' | 'files' | 'activity' = 'overview';
   orderId: number = 0;
   order: OrderDetails | null = null;
+
+  // Stable arrays used by the drag & drop columns
+  readonly statuses: TaskStatus[] = ['To Do', 'In Progress', 'In Review', 'Completed'];
+  columns: Record<TaskStatus, Task[]> = {
+    'To Do': [],
+    'In Progress': [],
+    'In Review': [],
+    'Completed': []
+  };
+
+  // Add Ticket Modal
+  showAddTicketModal: boolean = false;
+  newTicket = {
+    title: '',
+    description: '',
+    priority: 'Medium' as 'Low' | 'Medium' | 'High',
+    dueDate: '',
+    status: 'To Do' as TaskStatus
+  };
 
   // Mock data for orders
   private mockOrders: OrderDetails[] = [
@@ -147,6 +170,12 @@ export class OrderDetailsComponent implements OnInit {
 
   loadOrderDetails(): void {
     this.order = this.mockOrders.find(o => o.id === this.orderId) || null;
+    this.buildColumns();
+  }
+
+  private buildColumns(): void {
+    this.statuses.forEach(s => (this.columns[s] = []));
+    this.order?.tasks.forEach(t => this.columns[t.status].push(t));
   }
 
   setActiveTab(tab: 'overview' | 'tasks' | 'files' | 'activity'): void {
@@ -154,8 +183,7 @@ export class OrderDetailsComponent implements OnInit {
   }
 
   getTasksByStatus(status: string): Task[] {
-    if (!this.order) return [];
-    return this.order.tasks.filter(task => task.status === status);
+    return this.columns[status as TaskStatus] ?? [];
   }
 
   getTaskCount(status: string): number {
@@ -170,12 +198,95 @@ export class OrderDetailsComponent implements OnInit {
     return status.toLowerCase().replace(/\s+/g, '-');
   }
 
+  getFileIcon(type: string): string {
+    const icons: Record<string, string> = {
+      pdf: 'ph-file-pdf',
+      zip: 'ph-file-zip',
+      figma: 'ph-figma-logo'
+    };
+    return icons[type.toLowerCase()] ?? 'ph-file';
+  }
+
+  private formatDate(iso: string): string {
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric'
+    });
+  }
+
   downloadFile(file: any): void {
     console.log('Downloading file:', file.name);
   }
 
+  onTaskDrop(event: CdkDragDrop<Task[]>, newStatus: string): void {
+    if (event.previousContainer === event.container) {
+      // Same column - reorder
+      moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
+    } else {
+      // Different column - transfer and update status
+      transferArrayItem(
+        event.previousContainer.data,
+        event.container.data,
+        event.previousIndex,
+        event.currentIndex
+      );
+
+      const task = event.container.data[event.currentIndex];
+      task.status = newStatus as TaskStatus;
+    }
+
+    // Keep order.tasks in sync with the columns
+    if (this.order) {
+      this.order.tasks = this.statuses.flatMap(s => this.columns[s]);
+    }
+  }
+
   backToOrders(): void {
     this.router.navigate(['/my-orders']);
+  }
+
+  openAddTicketModal(): void {
+    this.showAddTicketModal = true;
+  }
+
+  closeAddTicketModal(): void {
+    this.showAddTicketModal = false;
+    this.resetTicketForm();
+  }
+
+  resetTicketForm(): void {
+    this.newTicket = {
+      title: '',
+      description: '',
+      priority: 'Medium',
+      dueDate: '',
+      status: 'To Do'
+    };
+  }
+
+  submitNewTicket(): void {
+    if (!this.order || !this.newTicket.title || !this.newTicket.dueDate) {
+      return;
+    }
+
+    const newTask: Task = {
+      id: Math.max(0, ...this.order.tasks.map(t => t.id)) + 1,
+      title: this.newTicket.title,
+      status: this.newTicket.status,
+      priority: this.newTicket.priority,
+      dueDate: this.formatDate(this.newTicket.dueDate)
+    };
+
+    this.order.tasks.push(newTask);
+    this.columns[newTask.status].push(newTask);
+    this.closeAddTicketModal();
+
+    // Switch to tasks tab to show the new ticket
+    this.activeTab = 'tasks';
+
+    console.log('New ticket added:', newTask);
   }
 
   // Navigation methods
@@ -188,7 +299,7 @@ export class OrderDetailsComponent implements OnInit {
   }
 
   navigateToRequests(): void {
-    console.log('Navigate to requests');
+    this.router.navigate(['/requests']);
   }
 
   navigateToMessages(): void {
