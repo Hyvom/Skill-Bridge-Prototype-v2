@@ -1,84 +1,109 @@
-<div class="orders-container">
+<div class="grid min-h-screen grid-cols-[clamp(70px,7vw,90px)_minmax(0,1fr)] grid-rows-[clamp(60px,8.5vh,78px)_minmax(0,1fr)] gap-x-[clamp(20px,2.4vw,34px)] gap-y-[clamp(14px,2.6vh,26px)] px-[clamp(16px,2.4vw,30px)] py-[clamp(14px,3vh,28px)] font-['Inter',sans-serif] text-adm-ink [background:radial-gradient(circle_at_8%_12%,rgba(253,185,19,.14),transparent_38%),radial-gradient(circle_at_92%_88%,rgba(123,189,232,.18),transparent_40%),radial-gradient(circle_at_60%_100%,rgba(221,224,90,.18),transparent_35%),#FFFEF8] max-md:grid-cols-1">
+
   <!-- Header -->
-  <header class="header">
-    <div class="logo">
-      <i class="ph ph-graduation-cap"></i>
+  <header class="glass col-span-full flex items-center justify-between rounded-3xl px-[clamp(20px,2.4vw,46px)]">
+    <div class="flex items-center gap-3 font-oswald text-[22px] font-semibold text-adm-ink">
+      <i class="ph ph-graduation-cap text-[32px] text-adm-yellow"></i>
       <span>SkillBridge.TN</span>
     </div>
-    <div class="header-actions">
-      <button class="icon-button"><i class="ph ph-bell"></i></button>
-      <button class="icon-button"><i class="ph ph-moon"></i></button>
-      <button class="icon-button"><i class="ph ph-user"></i></button>
+    <div class="flex gap-[18px]">
+      <button class="grid size-[42px] cursor-pointer place-items-center rounded-xl bg-transparent text-[26px] text-adm-ink transition-colors duration-[250ms] hover:bg-white/70"><i class="ph ph-bell"></i></button>
+      <button class="grid size-[42px] cursor-pointer place-items-center rounded-xl bg-transparent text-[26px] text-adm-ink transition-colors duration-[250ms] hover:bg-white/70"><i class="ph ph-moon"></i></button>
+      <button class="grid size-[42px] cursor-pointer place-items-center rounded-xl bg-transparent text-[26px] text-adm-ink transition-colors duration-[250ms] hover:bg-white/70"><i class="ph ph-user"></i></button>
     </div>
   </header>
 
   <!-- Sidebar -->
-  <aside class="sidebar">
-    <div class="sidebar-content">
-      <div class="nav-item" (click)="navigateToHome()"><i class="ph ph-house"></i></div>
-      <div class="nav-item" (click)="navigateToProjects()"><i class="ph ph-folder"></i></div>
-      <div class="nav-item" (click)="navigateToRequests()"><i class="ph ph-clipboard-text"></i></div>
-      <div class="nav-item" (click)="navigateToMessages()"><i class="ph ph-chats"></i></div>
-      <div class="nav-item" (click)="navigateToCalendar()"><i class="ph ph-calendar-dots"></i></div>
-      <div class="nav-item active" (click)="navigateToOrders()"><i class="ph ph-shopping-bag"></i></div>
-      <div class="nav-item" (click)="navigateToEarnings()"><i class="ph ph-chart-bar"></i></div>
-      <div class="nav-divider"></div>
-      <div class="nav-item" (click)="navigateToSettings()"><i class="ph ph-gear"></i></div>
-      <div class="nav-item" (click)="logout()"><i class="ph ph-sign-out"></i></div>
+  <aside class="glass sticky top-[clamp(14px,3vh,28px)] row-start-2 self-start rounded-full py-[clamp(10px,2vh,20px)] max-md:hidden">
+    <div class="flex flex-col items-center gap-[clamp(8px,1.8vh,18px)]">
+      <div (click)="navigateToHome()" class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-house"></i></div>
+      <div (click)="navigateToProjects()" class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-folder"></i></div>
+      <div (click)="navigateToRequests()" class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-clipboard-text"></i></div>
+      <div (click)="navigateToMessages()" class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-chats"></i></div>
+      <div (click)="navigateToCalendar()" class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-calendar-dots"></i></div>
+      <!-- active item -->
+      <div (click)="navigateToOrders()" class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full bg-[linear-gradient(145deg,#FFCB3D,#FDB913)] text-adm-ink shadow-[0_8px_18px_rgba(253,185,19,.45),inset_0_1px_0_rgba(255,255,255,.5)] transition-[background-color,box-shadow] duration-[250ms] [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-shopping-bag"></i></div>
+      <div (click)="navigateToEarnings()" class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-chart-bar"></i></div>
+      <div class="my-[clamp(4px,1vh,10px)] h-px w-[38px] bg-adm-ink"></div>
+      <div (click)="navigateToSettings()" class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-gear"></i></div>
+      <div (click)="logout()" class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-sign-out"></i></div>
     </div>
   </aside>
 
   <!-- Main Content -->
-  <main class="main-content">
+  <main class="row-start-2 flex min-w-0 flex-col gap-[clamp(20px,3vh,32px)] pb-[clamp(20px,3vh,32px)]">
+
     <!-- Page Header -->
-    <div class="page-header">
-      <h1 class="page-title">My Orders</h1>
+    <div class="flex flex-wrap items-center justify-between gap-4 max-md:flex-col max-md:items-stretch">
+      <h1 class="m-0 font-oswald text-[length:clamp(28px,4vh,36px)] font-semibold text-adm-ink">My Orders</h1>
     </div>
 
     <!-- Filter Tabs -->
-    <div class="filter-tabs glass-card">
-      <button 
-        class="filter-tab" 
-        [class.active]="selectedFilter === 'all'"
+    <div class="glass mb-[clamp(16px,2vh,24px)] flex gap-1 rounded-xl p-1.5">
+      <button
+        class="rounded-lg px-5 py-2.5 text-sm font-semibold transition-all duration-300"
+        [class]="selectedFilter === 'all' ? 'bg-adm-yellow/20 text-adm-yellow' : 'bg-transparent text-adm-ink hover:bg-adm-yellow/10'"
         (click)="setFilter('all')">
         All
       </button>
-      <button 
-        class="filter-tab" 
-        [class.active]="selectedFilter === 'in-progress'"
+      <button
+        class="rounded-lg px-5 py-2.5 text-sm font-semibold transition-all duration-300"
+        [class]="selectedFilter === 'in-progress' ? 'bg-adm-yellow/20 text-adm-yellow' : 'bg-transparent text-adm-ink hover:bg-adm-yellow/10'"
         (click)="setFilter('in-progress')">
         In Progress
       </button>
-      <button 
-        class="filter-tab" 
-        [class.active]="selectedFilter === 'completed'"
+      <button
+        class="rounded-lg px-5 py-2.5 text-sm font-semibold transition-all duration-300"
+        [class]="selectedFilter === 'completed' ? 'bg-adm-yellow/20 text-adm-yellow' : 'bg-transparent text-adm-ink hover:bg-adm-yellow/10'"
         (click)="setFilter('completed')">
         Completed
       </button>
     </div>
 
     <!-- Project List -->
-    <div class="project-list">
-      <div class="project-card glass-card" *ngFor="let project of filteredProjects">
-        <div class="project-image">
-          <img [src]="project.image" [alt]="project.name">
+    <div class="flex flex-col gap-[clamp(16px,2vh,20px)]">
+
+      <div class="glass group relative flex cursor-pointer gap-5 overflow-visible rounded-2xl p-[clamp(18px,2.4vh,24px)] transition-all duration-[400ms] hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(60,50,20,.16),0_8px_16px_rgba(60,50,20,.08),inset_0_1px_0_#fff] max-md:flex-col"
+           *ngFor="let project of filteredProjects"
+           (click)="viewProjectDetails(project)">
+
+        <!-- hover shimmer -->
+        <div class="pointer-events-none absolute inset-0 rounded-2xl bg-[linear-gradient(135deg,rgba(253,185,19,.08),transparent)] opacity-0 transition-opacity duration-[400ms] group-hover:opacity-100"></div>
+
+        <!-- Image -->
+        <div class="size-[120px] shrink-0 overflow-hidden rounded-[10px] border-[1.5px] border-adm-ink/10 bg-gray-100 transition-all duration-[400ms] group-hover:scale-105 group-hover:-rotate-2 group-hover:border-adm-yellow">
+          <img class="size-full object-cover transition-transform duration-[400ms] group-hover:scale-110" [src]="project.image" [alt]="project.name">
         </div>
-        <div class="project-content">
-          <div class="project-info">
-            <h4 class="project-title">{{ project.name }}</h4>
-            <p class="project-company">{{ project.companyName }}</p>
-            <p class="project-date" *ngIf="project.deadline">Deadline: {{ project.deadline }}</p>
-            <p class="project-date" *ngIf="project.delivered">Delivered: {{ project.delivered }}</p>
+
+        <!-- Content -->
+        <div class="flex flex-1 items-center justify-between gap-5 max-md:flex-col max-md:items-stretch">
+
+          <!-- Info -->
+          <div class="flex-1">
+            <h4 class="mb-1 font-oswald text-xl font-semibold text-adm-ink transition-colors duration-300 group-hover:text-adm-yellow">{{ project.name }}</h4>
+            <p class="mb-2 text-sm text-[#1F2937]">{{ project.companyName }}</p>
+            <p class="mt-1 text-[13px] text-[#1F2937]" *ngIf="project.deadline">Deadline: {{ project.deadline }}</p>
+            <p class="mt-1 text-[13px] text-[#1F2937]" *ngIf="project.delivered">Delivered: {{ project.delivered }}</p>
           </div>
-          <div class="project-actions">
-            <span class="status-badge" [ngClass]="{
-              'in-progress': project.status === 'In Progress',
-              'completed': project.status === 'Completed'
-            }">{{ project.status }}</span>
-            <button class="btn btn-outline" (click)="viewProjectDetails(project)">View Details</button>
+
+          <!-- Actions -->
+          <div class="flex shrink-0 flex-col items-end gap-3 max-md:flex-row max-md:items-center max-md:justify-between">
+            <span class="inline-flex items-center rounded-lg border-[1.5px] px-4 py-2 text-sm font-semibold"
+                  [class]="project.status === 'Completed'
+                    ? 'border-[#DDE05A]/50 bg-[#DDE05A]/30 text-[#4d5d00]'
+                    : 'border-adm-blue/40 bg-adm-blue/20 text-[#0369a1]'">
+              {{ project.status }}
+            </span>
+            <button class="inline-flex cursor-pointer items-center gap-2 rounded-[10px] border-[1.5px] border-adm-ink bg-transparent px-5 py-[11px] text-sm font-semibold text-adm-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-adm-ink hover:text-white"
+                    (click)="viewProjectDetails(project); $event.stopPropagation()">
+              View Details
+            </button>
           </div>
+
         </div>
       </div>
+
     </div>
   </main>
+
 </div>

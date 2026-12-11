@@ -29,7 +29,6 @@ interface Project {
   standalone: true,
   imports: [CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './student-dashboard.component.html',
-  styleUrls: ['./student-dashboard.component.css']
 })
 export class StudentDashboardComponent {
   constructor(private router: Router) {}

@@ -23,7 +23,6 @@ interface Project {
   standalone: true,
   imports: [CommonModule],
   templateUrl: './my-orders.component.html',
-  styleUrl: './my-orders.component.css'
 })
 export class MyOrdersComponent {
   selectedFilter: 'all' | 'in-progress' | 'completed' = 'all';

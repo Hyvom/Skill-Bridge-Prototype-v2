@@ -1,120 +1,172 @@
-<div class="dashboard-container">
+<div class="grid h-screen grid-cols-[clamp(70px,7vw,90px)_minmax(0,1fr)] grid-rows-[clamp(60px,8.5vh,78px)_minmax(0,1fr)] gap-x-[clamp(20px,2.4vw,34px)] gap-y-[clamp(14px,2.6vh,26px)] overflow-hidden px-[clamp(16px,2.4vw,30px)] py-[clamp(14px,3vh,28px)] font-['Inter',sans-serif] text-adm-ink [background:radial-gradient(circle_at_8%_12%,rgba(253,185,19,.14),transparent_38%),radial-gradient(circle_at_92%_88%,rgba(123,189,232,.18),transparent_40%),radial-gradient(circle_at_60%_100%,rgba(221,224,90,.18),transparent_35%),#FFFEF8] max-[900px]:h-auto max-[900px]:min-h-screen max-[900px]:overflow-visible">
+
   <!-- Header -->
-  <header class="header">
-    <div class="logo">
-      <i class="ph ph-graduation-cap"></i>
+  <header class="glass col-span-full flex items-center justify-between rounded-3xl px-[clamp(20px,2.4vw,46px)]">
+    <div class="flex items-center gap-3 font-oswald text-[22px] font-semibold text-adm-ink">
+      <i class="ph ph-graduation-cap text-[32px] text-adm-yellow"></i>
       <span>SkillBridge.TN</span>
     </div>
-    <div class="header-actions">
-      <button class="icon-button"><i class="ph ph-bell"></i></button>
-      <button class="icon-button"><i class="ph ph-moon"></i></button>
-      <button class="icon-button"><i class="ph ph-user"></i></button>
+    <div class="flex gap-[18px]">
+      <button class="grid size-[42px] cursor-pointer place-items-center rounded-xl bg-transparent text-[26px] text-adm-ink transition-colors duration-[250ms] hover:bg-white/70"><i class="ph ph-bell"></i></button>
+      <button class="grid size-[42px] cursor-pointer place-items-center rounded-xl bg-transparent text-[26px] text-adm-ink transition-colors duration-[250ms] hover:bg-white/70"><i class="ph ph-moon"></i></button>
+      <button class="grid size-[42px] cursor-pointer place-items-center rounded-xl bg-transparent text-[26px] text-adm-ink transition-colors duration-[250ms] hover:bg-white/70"><i class="ph ph-user"></i></button>
     </div>
   </header>
 
   <!-- Sidebar -->
-  <aside class="sidebar">
-    <div class="sidebar-content">
-      <a class="nav-item" routerLink="/student-dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i class="ph ph-house"></i></a>
-      <a class="nav-item" routerLink="/my-projects" routerLinkActive="active"><i class="ph ph-folder"></i></a>
-      <a class="nav-item" routerLink="/requests" routerLinkActive="active"><i class="ph ph-clipboard-text"></i></a>
-      <a class="nav-item" routerLink="/messages" routerLinkActive="active"><i class="ph ph-chats"></i></a>
-      <a class="nav-item" routerLink="/calendar" routerLinkActive="active"><i class="ph ph-calendar-dots"></i></a>
-      <a class="nav-item" routerLink="/my-orders" routerLinkActive="active"><i class="ph ph-shopping-bag"></i></a>
-      <a class="nav-item" routerLink="/earnings" routerLinkActive="active"><i class="ph ph-chart-bar"></i></a>
-      <div class="nav-divider"></div>
-      <a class="nav-item" routerLink="/settings" routerLinkActive="active"><i class="ph ph-gear"></i></a>
-      <div class="nav-item" (click)="logout()"><i class="ph ph-sign-out"></i></div>
+  <aside class="glass row-start-2 self-center rounded-full py-[clamp(10px,2vh,20px)]">
+    <div class="flex flex-col items-center gap-[clamp(8px,1.8vh,18px)]">
+      <a routerLink="/student-dashboard" routerLinkActive="!bg-[linear-gradient(145deg,#FFCB3D,#FDB913)] !shadow-[0_8px_18px_rgba(253,185,19,.45),inset_0_1px_0_rgba(255,255,255,.5)]" [routerLinkActiveOptions]="{exact:true}"
+         class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink no-underline transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-house"></i></a>
+      <a routerLink="/my-projects" routerLinkActive="!bg-[linear-gradient(145deg,#FFCB3D,#FDB913)] !shadow-[0_8px_18px_rgba(253,185,19,.45),inset_0_1px_0_rgba(255,255,255,.5)]"
+         class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink no-underline transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-folder"></i></a>
+      <a routerLink="/requests" routerLinkActive="!bg-[linear-gradient(145deg,#FFCB3D,#FDB913)] !shadow-[0_8px_18px_rgba(253,185,19,.45),inset_0_1px_0_rgba(255,255,255,.5)]"
+         class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink no-underline transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-clipboard-text"></i></a>
+      <a routerLink="/messages" routerLinkActive="!bg-[linear-gradient(145deg,#FFCB3D,#FDB913)] !shadow-[0_8px_18px_rgba(253,185,19,.45),inset_0_1px_0_rgba(255,255,255,.5)]"
+         class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink no-underline transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-chats"></i></a>
+      <a routerLink="/calendar" routerLinkActive="!bg-[linear-gradient(145deg,#FFCB3D,#FDB913)] !shadow-[0_8px_18px_rgba(253,185,19,.45),inset_0_1px_0_rgba(255,255,255,.5)]"
+         class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink no-underline transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-calendar-dots"></i></a>
+      <a routerLink="/my-orders" routerLinkActive="!bg-[linear-gradient(145deg,#FFCB3D,#FDB913)] !shadow-[0_8px_18px_rgba(253,185,19,.45),inset_0_1px_0_rgba(255,255,255,.5)]"
+         class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink no-underline transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-shopping-bag"></i></a>
+      <a routerLink="/earnings" routerLinkActive="!bg-[linear-gradient(145deg,#FFCB3D,#FDB913)] !shadow-[0_8px_18px_rgba(253,185,19,.45),inset_0_1px_0_rgba(255,255,255,.5)]"
+         class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink no-underline transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-chart-bar"></i></a>
+      <div class="my-[clamp(4px,1vh,10px)] h-px w-[38px] bg-adm-ink"></div>
+      <a routerLink="/settings" routerLinkActive="!bg-[linear-gradient(145deg,#FFCB3D,#FDB913)] !shadow-[0_8px_18px_rgba(253,185,19,.45),inset_0_1px_0_rgba(255,255,255,.5)]"
+         class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink no-underline transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-gear"></i></a>
+      <div (click)="logout()"
+           class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-sign-out"></i></div>
     </div>
   </aside>
 
   <!-- Main Content -->
-  <main class="main-content">
-    <div class="dashboard-content">
+  <main class="row-start-2 min-h-0 min-w-0">
+    <div class="grid h-full grid-rows-[minmax(0,.45fr)_minmax(0,1fr)_minmax(0,.64fr)] gap-[clamp(14px,3vh,32px)] max-[900px]:grid-rows-none max-[900px]:gap-4">
 
       <!-- Stats -->
-      <div class="stats-grid">
-        <div class="stat-card" *ngFor="let card of statCards">
-          <i class="ph" [ngClass]="card.icon"></i>
-          <h2 [style.color]="card.countColor">{{ card.count }}</h2>
-          <p>{{ card.label }}</p>
+      <div class="grid grid-cols-4 gap-[clamp(14px,1.8vw,20px)] min-h-0 max-[900px]:grid-cols-2">
+        <div class="glass group relative cursor-pointer overflow-hidden rounded-3xl flex flex-col items-center justify-center gap-[clamp(2px,.8vh,8px)] min-h-0 transition-all duration-[400ms] hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(60,50,20,.18),0_8px_16px_rgba(60,50,20,.08),inset_0_1px_0_#fff]"
+             *ngFor="let card of statCards">
+          <!-- shimmer -->
+          <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,.1))] opacity-0 transition-opacity duration-[400ms] group-hover:opacity-100"></div>
+          <i class="ph text-[length:clamp(26px,4vh,36px)] text-adm-ink transition-transform duration-[400ms] group-hover:scale-[1.15] group-hover:rotate-[5deg]" [ngClass]="card.icon"></i>
+          <h2 class="m-0 font-oswald text-[length:clamp(28px,5vh,42px)] font-semibold leading-[1.1] transition-transform duration-300 group-hover:scale-105" [style.color]="card.countColor">{{ card.count }}</h2>
+          <p class="m-0 text-[13px] font-medium text-adm-ink transition-transform duration-300 group-hover:translate-y-0.5">{{ card.label }}</p>
         </div>
       </div>
 
       <!-- Recent Activity + Earnings -->
-      <div class="content-grid">
-        <div class="card activity-card">
-          <button class="expand-button"><i class="ph ph-arrow-up-right"></i></button>
-          <div class="card-header"><h3>Recent Activity</h3></div>
-          <div class="activity-list">
-            <div class="activity-item" *ngFor="let activity of recentActivities">
-              <div class="activity-icon">
-                <i class="ph" [ngClass]="activity.icon"></i>
+      <div class="grid grid-cols-[1.08fr_1fr] gap-[clamp(16px,2vw,22px)] min-h-0 max-[900px]:grid-cols-1">
+
+        <!-- Activity Card -->
+        <div class="glass group/card relative flex cursor-pointer flex-col rounded-lg p-[clamp(14px,2.6vh,24px)_clamp(18px,2vw,22px)] min-h-0 transition-all duration-[400ms] hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(60,50,20,.16),0_8px_16px_rgba(60,50,20,.08),inset_0_1px_0_#fff] after:pointer-events-none after:absolute after:inset-0 after:rounded-lg after:bg-[linear-gradient(135deg,rgba(255,255,255,.3),transparent)] after:opacity-0 after:transition-opacity after:duration-[400ms] hover:after:opacity-100">
+          <button class="absolute -top-[22px] -right-4 z-[2] grid size-[46px] place-items-center rounded-full border border-white/85 bg-white text-adm-yellow shadow-[0_8px_20px_rgba(60,50,20,.14)] transition-transform duration-[250ms] hover:scale-[1.08] [&>i]:text-[18px]"><i class="ph ph-arrow-up-right"></i></button>
+          <div class="mb-[clamp(8px,1.6vh,16px)]">
+            <h3 class="m-0 font-oswald text-[length:clamp(18px,2.6vh,22px)] font-medium text-adm-yellow">Recent Activity</h3>
+          </div>
+          <div class="flex flex-1 flex-col min-h-0">
+            <div class="group/item flex flex-1 cursor-pointer items-center gap-3.5 border-b border-adm-ink px-2 py-3 -mx-2 rounded-lg transition-all duration-300 last:border-b-0 hover:bg-adm-yellow/[.08] hover:translate-x-1 hover:pl-3"
+                 *ngFor="let activity of recentActivities">
+              <div class="grid place-items-center transition-transform duration-300 group-hover/item:scale-110 group-hover/item:rotate-[5deg]">
+                <i class="ph text-[26px] text-adm-yellow" [ngClass]="activity.icon"></i>
               </div>
-              <div class="activity-content">
-                <h4>{{ activity.title }}</h4>
-                <p>{{ activity.company }} · {{ activity.time }}</p>
+              <div class="flex-1">
+                <h4 class="mb-[3px] text-[14.5px] font-semibold text-[#1F2937] transition-colors duration-300 group-hover/item:text-adm-yellow">{{ activity.title }}</h4>
+                <p class="m-0 text-[13px] text-[#1F2937]">{{ activity.company }} · {{ activity.time }}</p>
               </div>
-              <span class="badge" *ngIf="activity.badge">{{ activity.badge }}</span>
+              <span *ngIf="activity.badge"
+                    class="rounded px-3 py-[5px] text-[12px] font-medium border border-adm-yellow bg-[#FFF4D1] text-adm-yellow transition-all duration-300 group-hover/item:scale-105 group-hover/item:shadow-[0_2px_8px_rgba(253,185,19,.3)]">
+                {{ activity.badge }}
+              </span>
             </div>
           </div>
         </div>
 
-        <div class="card earnings-card">
-          <button class="expand-button"><i class="ph ph-arrow-up-right"></i></button>
-          <div class="card-header"><h3>Earnings Overview</h3></div>
-          <div class="chart-container">
-            <div class="chart">
-              <div class="chart-y-axis">
-                <span>750</span><span>500</span><span>250</span><span>0</span>
+        <!-- Earnings Card -->
+        <div class="glass group/card relative flex cursor-pointer flex-col rounded-lg p-[clamp(14px,2.6vh,24px)_clamp(18px,2vw,22px)] min-h-0 transition-all duration-[400ms] hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(60,50,20,.16),0_8px_16px_rgba(60,50,20,.08),inset_0_1px_0_#fff] after:pointer-events-none after:absolute after:inset-0 after:rounded-lg after:bg-[linear-gradient(135deg,rgba(255,255,255,.3),transparent)] after:opacity-0 after:transition-opacity after:duration-[400ms] hover:after:opacity-100">
+          <button class="absolute -top-[22px] -right-4 z-[2] grid size-[46px] place-items-center rounded-full border border-white/85 bg-white text-adm-blue shadow-[0_8px_20px_rgba(60,50,20,.14)] transition-transform duration-[250ms] hover:scale-[1.08] [&>i]:text-[18px]"><i class="ph ph-arrow-up-right"></i></button>
+          <div class="mb-[clamp(8px,1.6vh,16px)]">
+            <h3 class="m-0 font-oswald text-[length:clamp(18px,2.6vh,22px)] font-medium text-adm-blue">Earnings Overview</h3>
+          </div>
+          <div class="flex flex-1 min-h-0 animate-[fade-up_0.6s_cubic-bezier(0.22,1,0.36,1)_0.1s_both]">
+            <!-- Chart -->
+            <div class="flex-1 grid grid-cols-[36px_minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] gap-x-2 gap-y-2.5 min-h-0">
+              <!-- Y axis -->
+              <div class="flex flex-col justify-between text-[11px] text-[#1F2937]">
+                <span class="leading-none">750</span>
+                <span class="leading-none">500</span>
+                <span class="leading-none">250</span>
+                <span class="leading-none">0</span>
               </div>
-
-              <div class="chart-area">
-                <div class="grid-line"></div>
-                <div class="grid-line"></div>
-                <div class="grid-line"></div>
-                <div class="grid-line"></div>
-
-                <div class="plot">
-                  <svg class="chart-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <polyline [attr.points]="linePoints"></polyline>
-                  </svg>
-                  <span class="dot"
-                        *ngFor="let p of chartPoints; let i = index"
-                        [style.left.%]="i * 10"
-                        [style.top.%]="100 - p"></span>
-                  <span class="current-value">{{ currentEarnings }}</span>
-                </div>
+              <!-- Plot area -->
+              <div class="relative h-full min-h-[80px]">
+                <svg class="absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 110 100" preserveAspectRatio="none">
+                  <!-- grid lines -->
+                  <line x1="0" y1="0"      x2="110" y2="0"      stroke="rgba(17,24,39,.10)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+                  <line x1="0" y1="33.33"  x2="110" y2="33.33"  stroke="rgba(17,24,39,.10)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+                  <line x1="0" y1="66.66"  x2="110" y2="66.66"  stroke="rgba(17,24,39,.10)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+                  <line x1="0" y1="100"    x2="110" y2="100"    stroke="rgba(17,24,39,.10)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+                  <!-- line -->
+                  <polyline class="adm-line" [attr.points]="linePoints" fill="none" stroke="#7BBDE8" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" pathLength="1"/>
+                  <!-- dots -->
+                  <circle class="adm-dot"
+                          *ngFor="let p of chartPoints; let i = index"
+                          [attr.cx]="i * 10"
+                          [attr.cy]="100 - p"
+                          r="1.8"
+                          fill="#7BBDE8"
+                          vector-effect="non-scaling-stroke"
+                          [style.--d]="(i * 80 + 300) + 'ms'"/>
+                </svg>
+                <!-- current value label -->
+                <span class="absolute right-0 top-[15.3%] -translate-y-[calc(100%+6px)] whitespace-nowrap rounded bg-adm-blue px-2.5 py-1 text-[11px] font-medium text-white">{{ currentEarnings }}</span>
               </div>
-
-              <div class="chart-x-axis">
+              <!-- X axis -->
+              <div class="col-start-2 flex justify-between px-[6%] text-[11px] text-[#1F2937]">
                 <span *ngFor="let m of chartMonths">{{ m }}</span>
               </div>
             </div>
           </div>
         </div>
+
       </div>
 
       <!-- My Projects -->
-      <div class="card projects-card">
-        <button class="expand-button"><i class="ph ph-arrow-up-right"></i></button>
-        <div class="card-header"><h3>My Projects</h3></div>
-        <div class="projects-grid">
-          <div class="project-item" *ngFor="let project of projects">
-            <div class="project-thumbnail">
-              <img [src]="project.image" [alt]="project.title" (error)="$any($event.target).src='images/projects/Proj1.jpg'">
+      <div class="glass group/card relative flex cursor-pointer flex-col rounded-lg p-[clamp(14px,2.6vh,24px)_clamp(18px,2vw,22px)] min-h-0 transition-all duration-[400ms] hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(60,50,20,.16),0_8px_16px_rgba(60,50,20,.08),inset_0_1px_0_#fff] after:pointer-events-none after:absolute after:inset-0 after:rounded-lg after:bg-[linear-gradient(135deg,rgba(255,255,255,.3),transparent)] after:opacity-0 after:transition-opacity after:duration-[400ms] hover:after:opacity-100">
+        <button class="absolute -top-4 -right-5 z-[2] grid size-[46px] place-items-center rounded-full border border-white/85 bg-white text-[#DDE05A] shadow-[0_8px_20px_rgba(60,50,20,.14)] transition-transform duration-[250ms] hover:scale-[1.08] [&>i]:text-[18px]"><i class="ph ph-arrow-up-right"></i></button>
+        <div class="mb-[clamp(8px,1.6vh,16px)]">
+          <h3 class="m-0 font-oswald text-[length:clamp(18px,2.6vh,22px)] font-medium text-[#DDE05A]">My Projects</h3>
+        </div>
+        <div class="flex flex-1 min-h-0 grid-cols-3 [display:grid] items-center max-[900px]:grid-cols-1 max-[900px]:gap-4">
+
+          <div class="group/proj relative flex h-full max-h-[110px] cursor-pointer gap-3.5 pr-[clamp(12px,2vw,28px)] min-w-0 transition-all duration-[400ms] hover:translate-x-1 hover:pl-2 max-[900px]:border-r-0"
+               *ngFor="let project of projects; let last = last">
+            <!-- left accent bar -->
+            <div class="absolute -left-1 top-1/2 h-[80%] w-1 -translate-y-1/2 scale-y-0 rounded-sm bg-[linear-gradient(to_bottom,#DDE05A,#FDB913)] transition-transform duration-[400ms] group-hover/proj:scale-y-100"></div>
+
+            <!-- Thumbnail -->
+            <div class="relative aspect-[82/116] h-full shrink-0 overflow-hidden rounded-[6px] border-[1.5px] border-adm-ink bg-gray-100 transition-all duration-[400ms] group-hover/proj:scale-105 group-hover/proj:-rotate-2 group-hover/proj:border-[#DDE05A] group-hover/proj:shadow-[0_8px_20px_rgba(60,50,20,.2)]">
+              <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(221,224,90,.3),transparent)] opacity-0 transition-opacity duration-[400ms] group-hover/proj:opacity-100"></div>
+              <img class="block h-full w-full object-cover transition-transform duration-[400ms] group-hover/proj:scale-110"
+                   [src]="project.image" [alt]="project.title"
+                   (error)="$any($event.target).src='images/projects/Proj1.jpg'">
             </div>
-            <div class="project-info">
-              <h4>{{ project.title }}</h4>
-              <div class="project-footer">
-                <span class="project-price">{{ project.price }}</span>
-                <button class="project-status">{{ project.status }}</button>
-              </div>
+
+            <!-- Info -->
+            <div class="flex flex-1 min-w-0 flex-col justify-between py-0.5"
+                 [class.border-r]="!last"
+                 [class.border-adm-ink]="!last">
+              <h4 class="m-0 font-oswald text-[length:clamp(14px,2.2vh,17px)] font-medium text-[#DDE05A] overflow-hidden text-ellipsis whitespace-nowrap transition-all duration-300 group-hover/proj:text-adm-yellow group-hover/proj:translate-x-0.5">{{ project.title }}</h4>
+              <span class="font-oswald text-[length:clamp(15px,2.4vh,19px)] font-medium text-[#1F2937] transition-all duration-300 group-hover/proj:text-adm-ink group-hover/proj:scale-105">{{ project.price }}</span>
+              <button class="relative self-start overflow-hidden rounded px-3.5 py-[5px] text-[12px] text-[#FBFCE4] bg-[#DDE05A] border-none cursor-pointer transition-all duration-300 group-hover/proj:bg-adm-yellow group-hover/proj:scale-105 group-hover/proj:shadow-[0_4px_12px_rgba(253,185,19,.4)] before:absolute before:left-1/2 before:top-1/2 before:size-0 before:rounded-full before:bg-white/30 before:-translate-x-1/2 before:-translate-y-1/2 before:transition-[width,height] before:duration-[400ms] group-hover/proj:before:size-[100px]">
+                {{ project.status }}
+              </button>
             </div>
+
           </div>
         </div>
       </div>
 
     </div>
   </main>
+
 </div>
