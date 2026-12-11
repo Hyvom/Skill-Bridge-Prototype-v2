@@ -1,0 +1,248 @@
+<div class="relative isolate min-h-screen overflow-hidden font-nunito text-sb-navy">
+
+  <!-- ── Background ── -->
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(160deg,#f8f7de_0%,#eef5fc_50%,#f8f7de_100%)]"></div>
+  <div class="pointer-events-none absolute -top-40 -left-40 -z-10 size-[600px] rounded-full bg-sb-yellow/20 blur-[120px]"></div>
+  <div class="pointer-events-none absolute -bottom-40 -right-40 -z-10 size-[500px] rounded-full bg-[#83BCE9]/20 blur-[120px]"></div>
+
+  <!-- ════════════════════════════════════════
+       SUCCESS STATE
+  ════════════════════════════════════════ -->
+  @if (paymentDone()) {
+    <div class="flex min-h-screen flex-col items-center justify-center gap-6 px-6 text-center">
+      <div class="animate-[card-in_0.7s_ease_both] rounded-[28px] border border-sb-line bg-white px-10 py-14 shadow-[0_30px_80px_rgba(19,34,47,0.1)] max-w-[500px] w-full">
+        <div class="mx-auto mb-6 grid size-[80px] place-items-center rounded-full bg-sb-yellow text-sb-navy text-[2.2rem]">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h1 class="mb-3 font-oswald text-[2.4rem] font-bold text-sb-navy">You're Premium!</h1>
+        <p class="mb-2 text-[1rem] text-sb-muted">
+          Welcome to <strong class="text-sb-navy">{{ plan === 'student' ? 'Student Premium' : 'Business Premium' }}</strong>.
+        </p>
+        <p class="mb-8 text-[0.9rem] text-sb-muted">A confirmation has been sent to your email. Enjoy your new features.</p>
+        <div class="flex flex-col gap-3">
+          <a routerLink="/" class="btn btn-accent w-full text-center !text-[1rem]">Back to Home</a>
+          <button (click)="back()" class="text-[0.88rem] text-sb-muted underline-offset-2 hover:underline cursor-pointer bg-transparent border-none">Choose a different plan</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- ════════════════════════════════════════
+       MAIN CONTENT (plan picker + form)
+  ════════════════════════════════════════ -->
+  @if (!paymentDone()) {
+
+    <!-- ── Hero ── -->
+    <section class="pt-[120px] pb-16 text-center px-6">
+      <div class="animate-[slide-down_0.6s_ease_both] mb-4 inline-flex items-center gap-2 rounded-full border border-sb-yellow/40 bg-sb-yellow/15 px-4 py-1.5 text-[0.82rem] font-bold uppercase tracking-widest text-sb-yellow-dark">
+        <i class="fa-solid fa-crown"></i> SkillBridge Premium
+      </div>
+      <h1 class="animate-[fade-up_0.6s_ease_0.1s_both] font-oswald text-[clamp(2.6rem,5vw,4rem)] font-bold leading-[1.05] text-sb-navy">
+        Unlock the full experience
+      </h1>
+      <p class="animate-[fade-up_0.6s_ease_0.2s_both] mx-auto mt-4 max-w-[560px] text-[1.05rem] leading-relaxed text-sb-muted">
+        Whether you're a student building your career or a business finding talent — premium removes every limit.
+      </p>
+    </section>
+
+    <!-- ── Pricing Cards ── -->
+    <section class="mx-auto grid w-[min(900px,100%)] grid-cols-2 gap-6 px-6 pb-20 max-[700px]:grid-cols-1">
+
+      <!-- Student Card -->
+      <div class="animate-[card-in_0.8s_ease_0.15s_both] group relative flex flex-col overflow-hidden rounded-[24px] border-2 bg-white shadow-[0_14px_40px_rgba(19,34,47,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_60px_rgba(19,34,47,0.14)]"
+           [class.border-sb-yellow]="plan === 'student'"
+           [class.border-sb-line]="plan !== 'student'">
+
+        <!-- top gradient bar -->
+        <div class="h-1.5 w-full bg-gradient-to-r from-[#b5af36] to-[#e2e05f]"></div>
+
+        <div class="flex flex-1 flex-col p-7">
+          <!-- badge -->
+          <span class="mb-5 inline-flex w-fit items-center gap-1.5 rounded-full bg-sb-yellow/20 px-3 py-1 text-[0.75rem] font-bold uppercase tracking-wider text-sb-yellow-dark">
+            <i class="fa-solid fa-fire-flame-curved"></i> Most Popular
+          </span>
+
+          <div class="mb-1 flex items-center gap-3">
+            <span class="grid size-10 place-items-center rounded-xl bg-sb-yellow/20 text-sb-yellow-dark text-lg">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </span>
+            <h2 class="font-oswald text-[1.5rem] font-semibold text-sb-navy">Student Premium</h2>
+          </div>
+
+          <div class="mb-1 flex items-end gap-1">
+            <span class="font-oswald text-[3rem] font-bold leading-none text-sb-navy">9</span>
+            <span class="mb-2 text-[1rem] font-bold text-sb-muted">DT</span>
+            <span class="mb-1.5 ml-1 text-[0.85rem] text-sb-muted">/ month</span>
+          </div>
+          <p class="mb-5 text-[0.82rem] text-sb-muted">{{ plans.student.limit }}</p>
+
+          <ul class="mb-7 flex flex-col gap-3">
+            @for (perk of plans.student.perks; track perk.text) {
+              <li class="flex items-center gap-3 text-[0.9rem] text-sb-navy">
+                <span class="grid size-[26px] shrink-0 place-items-center rounded-full bg-sb-yellow/20 text-sb-yellow-dark text-[0.75rem]">
+                  <i class="fa-solid {{ perk.icon }}"></i>
+                </span>
+                {{ perk.text }}
+              </li>
+            }
+          </ul>
+
+          <button (click)="selectPlan('student')"
+                  class="mt-auto group/btn relative flex w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-[10px] bg-gradient-to-r from-[#b5af36] to-[#e2e05f] p-3.5 font-oswald text-[1.1rem] font-medium text-white shadow-[0_6px_18px_rgba(181,175,54,0.4)] transition duration-250 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(181,175,54,0.5)]">
+            Get Student Premium
+            <i class="fa-solid fa-arrow-right transition-transform duration-250 group-hover/btn:translate-x-1"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Business Card -->
+      <div class="animate-[card-in_0.8s_ease_0.3s_both] group relative flex flex-col overflow-hidden rounded-[24px] border-2 bg-white shadow-[0_14px_40px_rgba(19,34,47,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_60px_rgba(19,34,47,0.14)]"
+           [class.border-[#2E5E97]]="plan === 'business'"
+           [class.border-sb-line]="plan !== 'business'">
+
+        <!-- top gradient bar -->
+        <div class="h-1.5 w-full bg-gradient-to-r from-[#13222f] to-[#2E5E97]"></div>
+
+        <div class="flex flex-1 flex-col p-7">
+          <!-- badge -->
+          <span class="mb-5 inline-flex w-fit items-center gap-1.5 rounded-full bg-[#2E5E97]/10 px-3 py-1 text-[0.75rem] font-bold uppercase tracking-wider text-[#2E5E97]">
+            <i class="fa-solid fa-layer-group"></i> Full Access
+          </span>
+
+          <div class="mb-1 flex items-center gap-3">
+            <span class="grid size-10 place-items-center rounded-xl bg-[#2E5E97]/10 text-[#2E5E97] text-lg">
+              <i class="fa-solid fa-briefcase"></i>
+            </span>
+            <h2 class="font-oswald text-[1.5rem] font-semibold text-sb-navy">Business Premium</h2>
+          </div>
+
+          <div class="mb-1 flex items-end gap-1">
+            <span class="font-oswald text-[3rem] font-bold leading-none text-sb-navy">29</span>
+            <span class="mb-2 text-[1rem] font-bold text-sb-muted">DT</span>
+            <span class="mb-1.5 ml-1 text-[0.85rem] text-sb-muted">/ month</span>
+          </div>
+          <p class="mb-5 text-[0.82rem] text-sb-muted">{{ plans.business.limit }}</p>
+
+          <ul class="mb-7 flex flex-col gap-3">
+            @for (perk of plans.business.perks; track perk.text) {
+              <li class="flex items-center gap-3 text-[0.9rem] text-sb-navy">
+                <span class="grid size-[26px] shrink-0 place-items-center rounded-full bg-[#2E5E97]/10 text-[#2E5E97] text-[0.75rem]">
+                  <i class="fa-solid {{ perk.icon }}"></i>
+                </span>
+                {{ perk.text }}
+              </li>
+            }
+          </ul>
+
+          <button (click)="selectPlan('business')"
+                  class="mt-auto group/btn relative flex w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-[10px] bg-gradient-to-r from-[#13222f] to-[#2E5E97] p-3.5 font-oswald text-[1.1rem] font-medium text-white shadow-[0_6px_18px_rgba(19,34,47,0.3)] transition duration-250 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(19,34,47,0.45)]">
+            Get Business Premium
+            <i class="fa-solid fa-arrow-right transition-transform duration-250 group-hover/btn:translate-x-1"></i>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── Payment Form ── -->
+    @if (plan) {
+      <section id="payment-form" class="mx-auto w-[min(560px,100%)] px-6 pb-24">
+
+        <div class="animate-[card-in_0.6s_ease_both] rounded-[24px] border border-sb-line bg-white p-8 shadow-[0_20px_60px_rgba(19,34,47,0.1)]">
+
+          <!-- Header -->
+          <div class="mb-6 flex items-center gap-3 border-b border-sb-line pb-5">
+            <span class="grid size-10 place-items-center rounded-xl text-lg"
+                  [class.bg-sb-yellow/20]="plan === 'student'"
+                  [class.text-sb-yellow-dark]="plan === 'student'"
+                  [class.bg-[#2E5E97]/10]="plan === 'business'"
+                  [class.text-[#2E5E97]]="plan === 'business'">
+              <i class="fa-solid" [class.fa-graduation-cap]="plan === 'student'" [class.fa-briefcase]="plan === 'business'"></i>
+            </span>
+            <div>
+              <h2 class="font-oswald text-[1.4rem] font-semibold text-sb-navy leading-tight">
+                {{ plan === 'student' ? 'Student Premium' : 'Business Premium' }}
+              </h2>
+              <p class="text-[0.82rem] text-sb-muted">
+                {{ plan === 'student' ? '9 DT / month' : '29 DT / month' }}
+              </p>
+            </div>
+            <button (click)="back()" class="ml-auto cursor-pointer rounded-lg border border-sb-line bg-transparent px-3 py-1.5 text-[0.8rem] font-semibold text-sb-muted transition hover:bg-sb-line">
+              Change plan
+            </button>
+          </div>
+
+          <form (submit)="submit($event)" novalidate>
+
+            <!-- Email -->
+            <div class="mb-4">
+              <label class="mb-2 block text-[0.88rem] font-extrabold text-sb-navy" for="pay-email">Email address</label>
+              <div class="group/input flex h-12 items-center gap-3 rounded-[10px] border border-sb-line bg-white px-3.5 transition duration-250 focus-within:border-sb-yellow-dark focus-within:shadow-[0_0_0_4px_rgba(226,224,95,0.35)]">
+                <i class="fa-regular fa-envelope w-[18px] text-center text-sb-navy transition-colors duration-250 group-focus-within/input:text-sb-yellow-dark"></i>
+                <input class="h-full min-w-0 flex-1 bg-transparent text-[0.92rem] text-sb-navy outline-none placeholder:text-[#9a9fa8]" id="pay-email" type="email" placeholder="you@example.com" autocomplete="email" required>
+              </div>
+            </div>
+
+            <!-- Card number -->
+            <div class="mb-4">
+              <label class="mb-2 block text-[0.88rem] font-extrabold text-sb-navy" for="pay-card">Card Number</label>
+              <div class="group/input flex h-12 items-center gap-3 rounded-[10px] border border-sb-line bg-white px-3.5 transition duration-250 focus-within:border-sb-yellow-dark focus-within:shadow-[0_0_0_4px_rgba(226,224,95,0.35)]">
+                <i class="fa-regular fa-credit-card w-[18px] text-center text-sb-navy transition-colors duration-250 group-focus-within/input:text-sb-yellow-dark"></i>
+                <input class="h-full min-w-0 flex-1 bg-transparent text-[0.92rem] text-sb-navy outline-none placeholder:text-[#9a9fa8]" id="pay-card" type="text" placeholder="1234 5678 9012 3456" maxlength="19" autocomplete="cc-number" required>
+              </div>
+            </div>
+
+            <!-- Card holder -->
+            <div class="mb-4">
+              <label class="mb-2 block text-[0.88rem] font-extrabold text-sb-navy" for="pay-holder">Card Holder Name</label>
+              <div class="group/input flex h-12 items-center gap-3 rounded-[10px] border border-sb-line bg-white px-3.5 transition duration-250 focus-within:border-sb-yellow-dark focus-within:shadow-[0_0_0_4px_rgba(226,224,95,0.35)]">
+                <i class="fa-regular fa-user w-[18px] text-center text-sb-navy transition-colors duration-250 group-focus-within/input:text-sb-yellow-dark"></i>
+                <input class="h-full min-w-0 flex-1 bg-transparent text-[0.92rem] text-sb-navy outline-none placeholder:text-[#9a9fa8]" id="pay-holder" type="text" placeholder="As printed on card" autocomplete="cc-name" required>
+              </div>
+            </div>
+
+            <!-- Expiry + CVV -->
+            <div class="mb-6 grid grid-cols-2 gap-3.5">
+              <div class="min-w-0">
+                <label class="mb-2 block text-[0.88rem] font-extrabold text-sb-navy" for="pay-expiry">Expiration Date</label>
+                <div class="group/input flex h-12 items-center gap-3 rounded-[10px] border border-sb-line bg-white px-3.5 transition duration-250 focus-within:border-sb-yellow-dark focus-within:shadow-[0_0_0_4px_rgba(226,224,95,0.35)]">
+                  <i class="fa-regular fa-calendar w-[18px] text-center text-sb-navy transition-colors duration-250 group-focus-within/input:text-sb-yellow-dark"></i>
+                  <input class="h-full min-w-0 flex-1 bg-transparent text-[0.92rem] text-sb-navy outline-none placeholder:text-[#9a9fa8]" id="pay-expiry" type="text" placeholder="MM / YY" maxlength="7" autocomplete="cc-exp" required>
+                </div>
+              </div>
+              <div class="min-w-0">
+                <label class="mb-2 block text-[0.88rem] font-extrabold text-sb-navy" for="pay-cvv">Security Code</label>
+                <div class="group/input flex h-12 items-center gap-3 rounded-[10px] border border-sb-line bg-white px-3.5 transition duration-250 focus-within:border-sb-yellow-dark focus-within:shadow-[0_0_0_4px_rgba(226,224,95,0.35)]">
+                  <i class="fa-solid fa-lock w-[18px] text-center text-sb-navy transition-colors duration-250 group-focus-within/input:text-sb-yellow-dark"></i>
+                  <input class="h-full min-w-0 flex-1 bg-transparent text-[0.92rem] text-sb-navy outline-none placeholder:text-[#9a9fa8]" id="pay-cvv" type="text" placeholder="CVV" maxlength="4" autocomplete="cc-csc" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- Secure notice -->
+            <p class="mb-5 flex items-center gap-2 text-[0.78rem] text-sb-muted">
+              <i class="fa-solid fa-shield-halved text-sb-yellow-dark"></i>
+              Your payment is encrypted and secure. We never store card details.
+            </p>
+
+            <!-- Submit -->
+            <button type="submit"
+                    class="group/btn relative flex w-full cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-[10px] p-3.5 font-oswald text-[1.2rem] font-medium text-white shadow-[0_8px_20px_rgba(181,175,54,0.35)] transition duration-250 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_rgba(181,175,54,0.5)] after:absolute after:top-0 after:-left-[80%] after:h-full after:w-1/2 after:-skew-x-20 after:bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.3),transparent)] after:content-[''] hover:after:animate-shine"
+                    [class.bg-gradient-to-r]="true"
+                    [class.from-[#b5af36]]="plan === 'student'"
+                    [class.to-[#e2e05f]]="plan === 'student'"
+                    [class.from-[#13222f]]="plan === 'business'"
+                    [class.to-[#2E5E97]]="plan === 'business'">
+              <i class="fa-solid fa-crown"></i>
+              Pay {{ plan === 'student' ? '9' : '29' }} DT — Activate Premium
+              <i class="fa-solid fa-arrow-right transition-transform duration-250 group-hover/btn:translate-x-1"></i>
+            </button>
+
+          </form>
+        </div>
+      </section>
+    }
+
+  }<!-- end !paymentDone -->
+
+</div>

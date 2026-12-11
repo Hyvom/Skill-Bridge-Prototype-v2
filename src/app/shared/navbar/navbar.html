@@ -58,7 +58,9 @@
             [routerLink]="l.path"
             routerLinkActive="!text-[#2E5E97] !font-bold"
             [routerLinkActiveOptions]="{ exact: true }"
-            class="text-[13px] font-medium text-body transition-all duration-300 hover:text-[#2E5E97]"
+            [class]="l.path === '/premium'
+              ? 'inline-flex items-center gap-1.5 rounded-full bg-sb-yellow/90 px-3.5 py-1 text-[13px] font-bold text-sb-navy no-underline transition-all duration-250 hover:bg-sb-yellow hover:shadow-[0_4px_14px_rgba(226,224,95,0.5)] hover:-translate-y-px'
+              : 'text-[13px] font-medium text-body transition-all duration-300 hover:text-[#2E5E97]'"
           >
             {{ l.label }}
           </a>

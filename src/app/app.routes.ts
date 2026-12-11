@@ -9,7 +9,7 @@ import { About } from './pages/about/about';
 import { Projects } from './pages/projects/projects';
 import { Contact } from './pages/contact/contact';
 
-import { AdminLayout } from './pages/admin/admin-layout/admin-layout';
+import { Premium } from './pages/premium/premium';
 import { AdminOverview } from './pages/admin/admin-overview/admin-overview';
 import { AdminUsers } from './pages/admin/admin-users/admin-users';
 import { AdminProjects } from './pages/admin/admin-projects/admin-projects';
@@ -26,6 +26,7 @@ import { MessagesComponent } from './pages/student/messages/messages.component';
 import { CalendarComponent } from './pages/student/calendar/calendar.component';
 import { EarningsComponent } from './pages/student/earnings/earnings.component';
 import { SettingsComponent } from './pages/student/settings/settings.component';
+import { AdminLayout } from './pages/admin/admin-layout/admin-layout';
 
 export const routes: Routes = [
   {
@@ -37,6 +38,7 @@ export const routes: Routes = [
       { path: 'about', component: About },
       { path: 'projects', component: Projects },
       { path: 'contact', component: Contact },
+      { path: 'premium', component: Premium },
     ],
   },
 

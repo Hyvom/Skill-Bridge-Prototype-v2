@@ -17,10 +17,11 @@ export class Navbar {
   lastScrollPosition = 0;
 
   links = [
-    { label: 'Home', path: '/' },
-    { label: 'About', path: '/about' },
-    { label: 'Projects', path: '/projects' },
-    { label: 'Contact', path: '/contact' },
+    { label: 'Home',            path: '/' },
+    { label: 'About',           path: '/about' },
+    { label: 'Projects',        path: '/projects' },
+    { label: 'Contact',         path: '/contact' },
+    { label: '✦ Premium',      path: '/premium' },
   ];
 
   @HostListener('window:scroll')
