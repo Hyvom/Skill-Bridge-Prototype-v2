@@ -16,7 +16,6 @@ interface Project {
   standalone: true,
   imports: [CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './my-projects.component.html',
-  styleUrl: './my-projects.component.css'
 })
 export class MyProjectsComponent {
   constructor(private router: Router) {}

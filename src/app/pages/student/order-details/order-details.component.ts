@@ -5,6 +5,7 @@ import { CdkDragDrop, DragDropModule, moveItemInArray, transferArrayItem } from 
 import { FormsModule } from '@angular/forms';
 
 type TaskStatus = 'To Do' | 'In Progress' | 'In Review' | 'Completed';
+type OrderTab = 'overview' | 'tasks' | 'files' | 'activity';
 
 interface Task {
   id: number;
@@ -37,8 +38,8 @@ interface OrderDetails {
   standalone: true,
   imports: [CommonModule, FormsModule, DragDropModule],
   templateUrl: './order-details.component.html',
-  styleUrl: './order-details.component.css'
 })
+
 export class OrderDetailsComponent implements OnInit {
   activeTab: 'overview' | 'tasks' | 'files' | 'activity' = 'overview';
   orderId: number = 0;
@@ -191,9 +192,13 @@ export class OrderDetailsComponent implements OnInit {
   }
 
   getPriorityClass(priority: string): string {
-    return `priority-${priority.toLowerCase()}`;
+    const map: Record<string, string> = {
+      High: 'bg-red-500/15 text-[#dc2626] border-red-500/30',
+      Medium: 'bg-[#FF8A1F]/20 text-[#c2410c] border-[#FF8A1F]/30',
+      Low: 'bg-slate-400/20 text-slate-600 border-slate-400/30'
+    };
+    return map[priority] ?? map['Low'];
   }
-
   getStatusClass(status: string): string {
     return status.toLowerCase().replace(/\s+/g, '-');
   }
@@ -214,6 +219,26 @@ export class OrderDetailsComponent implements OnInit {
       day: 'numeric',
       year: 'numeric'
     });
+  }
+
+  readonly tabs: { key: OrderTab; label: string; icon: string }[] = [
+  { key: 'overview', label: 'Overview', icon: 'ph-info' },
+  { key: 'tasks', label: 'Tasks', icon: 'ph-list-checks' },
+  { key: 'files', label: 'Files', icon: 'ph-file' },
+  { key: 'activity', label: 'Activity', icon: 'ph-clock-clockwise' }
+  ];
+
+  readonly statusIcons: Record<TaskStatus, string> = {
+    'To Do': 'ph-circle',
+    'In Progress': 'ph-arrow-clockwise',
+    'In Review': 'ph-eye',
+    'Completed': 'ph-check-circle'
+  };
+
+  tabCount(key: OrderTab): string {
+    if (key === 'tasks') return ` (${this.order?.tasks.length ?? 0})`;
+    if (key === 'files') return ` (${this.order?.files.length ?? 0})`;
+    return '';
   }
 
   downloadFile(file: any): void {

@@ -1,86 +1,80 @@
-<div class="dashboard-container">
+<div class="grid h-screen grid-cols-[clamp(70px,7vw,90px)_minmax(0,1fr)] grid-rows-[clamp(60px,8.5vh,78px)_minmax(0,1fr)] gap-x-[clamp(20px,2.4vw,34px)] gap-y-[clamp(14px,2.6vh,26px)] overflow-hidden px-[clamp(16px,2.4vw,30px)] py-[clamp(14px,3vh,28px)] font-['Inter',sans-serif] text-adm-ink [background:radial-gradient(circle_at_8%_12%,rgba(253,185,19,.14),transparent_38%),radial-gradient(circle_at_92%_88%,rgba(123,189,232,.18),transparent_40%),radial-gradient(circle_at_60%_100%,rgba(221,224,90,.18),transparent_35%),#FFFEF8] max-md:grid-cols-[clamp(56px,10vw,70px)_minmax(0,1fr)] max-md:gap-x-[clamp(10px,2vh,14px)] max-md:gap-y-[clamp(10px,2vh,14px)] max-md:px-[clamp(10px,2vh,14px)] max-md:py-[clamp(10px,2vh,14px)]">
+
   <!-- Header -->
-  <header class="header">
-    <div class="logo">
-      <i class="ph ph-graduation-cap"></i>
-      <span>SkillBridge.TN</span>
+  <header class="glass col-span-full flex items-center justify-between rounded-3xl px-[clamp(20px,2.4vw,46px)]">
+    <div class="flex items-center gap-3 font-oswald text-[22px] font-semibold text-adm-ink">
+      <i class="ph ph-graduation-cap text-[32px] text-adm-yellow"></i>
+      <span class="max-md:hidden">SkillBridge.TN</span>
     </div>
-    <div class="header-actions">
-      <button class="icon-button"><i class="ph ph-bell"></i></button>
-      <button class="icon-button"><i class="ph ph-moon"></i></button>
-      <button class="icon-button"><i class="ph ph-user"></i></button>
+    <div class="flex gap-[18px]">
+      <button class="grid size-[42px] cursor-pointer place-items-center rounded-xl bg-transparent text-[26px] text-adm-ink transition-colors duration-[250ms] hover:bg-white/70"><i class="ph ph-bell"></i></button>
+      <button class="grid size-[42px] cursor-pointer place-items-center rounded-xl bg-transparent text-[26px] text-adm-ink transition-colors duration-[250ms] hover:bg-white/70"><i class="ph ph-moon"></i></button>
+      <button class="grid size-[42px] cursor-pointer place-items-center rounded-xl bg-transparent text-[26px] text-adm-ink transition-colors duration-[250ms] hover:bg-white/70"><i class="ph ph-user"></i></button>
     </div>
   </header>
 
   <!-- Sidebar -->
-  <aside class="sidebar">
-    <div class="sidebar-content">
-      <div class="nav-item" (click)="navigateToHome()"><i class="ph ph-house"></i></div>
-      <div class="nav-item" (click)="navigateToProjects()"><i class="ph ph-folder"></i></div>
-      <div class="nav-item" (click)="navigateToRequests()"><i class="ph ph-clipboard-text"></i></div>
-      <div class="nav-item" (click)="navigateToMessages()"><i class="ph ph-chats"></i></div>
-      <div class="nav-item active" (click)="navigateToCalendar()"><i class="ph ph-calendar-dots"></i></div>
-      <div class="nav-item" (click)="navigateToOrders()"><i class="ph ph-shopping-bag"></i></div>
-      <div class="nav-item" (click)="navigateToEarnings()"><i class="ph ph-chart-bar"></i></div>
-      <div class="nav-divider"></div>
-      <div class="nav-item" (click)="navigateToSettings()"><i class="ph ph-gear"></i></div>
-      <div class="nav-item" (click)="logout()"><i class="ph ph-sign-out"></i></div>
+  <aside class="glass row-start-2 self-center rounded-full py-[clamp(10px,2vh,20px)]">
+    <div class="flex flex-col items-center gap-[clamp(8px,1.8vh,18px)]">
+      <div (click)="navigateToHome()" class="relative grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-house"></i></div>
+      <div (click)="navigateToProjects()" class="relative grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-folder"></i></div>
+      <div (click)="navigateToRequests()" class="relative grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-clipboard-text"></i></div>
+      <div (click)="navigateToMessages()" class="relative grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-chats"></i></div>
+      <!-- active item -->
+      <div (click)="navigateToCalendar()" class="relative grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full bg-[linear-gradient(145deg,#FFCB3D,#FDB913)] text-adm-ink shadow-[0_8px_18px_rgba(253,185,19,.45),inset_0_1px_0_rgba(255,255,255,.5)] transition-[background-color,box-shadow] duration-[250ms] [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-calendar-dots"></i></div>
+      <div (click)="navigateToOrders()" class="relative grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-shopping-bag"></i></div>
+      <div (click)="navigateToEarnings()" class="relative grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-chart-bar"></i></div>
+      <div class="my-[clamp(4px,1vh,10px)] h-px w-[38px] bg-adm-ink"></div>
+      <div (click)="navigateToSettings()" class="relative grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-gear"></i></div>
+      <div (click)="logout()" class="relative grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-sign-out"></i></div>
     </div>
   </aside>
 
   <!-- Main Content -->
-  <main class="main-content">
-    <div class="calendar-content">
+  <main class="row-start-2 min-h-0 min-w-0 overflow-hidden">
+    <div class="flex h-full flex-col gap-[clamp(14px,2vh,20px)] overflow-hidden">
+
       <!-- Calendar Header -->
-      <div class="calendar-header">
-        <div class="calendar-controls">
-          <button class="nav-button" (click)="previousMonth()">
+      <div class="flex items-center justify-between gap-5 max-[1024px]:flex-col max-[1024px]:items-stretch">
+        <div class="flex items-center gap-[clamp(12px,1.6vw,20px)] max-[1024px]:justify-center">
+          <button class="flex size-[clamp(36px,4vw,44px)] cursor-pointer items-center justify-center rounded-full bg-white/80 text-[length:clamp(18px,2.2vw,24px)] text-adm-ink shadow-[0_2px_8px_rgba(0,0,0,.08)] transition duration-200 hover:scale-105 hover:bg-white" (click)="previousMonth()">
             <i class="ph ph-caret-left"></i>
           </button>
-          <h2 class="month-title">{{ monthYear }}</h2>
-          <button class="nav-button" (click)="nextMonth()">
+          <h2 class="m-0 min-w-[200px] text-center text-[length:clamp(22px,2.8vw,32px)] font-semibold text-adm-ink max-[1024px]:min-w-0">{{ monthYear }}</h2>
+          <button class="flex size-[clamp(36px,4vw,44px)] cursor-pointer items-center justify-center rounded-full bg-white/80 text-[length:clamp(18px,2.2vw,24px)] text-adm-ink shadow-[0_2px_8px_rgba(0,0,0,.08)] transition duration-200 hover:scale-105 hover:bg-white" (click)="nextMonth()">
             <i class="ph ph-caret-right"></i>
           </button>
         </div>
-        <div class="view-toggle">
-          <button 
-            class="view-button" 
-            [class.active]="viewMode === 'Month'"
-            (click)="setViewMode('Month')">
-            Month
-          </button>
-          <button 
-            class="view-button" 
-            [class.active]="viewMode === 'Week'"
-            (click)="setViewMode('Week')">
-            Week
-          </button>
-          <button 
-            class="view-button" 
-            [class.active]="viewMode === 'Day'"
-            (click)="setViewMode('Day')">
-            Day
+
+        <div class="flex gap-1 rounded-[14px] bg-white/80 p-1 shadow-[0_2px_8px_rgba(0,0,0,.08)]">
+          <button
+            *ngFor="let m of modes"
+            class="cursor-pointer rounded-[10px] px-[clamp(16px,2vw,24px)] py-[clamp(8px,1.2vh,12px)] text-[length:clamp(13px,1.6vw,15px)] font-medium transition duration-200"
+            [class]="viewMode === m ? 'bg-adm-ink text-white' : 'text-gray-800 hover:bg-white/60'"
+            (click)="setViewMode(m)">
+            {{ m }}
           </button>
         </div>
       </div>
 
       <!-- Calendar Grid -->
-      <div class="card calendar-card">
+      <div class="glass flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl p-[clamp(20px,2.8vw,32px)]">
+
         <!-- Week days header -->
-        <div class="calendar-grid-header">
-          <div class="day-label" *ngFor="let day of weekDays">{{ day }}</div>
+        <div class="mb-[clamp(12px,1.8vh,18px)] grid grid-cols-7 gap-[clamp(8px,1.2vw,12px)] border-b border-adm-ink/10 pb-[clamp(12px,1.8vh,18px)]">
+          <div class="text-center text-[length:clamp(12px,1.5vw,14px)] font-semibold uppercase tracking-[.5px] text-gray-800" *ngFor="let day of weekDays">{{ day }}</div>
         </div>
 
         <!-- Calendar days -->
-        <div class="calendar-grid">
-          <div 
-            class="calendar-day" 
+        <div class="grid min-h-0 flex-1 grid-cols-7 gap-[clamp(8px,1.2vw,12px)] overflow-hidden max-md:gap-1.5">
+          <div
+            class="relative flex cursor-pointer flex-col overflow-hidden rounded-[14px] bg-white/50 p-[clamp(6px,1vw,10px)] transition-all duration-[400ms] ease-[cubic-bezier(.4,0,.2,1)] before:pointer-events-none before:absolute before:inset-0 before:bg-[linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,.1))] before:opacity-0 before:transition-opacity before:duration-[400ms] hover:-translate-y-1 hover:scale-[1.02] hover:bg-white/85 hover:shadow-[0_8px_20px_rgba(0,0,0,.12)] hover:before:opacity-100 max-md:min-h-[70px]"
             *ngFor="let day of calendarDays"
-            [class.other-month]="!day.isCurrentMonth">
-            <span class="day-number">{{ day.date }}</span>
-            <div class="day-events">
-              <div 
-                class="event-badge" 
+            [class.opacity-40]="!day.isCurrentMonth">
+            <span class="mb-[clamp(4px,.6vh,6px)] text-[length:clamp(13px,1.6vw,15px)] font-medium text-adm-ink">{{ day.date }}</span>
+            <div class="flex flex-1 flex-col gap-1">
+              <div
+                class="truncate rounded-md px-[clamp(6px,.8vw,8px)] py-[clamp(4px,.6vh,6px)] text-[length:clamp(10px,1.2vw,11px)] font-medium text-white max-md:px-[5px] max-md:py-[3px] max-md:text-[9px]"
                 *ngFor="let event of day.events"
                 [style.background-color]="event.color">
                 {{ event.title }}

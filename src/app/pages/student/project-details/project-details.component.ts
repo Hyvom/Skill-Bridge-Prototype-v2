@@ -13,10 +13,15 @@ interface ProjectFile {
   standalone: true,
   imports: [CommonModule],
   templateUrl: './project-details.component.html',
-  styleUrl: './project-details.component.css'
 })
+
 export class ProjectDetailsComponent implements OnInit {
   activeTab: 'overview' | 'requests' | 'activity' = 'overview';
+  readonly tabs = [
+  { key: 'overview', label: 'Overview' },
+  { key: 'requests', label: 'Requests' },
+  { key: 'activity', label: 'Activity' }
+  ] as const;
   
   project = {
     id: 1,

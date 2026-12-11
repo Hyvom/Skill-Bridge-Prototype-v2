@@ -21,7 +21,7 @@ type ViewMode = 'Month' | 'Week' | 'Day';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './calendar.component.html',
-  styleUrls: ['./calendar.component.css']
+  //styleUrls: ['./calendar.component.css']
 })
 export class CalendarComponent {
   constructor(private router: Router) {
@@ -30,6 +30,7 @@ export class CalendarComponent {
 
   currentDate = new Date(2026, 10, 1); // November 2026
   viewMode: ViewMode = 'Month';
+  modes: ViewMode[] = ['Month', 'Week', 'Day'];   // <- new line
   weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   calendarDays: CalendarDay[] = [];
 

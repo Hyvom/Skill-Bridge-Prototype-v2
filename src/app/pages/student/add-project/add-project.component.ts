@@ -8,8 +8,8 @@ import { Router } from '@angular/router';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './add-project.component.html',
-  styleUrl: './add-project.component.css'
 })
+
 export class AddProjectComponent {
   projectName: string = '';
   description: string = '';

@@ -14,7 +14,6 @@ interface Transaction {
   standalone: true,
   imports: [CommonModule],
   templateUrl: './earnings.component.html',
-  styleUrls: ['./earnings.component.css']
 })
 export class EarningsComponent {
   constructor(private router: Router) {}

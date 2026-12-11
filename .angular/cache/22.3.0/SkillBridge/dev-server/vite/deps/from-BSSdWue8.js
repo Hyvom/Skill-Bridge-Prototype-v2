@@ -1,4 +1,4 @@
-import { Gl as createOperatorSubscriber, Kl as operate, Ql as reportUnhandledError, Xl as observable, au as __awaiter, iu as __await, lu as __values, nu as __asyncGenerator, ou as __generator, ql as Observable, ru as __asyncValues, tu as isFunction } from "./core-c11jxyf5.js";
+import { Gl as createOperatorSubscriber, Jl as Observable, Zl as observable, au as __asyncGenerator, cu as __awaiter, eu as reportUnhandledError, iu as isFunction, ou as __asyncValues, pu as __values, ql as operate, su as __await, uu as __generator } from "./core-DA6ckqiJ.js";
 // node_modules/rxjs/dist/esm5/internal/util/isScheduler.js
 function isScheduler(value) {
 	return value && isFunction(value.schedule);
@@ -12,6 +12,9 @@ function popResultSelector(args) {
 }
 function popScheduler(args) {
 	return isScheduler(last(args)) ? args.pop() : void 0;
+}
+function popNumber(args, defaultValue) {
+	return typeof last(args) === "number" ? args.pop() : defaultValue;
 }
 // node_modules/rxjs/dist/esm5/internal/util/isArrayLike.js
 var isArrayLike = (function(x) {
@@ -326,4 +329,4 @@ function scheduled(input, scheduler) {
 function from(input, scheduler) {
 	return scheduler ? scheduled(input, scheduler) : innerFrom(input);
 }
-export { popScheduler as a, popResultSelector as i, executeSchedule as n, innerFrom as r, from as t };
+export { popResultSelector as a, popNumber as i, executeSchedule as n, popScheduler as o, innerFrom as r, isScheduler as s, from as t };

@@ -1,126 +1,135 @@
-<div class="dashboard-container">
+<div class="grid h-screen grid-cols-[clamp(70px,7vw,90px)_minmax(0,1fr)] grid-rows-[clamp(60px,8.5vh,78px)_minmax(0,1fr)] gap-x-[clamp(20px,2.4vw,34px)] gap-y-[clamp(14px,2.6vh,26px)] overflow-hidden px-[clamp(16px,2.4vw,30px)] py-[clamp(14px,3vh,28px)] font-['Inter',sans-serif] text-adm-ink [background:radial-gradient(circle_at_8%_12%,rgba(253,185,19,.14),transparent_38%),radial-gradient(circle_at_92%_88%,rgba(123,189,232,.18),transparent_40%),radial-gradient(circle_at_60%_100%,rgba(221,224,90,.18),transparent_35%),#FFFEF8] max-md:grid-cols-[clamp(56px,10vw,70px)_minmax(0,1fr)] max-md:gap-x-[clamp(10px,2vh,14px)] max-md:gap-y-[clamp(10px,2vh,14px)] max-md:px-[clamp(10px,2vh,14px)] max-md:py-[clamp(10px,2vh,14px)]">
+
   <!-- Header -->
-  <header class="header">
-    <div class="logo">
-      <i class="ph ph-graduation-cap"></i>
-      <span>SkillBridge.TN</span>
+  <header class="glass col-span-full flex items-center justify-between rounded-3xl px-[clamp(20px,2.4vw,46px)]">
+    <div class="flex items-center gap-3 font-oswald text-[22px] font-semibold text-adm-ink">
+      <i class="ph ph-graduation-cap text-[32px] text-adm-yellow"></i>
+      <span class="max-md:hidden">SkillBridge.TN</span>
     </div>
-    <div class="header-actions">
-      <button class="icon-button"><i class="ph ph-bell"></i></button>
-      <button class="icon-button"><i class="ph ph-moon"></i></button>
-      <button class="icon-button"><i class="ph ph-user"></i></button>
+    <div class="flex gap-[18px]">
+      <button class="grid size-[42px] cursor-pointer place-items-center rounded-xl bg-transparent text-[26px] text-adm-ink transition-colors duration-[250ms] hover:bg-white/70"><i class="ph ph-bell"></i></button>
+      <button class="grid size-[42px] cursor-pointer place-items-center rounded-xl bg-transparent text-[26px] text-adm-ink transition-colors duration-[250ms] hover:bg-white/70"><i class="ph ph-moon"></i></button>
+      <button class="grid size-[42px] cursor-pointer place-items-center rounded-xl bg-transparent text-[26px] text-adm-ink transition-colors duration-[250ms] hover:bg-white/70"><i class="ph ph-user"></i></button>
     </div>
   </header>
 
   <!-- Sidebar -->
-  <aside class="sidebar">
-    <div class="sidebar-content">
-      <div class="nav-item" (click)="navigateToHome()"><i class="ph ph-house"></i></div>
-      <div class="nav-item" (click)="navigateToProjects()"><i class="ph ph-folder"></i></div>
-      <div class="nav-item" (click)="navigateToRequests()"><i class="ph ph-clipboard-text"></i></div>
-      <div class="nav-item" (click)="navigateToMessages()"><i class="ph ph-chats"></i></div>
-      <div class="nav-item" (click)="navigateToCalendar()"><i class="ph ph-calendar-dots"></i></div>
-      <div class="nav-item" (click)="navigateToOrders()"><i class="ph ph-shopping-bag"></i></div>
-      <div class="nav-item active" (click)="navigateToEarnings()"><i class="ph ph-chart-bar"></i></div>
-      <div class="nav-divider"></div>
-      <div class="nav-item" (click)="navigateToSettings()"><i class="ph ph-gear"></i></div>
-      <div class="nav-item" (click)="logout()"><i class="ph ph-sign-out"></i></div>
+  <aside class="glass row-start-2 self-center rounded-full py-[clamp(10px,2vh,20px)]">
+    <div class="flex flex-col items-center gap-[clamp(8px,1.8vh,18px)]">
+      <div (click)="navigateToHome()" class="relative grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-house"></i></div>
+      <div (click)="navigateToProjects()" class="relative grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-folder"></i></div>
+      <div (click)="navigateToRequests()" class="relative grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-clipboard-text"></i></div>
+      <div (click)="navigateToMessages()" class="relative grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-chats"></i></div>
+      <div (click)="navigateToCalendar()" class="relative grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-calendar-dots"></i></div>
+      <div (click)="navigateToOrders()" class="relative grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-shopping-bag"></i></div>
+      <!-- active item -->
+      <div (click)="navigateToEarnings()" class="relative grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full bg-[linear-gradient(145deg,#FFCB3D,#FDB913)] text-adm-ink shadow-[0_8px_18px_rgba(253,185,19,.45),inset_0_1px_0_rgba(255,255,255,.5)] transition-[background-color,box-shadow] duration-[250ms] [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-chart-bar"></i></div>
+      <div class="my-[clamp(4px,1vh,10px)] h-px w-[38px] bg-adm-ink"></div>
+      <div (click)="navigateToSettings()" class="relative grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-gear"></i></div>
+      <div (click)="logout()" class="relative grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-sign-out"></i></div>
     </div>
   </aside>
 
   <!-- Main Content -->
-  <main class="main-content">
-    <div class="earnings-content">
+  <main class="row-start-2 min-h-0 min-w-0 overflow-hidden">
+    <div class="grid h-full grid-rows-[auto_auto_minmax(0,1fr)] gap-[clamp(14px,2vh,20px)] overflow-hidden">
+
       <!-- Page Header -->
-      <div class="page-header">
-        <h1 class="page-title">Earnings</h1>
-        <div class="period-selector">
-          <button class="period-button">
-            <i class="ph ph-caret-down"></i>
+      <div class="flex items-center justify-between gap-5 max-[1024px]:flex-col max-[1024px]:items-start">
+        <h1 class="m-0 text-[length:clamp(28px,3.6vw,40px)] font-semibold text-adm-ink">Earnings</h1>
+        <div class="flex">
+          <button class="flex cursor-pointer items-center gap-[clamp(8px,1vw,10px)] rounded-xl bg-white/80 px-[clamp(16px,2vw,20px)] py-[clamp(10px,1.4vh,14px)] text-[length:clamp(13px,1.6vw,15px)] font-medium text-gray-800 shadow-[0_2px_8px_rgba(0,0,0,.08)] transition duration-200 hover:-translate-y-px hover:bg-white">
+            <i class="ph ph-caret-down text-[length:clamp(16px,2vw,18px)]"></i>
             {{ selectedPeriod }}
           </button>
         </div>
       </div>
 
       <!-- Stats Cards -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-icon" style="color: #7BBDE8;">
+      <div class="grid min-h-0 grid-cols-3 gap-[clamp(14px,1.8vw,20px)] max-md:grid-cols-1">
+
+        <div class="glass group/stat relative flex cursor-pointer items-center gap-[clamp(16px,2vw,20px)] overflow-hidden rounded-3xl p-[clamp(20px,2.8vw,28px)] transition-all duration-[400ms] ease-[cubic-bezier(.4,0,.2,1)] before:pointer-events-none before:absolute before:inset-0 before:bg-[linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,.1))] before:opacity-0 before:transition-opacity before:duration-[400ms] hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(60,50,20,.18),0_8px_16px_rgba(60,50,20,.08),inset_0_1px_0_#fff] hover:before:opacity-100">
+          <div class="flex size-[clamp(50px,6.4vw,64px)] items-center justify-center rounded-2xl bg-white/70 text-[55px] text-[#7BBDE8] transition-transform duration-[400ms] ease-[cubic-bezier(.4,0,.2,1)] group-hover/stat:rotate-[5deg] group-hover/stat:scale-[1.15]">
             <i class="ph ph-wallet"></i>
           </div>
-          <div class="stat-content">
-            <div class="stat-label">Total Earnings</div>
-            <div class="stat-value" style="color: #7BBDE8;">{{ totalEarnings }}</div>
-            <div class="stat-change positive">
-              <i class="ph ph-arrow-up"></i>
+          <div class="flex flex-1 flex-col gap-[clamp(4px,.6vh,6px)]">
+            <div class="text-[length:clamp(12px,1.5vw,14px)] font-medium text-gray-800">Total Earnings</div>
+            <div class="text-[length:clamp(24px,3.2vw,32px)] font-semibold text-[#7BBDE8] transition-transform duration-[400ms] ease-[cubic-bezier(.4,0,.2,1)] group-hover/stat:scale-105">{{ totalEarnings }}</div>
+            <div class="flex items-center gap-1 text-[length:clamp(12px,1.5vw,14px)] font-semibold text-[#10B981]">
+              <i class="ph ph-arrow-up text-[length:clamp(14px,1.8vw,16px)]"></i>
               {{ earningsGrowth }}%
             </div>
           </div>
         </div>
 
-        <div class="stat-card">
-          <div class="stat-icon" style="color: #FDB913;">
+        <div class="glass group/stat relative flex cursor-pointer items-center gap-[clamp(16px,2vw,20px)] overflow-hidden rounded-3xl p-[clamp(20px,2.8vw,28px)] transition-all duration-[400ms] ease-[cubic-bezier(.4,0,.2,1)] before:pointer-events-none before:absolute before:inset-0 before:bg-[linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,.1))] before:opacity-0 before:transition-opacity before:duration-[400ms] hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(60,50,20,.18),0_8px_16px_rgba(60,50,20,.08),inset_0_1px_0_#fff] hover:before:opacity-100">
+          <div class="flex size-[clamp(50px,6.4vw,64px)] items-center justify-center rounded-2xl bg-white/70 text-[55px] text-[#FDB913] transition-transform duration-[400ms] ease-[cubic-bezier(.4,0,.2,1)] group-hover/stat:rotate-[5deg] group-hover/stat:scale-[1.15]">
             <i class="ph ph-check-circle"></i>
           </div>
-          <div class="stat-content">
-            <div class="stat-label">Completed Orders</div>
-            <div class="stat-value-large" style="color: #FDB913;">{{ completedOrders }}</div>
+          <div class="flex flex-1 flex-col gap-[clamp(4px,.6vh,6px)]">
+            <div class="text-[length:clamp(12px,1.5vw,14px)] font-medium text-gray-800">Completed Orders</div>
+            <div class="text-[length:clamp(32px,4.2vw,42px)] font-semibold text-[#FDB913] transition-transform duration-[400ms] ease-[cubic-bezier(.4,0,.2,1)] group-hover/stat:scale-105">{{ completedOrders }}</div>
           </div>
         </div>
 
-        <div class="stat-card">
-          <div class="stat-icon" style="color: #FF8A1F;">
+        <div class="glass group/stat relative flex cursor-pointer items-center gap-[clamp(16px,2vw,20px)] overflow-hidden rounded-3xl p-[clamp(20px,2.8vw,28px)] transition-all duration-[400ms] ease-[cubic-bezier(.4,0,.2,1)] before:pointer-events-none before:absolute before:inset-0 before:bg-[linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,.1))] before:opacity-0 before:transition-opacity before:duration-[400ms] hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(60,50,20,.18),0_8px_16px_rgba(60,50,20,.08),inset_0_1px_0_#fff] hover:before:opacity-100">
+          <div class="flex size-[clamp(50px,6.4vw,64px)] items-center justify-center rounded-2xl bg-white/70 text-[55px] text-[#FF8A1F] transition-transform duration-[400ms] ease-[cubic-bezier(.4,0,.2,1)] group-hover/stat:rotate-[5deg] group-hover/stat:scale-[1.15]">
             <i class="ph ph-clock"></i>
           </div>
-          <div class="stat-content">
-            <div class="stat-label">Pending Orders</div>
-            <div class="stat-value-large" style="color: #FF8A1F;">{{ pendingOrders }}</div>
+          <div class="flex flex-1 flex-col gap-[clamp(4px,.6vh,6px)]">
+            <div class="text-[length:clamp(12px,1.5vw,14px)] font-medium text-gray-800">Pending Orders</div>
+            <div class="text-[length:clamp(32px,4.2vw,42px)] font-semibold text-[#FF8A1F] transition-transform duration-[400ms] ease-[cubic-bezier(.4,0,.2,1)] group-hover/stat:scale-105">{{ pendingOrders }}</div>
           </div>
         </div>
       </div>
 
       <!-- Main Content Grid -->
-      <div class="content-grid">
+      <div class="grid min-h-0 grid-cols-[1.8fr_1fr] gap-[clamp(14px,2vw,20px)] overflow-hidden max-[1024px]:grid-cols-1">
+
         <!-- Earnings Overview Chart -->
-        <div class="card chart-card">
-          <div class="card-header">
-            <h3>Earnings Overview</h3>
+        <div class="glass flex min-h-0 flex-col overflow-hidden rounded-3xl p-[clamp(20px,2.8vw,28px)]">
+          <div class="mb-[clamp(20px,2.8vh,28px)]">
+            <h3 class="m-0 text-[length:clamp(18px,2.4vw,22px)] font-semibold text-adm-ink">Earnings Overview</h3>
           </div>
-          <div class="chart-container">
-            <div class="chart">
-              <div class="chart-y-axis">
+          <div class="flex-1">
+            <div class="relative flex h-full min-h-[clamp(280px,36vh,360px)] flex-col">
+
+              <!-- y axis -->
+              <div class="absolute bottom-[clamp(24px,3.2vh,32px)] left-0 top-0 flex flex-col justify-between pr-[clamp(10px,1.4vw,14px)] text-[length:clamp(11px,1.4vw,13px)] text-gray-800">
                 <span>750</span>
                 <span>500</span>
                 <span>250</span>
                 <span>0</span>
               </div>
 
-              <div class="chart-area">
-                <div class="grid-line"></div>
-                <div class="grid-line"></div>
-                <div class="grid-line"></div>
-                <div class="grid-line"></div>
+              <!-- plot area -->
+              <div class="relative mb-[clamp(8px,1.2vh,12px)] ml-[clamp(32px,4.2vw,42px)] flex-1">
+                <div class="absolute left-0 top-0 h-px w-full bg-adm-ink/[.08]"></div>
+                <div class="absolute left-0 top-[33.33%] h-px w-full bg-adm-ink/[.08]"></div>
+                <div class="absolute left-0 top-[66.66%] h-px w-full bg-adm-ink/[.08]"></div>
+                <div class="absolute left-0 top-full h-px w-full bg-adm-ink/[.08]"></div>
 
-                <div class="plot">
-                  <svg class="chart-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <div class="absolute inset-0">
+                  <svg class="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
                     <defs>
                       <linearGradient id="earningsGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" style="stop-color:#7BBDE8;stop-opacity:1" />
-                        <stop offset="50%" style="stop-color:#5AA8D8;stop-opacity:1" />
-                        <stop offset="100%" style="stop-color:#7BBDE8;stop-opacity:1" />
+                        <stop offset="0%" stop-color="#7BBDE8" />
+                        <stop offset="50%" stop-color="#5AA8D8" />
+                        <stop offset="100%" stop-color="#7BBDE8" />
                       </linearGradient>
                     </defs>
-                    <polyline [attr.points]="linePoints"></polyline>
+                    <polyline class="[filter:drop-shadow(0_2px_8px_rgba(123,189,232,.4))]" fill="none" stroke="url(#earningsGradient)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" [attr.points]="linePoints"></polyline>
                   </svg>
-                  <span class="dot"
+                  <span class="absolute size-[clamp(8px,1.1vw,11px)] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[linear-gradient(145deg,#7BBDE8,#5AA8D8)] shadow-[0_2px_8px_rgba(123,189,232,.4)] transition-all duration-300 hover:scale-[1.4] hover:shadow-[0_4px_12px_rgba(123,189,232,.6)]"
                         *ngFor="let p of chartPoints; let i = index"
                         [style.left.%]="i * 10"
                         [style.top.%]="100 - p"></span>
-                  <span class="current-value">{{ totalEarnings }}</span>
+                  <span class="absolute right-0 top-0 -translate-y-1/2 rounded-[10px] bg-[linear-gradient(145deg,#7BBDE8,#5AA8D8)] px-[clamp(10px,1.4vw,14px)] py-[clamp(6px,.9vh,9px)] text-[length:clamp(12px,1.5vw,14px)] font-semibold text-white shadow-[0_4px_12px_rgba(123,189,232,.4)]">{{ totalEarnings }}</span>
                 </div>
               </div>
 
-              <div class="chart-x-axis">
+              <!-- x axis -->
+              <div class="ml-[clamp(32px,4.2vw,42px)] flex justify-between pt-[clamp(12px,1.6vh,16px)] text-[length:clamp(11px,1.4vw,13px)] text-gray-800">
                 <span *ngFor="let m of chartMonths">{{ m }}</span>
               </div>
             </div>
@@ -128,20 +137,23 @@
         </div>
 
         <!-- Recent Transactions -->
-        <div class="card transactions-card">
-          <div class="card-header">
-            <h3>Recent Transactions</h3>
+        <div class="glass flex min-h-0 flex-col overflow-hidden rounded-3xl p-[clamp(20px,2.8vw,28px)]">
+          <div class="mb-[clamp(20px,2.8vh,28px)]">
+            <h3 class="m-0 text-[length:clamp(18px,2.4vw,22px)] font-semibold text-adm-ink">Recent Transactions</h3>
           </div>
-          <div class="transactions-list">
-            <div class="transaction-item" *ngFor="let transaction of transactions; let i = index">
-              <div class="transaction-icon" [style.background-color]="getTransactionColor(i)">
-                <i class="ph" [ngClass]="transaction.icon" style="color: white;"></i>
+          <div class="flex flex-col gap-[clamp(10px,1.4vh,14px)] overflow-y-auto [scrollbar-color:rgba(17,24,39,.2)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar-thumb]:rounded-sm [&::-webkit-scrollbar-thumb]:bg-adm-ink/20 [&::-webkit-scrollbar]:w-1">
+            <div class="group/tx flex cursor-pointer items-center gap-[clamp(12px,1.6vw,16px)] rounded-[14px] bg-white/50 p-[clamp(12px,1.6vh,14px)] transition-all duration-[400ms] ease-[cubic-bezier(.4,0,.2,1)] hover:translate-x-1.5 hover:bg-white/85 hover:shadow-[0_4px_12px_rgba(0,0,0,.08)]"
+                 *ngFor="let transaction of transactions; let i = index">
+              <div class="flex size-[clamp(42px,5.4vw,54px)] items-center justify-center rounded-xl text-[length:clamp(20px,2.6vw,24px)] transition-transform duration-300 group-hover/tx:-rotate-[5deg] group-hover/tx:scale-110"
+                   [style.background-color]="getTransactionColor(i)">
+                <i class="ph text-white" [ngClass]="transaction.icon"></i>
               </div>
-              <div class="transaction-details">
-                <div class="transaction-name">{{ transaction.projectName }}</div>
-                <div class="transaction-date">{{ transaction.date }}</div>
+              <div class="flex flex-1 flex-col gap-[clamp(2px,.4vh,4px)]">
+                <div class="text-[length:clamp(14px,1.8vw,16px)] font-semibold text-adm-ink">{{ transaction.projectName }}</div>
+                <div class="text-[length:clamp(12px,1.5vw,13px)] text-gray-800">{{ transaction.date }}</div>
               </div>
-              <div class="transaction-amount" [style.color]="getTransactionColor(i)">{{ transaction.amount }}</div>
+              <div class="text-[length:clamp(15px,2vw,17px)] font-semibold transition-transform duration-300 group-hover/tx:scale-110"
+                   [style.color]="getTransactionColor(i)">{{ transaction.amount }}</div>
             </div>
           </div>
         </div>

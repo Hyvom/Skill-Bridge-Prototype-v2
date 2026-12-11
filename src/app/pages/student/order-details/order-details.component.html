@@ -1,133 +1,118 @@
-<div class="order-details-container" *ngIf="order">
+<div *ngIf="order" class="grid min-h-screen grid-cols-[clamp(70px,7vw,90px)_minmax(0,1fr)] grid-rows-[clamp(60px,8.5vh,78px)_minmax(0,1fr)] gap-x-[clamp(20px,2.4vw,34px)] gap-y-[clamp(14px,2.6vh,26px)] px-[clamp(16px,2.4vw,30px)] py-[clamp(14px,3vh,28px)] font-['Inter',sans-serif] text-adm-ink [background:radial-gradient(circle_at_8%_12%,rgba(253,185,19,.14),transparent_38%),radial-gradient(circle_at_92%_88%,rgba(123,189,232,.18),transparent_40%),radial-gradient(circle_at_60%_100%,rgba(221,224,90,.18),transparent_35%),#FFFEF8] max-md:grid-cols-1">
+
   <!-- Header -->
-  <header class="header">
-    <div class="logo">
-      <i class="ph ph-graduation-cap"></i>
+  <header class="glass col-span-full flex items-center justify-between rounded-3xl px-[clamp(20px,2.4vw,46px)]">
+    <div class="flex items-center gap-3 font-oswald text-[22px] font-semibold text-adm-ink">
+      <i class="ph ph-graduation-cap text-[32px] text-adm-yellow"></i>
       <span>SkillBridge.TN</span>
     </div>
-    <div class="header-actions">
-      <button class="icon-button"><i class="ph ph-bell"></i></button>
-      <button class="icon-button"><i class="ph ph-moon"></i></button>
-      <button class="icon-button"><i class="ph ph-user"></i></button>
+    <div class="flex gap-[18px]">
+      <button class="grid size-[42px] cursor-pointer place-items-center rounded-xl bg-transparent text-[26px] text-adm-ink transition-colors duration-[250ms] hover:bg-white/70"><i class="ph ph-bell"></i></button>
+      <button class="grid size-[42px] cursor-pointer place-items-center rounded-xl bg-transparent text-[26px] text-adm-ink transition-colors duration-[250ms] hover:bg-white/70"><i class="ph ph-moon"></i></button>
+      <button class="grid size-[42px] cursor-pointer place-items-center rounded-xl bg-transparent text-[26px] text-adm-ink transition-colors duration-[250ms] hover:bg-white/70"><i class="ph ph-user"></i></button>
     </div>
   </header>
 
   <!-- Sidebar -->
-  <aside class="sidebar">
-    <div class="sidebar-content">
-      <div class="nav-item" (click)="navigateToHome()"><i class="ph ph-house"></i></div>
-      <div class="nav-item" (click)="navigateToProjects()"><i class="ph ph-folder"></i></div>
-      <div class="nav-item" (click)="navigateToRequests()"><i class="ph ph-clipboard-text"></i></div>
-      <div class="nav-item" (click)="navigateToMessages()"><i class="ph ph-chats"></i></div>
-      <div class="nav-item" (click)="navigateToCalendar()"><i class="ph ph-calendar-dots"></i></div>
-      <div class="nav-item active" (click)="navigateToOrders()"><i class="ph ph-shopping-bag"></i></div>
-      <div class="nav-item" (click)="navigateToEarnings()"><i class="ph ph-chart-bar"></i></div>
-      <div class="nav-divider"></div>
-      <div class="nav-item" (click)="navigateToSettings()"><i class="ph ph-gear"></i></div>
-      <div class="nav-item" (click)="logout()"><i class="ph ph-sign-out"></i></div>
+  <aside class="glass sticky top-[clamp(14px,3vh,28px)] row-start-2 self-start rounded-full py-[clamp(10px,2vh,20px)] max-md:hidden">
+    <div class="flex flex-col items-center gap-[clamp(8px,1.8vh,18px)]">
+      <div (click)="navigateToHome()" class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-house"></i></div>
+      <div (click)="navigateToProjects()" class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-folder"></i></div>
+      <div (click)="navigateToRequests()" class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-clipboard-text"></i></div>
+      <div (click)="navigateToMessages()" class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-chats"></i></div>
+      <div (click)="navigateToCalendar()" class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-calendar-dots"></i></div>
+      <!-- active item -->
+      <div (click)="navigateToOrders()" class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full bg-[linear-gradient(145deg,#FFCB3D,#FDB913)] text-adm-ink shadow-[0_8px_18px_rgba(253,185,19,.45),inset_0_1px_0_rgba(255,255,255,.5)] transition-[background-color,box-shadow] duration-[250ms] [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-shopping-bag"></i></div>
+      <div (click)="navigateToEarnings()" class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-chart-bar"></i></div>
+      <div class="my-[clamp(4px,1vh,10px)] h-px w-[38px] bg-adm-ink"></div>
+      <div (click)="navigateToSettings()" class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-gear"></i></div>
+      <div (click)="logout()" class="grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15 [&>i]:text-[length:clamp(22px,3.2vh,28px)]"><i class="ph ph-sign-out"></i></div>
     </div>
   </aside>
 
   <!-- Main Content -->
-  <main class="main-content">
-    <!-- Page Header with Back Button on Right -->
-    <div class="page-header">
-      <div class="header-info">
-        <h1 class="page-title">{{ order.name }}</h1>
-        <span class="status-badge" [ngClass]="{
-          'in-progress': order.status === 'In Progress',
-          'completed': order.status === 'Completed'
-        }">{{ order.status }}</span>
+  <main class="row-start-2 flex min-w-0 flex-col gap-[clamp(20px,3vh,32px)] pb-[clamp(20px,3vh,32px)]">
+
+    <!-- Page Header -->
+    <div class="flex flex-wrap items-center justify-between gap-5 max-md:flex-col max-md:items-stretch">
+      <div class="flex flex-1 flex-wrap items-center gap-4">
+        <h1 class="m-0 font-oswald text-[length:clamp(28px,4vh,36px)] font-semibold text-adm-ink">{{ order.name }}</h1>
+        <span class="inline-flex items-center gap-2 rounded-lg border-[1.5px] px-4 py-2 text-sm font-semibold"
+              [class]="order.status === 'Completed'
+                ? 'border-[#DDE05A]/50 bg-[#DDE05A]/30 text-[#4d5d00]'
+                : 'border-adm-blue/40 bg-adm-blue/20 text-[#0369a1]'">{{ order.status }}</span>
       </div>
-      <button class="add-ticket-button" (click)="openAddTicketModal()">
-        <i class="ph ph-plus"></i>
+      <button class="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-[10px] bg-[linear-gradient(145deg,#FDB913,#FFCB3D)] px-6 py-3 text-sm font-semibold text-adm-ink shadow-[0_4px_12px_rgba(253,185,19,.3)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[linear-gradient(145deg,#FFCB3D,#FDB913)] hover:shadow-[0_8px_20px_rgba(253,185,19,.5)]"
+              (click)="openAddTicketModal()">
+        <i class="ph ph-plus text-lg"></i>
         <span>Add New Ticket</span>
       </button>
     </div>
 
-    <!-- Order Summary Card -->
-    <div class="order-summary glass-card">
-      <div class="summary-row">
-        <div class="summary-item">
-          <span class="label">Company</span>
-          <span class="value">{{ order.companyName }}</span>
+    <!-- Order Summary -->
+    <div class="glass rounded-2xl p-[clamp(20px,2.8vh,28px)]">
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-[clamp(20px,3vh,32px)] max-md:grid-cols-1">
+        <div class="flex flex-col gap-2">
+          <span class="text-[13px] font-semibold uppercase tracking-[.05em] text-gray-800">Company</span>
+          <span class="text-lg font-semibold text-adm-ink">{{ order.companyName }}</span>
         </div>
-        <div class="summary-item">
-          <span class="label">Order Date</span>
-          <span class="value">{{ order.orderDate }}</span>
+        <div class="flex flex-col gap-2">
+          <span class="text-[13px] font-semibold uppercase tracking-[.05em] text-gray-800">Order Date</span>
+          <span class="text-lg font-semibold text-adm-ink">{{ order.orderDate }}</span>
         </div>
-        <div class="summary-item" *ngIf="order.deadline">
-          <span class="label">Deadline</span>
-          <span class="value">{{ order.deadline }}</span>
+        <div class="flex flex-col gap-2" *ngIf="order.deadline">
+          <span class="text-[13px] font-semibold uppercase tracking-[.05em] text-gray-800">Deadline</span>
+          <span class="text-lg font-semibold text-adm-ink">{{ order.deadline }}</span>
         </div>
-        <div class="summary-item" *ngIf="order.delivered">
-          <span class="label">Delivered</span>
-          <span class="value">{{ order.delivered }}</span>
+        <div class="flex flex-col gap-2" *ngIf="order.delivered">
+          <span class="text-[13px] font-semibold uppercase tracking-[.05em] text-gray-800">Delivered</span>
+          <span class="text-lg font-semibold text-adm-ink">{{ order.delivered }}</span>
         </div>
-        <div class="summary-item">
-          <span class="label">Total Amount</span>
-          <span class="value amount">{{ order.totalAmount }}</span>
+        <div class="flex flex-col gap-2">
+          <span class="text-[13px] font-semibold uppercase tracking-[.05em] text-gray-800">Total Amount</span>
+          <span class="font-oswald text-2xl font-semibold text-adm-yellow">{{ order.totalAmount }}</span>
         </div>
-        <div class="summary-item">
-          <span class="label">Payment</span>
-          <span class="payment-badge" [ngClass]="order.paymentStatus.toLowerCase()">
+        <div class="flex flex-col gap-2">
+          <span class="text-[13px] font-semibold uppercase tracking-[.05em] text-gray-800">Payment</span>
+          <span class="inline-block w-fit rounded-md border-[1.5px] px-3 py-1.5 text-[13px] font-semibold"
+                [class]="order.paymentStatus === 'Paid'
+                  ? 'border-[#DDE05A]/50 bg-[#DDE05A]/30 text-[#4d5d00]'
+                  : 'border-[#FF8A1F]/40 bg-[#FF8A1F]/20 text-[#c2410c]'">
             {{ order.paymentStatus }}
           </span>
         </div>
       </div>
     </div>
 
-    <!-- Tabs Navigation -->
-    <div class="tabs-container glass-card">
-      <button 
-        class="tab-button" 
-        [class.active]="activeTab === 'overview'"
-        (click)="setActiveTab('overview')">
-        <i class="ph ph-info"></i>
-        <span>Overview</span>
-      </button>
-      <button 
-        class="tab-button" 
-        [class.active]="activeTab === 'tasks'"
-        (click)="setActiveTab('tasks')">
-        <i class="ph ph-list-checks"></i>
-        <span>Tasks ({{ order.tasks.length }})</span>
-      </button>
-      <button 
-        class="tab-button" 
-        [class.active]="activeTab === 'files'"
-        (click)="setActiveTab('files')">
-        <i class="ph ph-file"></i>
-        <span>Files ({{ order.files.length }})</span>
-      </button>
-      <button 
-        class="tab-button" 
-        [class.active]="activeTab === 'activity'"
-        (click)="setActiveTab('activity')">
-        <i class="ph ph-clock-clockwise"></i>
-        <span>Activity</span>
+    <!-- Tabs -->
+    <div class="glass flex gap-2 rounded-2xl p-2">
+      <button *ngFor="let tab of tabs"
+              class="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-[10px] px-4 py-3 text-sm font-semibold transition-all duration-300"
+              [class]="activeTab === tab.key ? 'bg-adm-yellow/20 text-adm-yellow' : 'text-adm-ink hover:bg-adm-yellow/10'"
+              (click)="setActiveTab(tab.key)">
+        <i class="ph text-xl" [ngClass]="tab.icon"></i>
+        <span>{{ tab.label }}{{ tabCount(tab.key) }}</span>
       </button>
     </div>
 
     <!-- Tab Content -->
-    <div class="tab-content">
-      <!-- Overview Tab -->
-      <div class="overview-tab" *ngIf="activeTab === 'overview'">
-        <div class="content-grid">
-          <!-- Project Image -->
-          <div class="project-image-card glass-card">
-            <h3 class="section-title">Project Preview</h3>
-            <div class="project-image">
-              <img [src]="order.image" [alt]="order.name">
+    <div>
+
+      <!-- Overview -->
+      <div *ngIf="activeTab === 'overview'" class="animate-[fade-up_0.3s_ease_both]">
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-[clamp(20px,3vh,32px)] max-[1200px]:grid-cols-1">
+          <div class="glass rounded-2xl p-[clamp(20px,2.8vh,28px)]">
+            <h3 class="mb-4 font-oswald text-xl font-semibold text-adm-ink">Project Preview</h3>
+            <div class="h-[400px] w-full overflow-hidden rounded-xl border-[1.5px] border-adm-ink/10 bg-gray-100 max-md:h-[250px]">
+              <img class="h-full w-full object-cover" [src]="order.image" [alt]="order.name">
             </div>
           </div>
 
-          <!-- Requirements -->
-          <div class="requirements-card glass-card">
-            <h3 class="section-title">Requirements</h3>
-            <ul class="requirements-list">
-              <li *ngFor="let requirement of order.requirements">
-                <i class="ph ph-check-circle"></i>
+          <div class="glass rounded-2xl p-[clamp(20px,2.8vh,28px)]">
+            <h3 class="mb-4 font-oswald text-xl font-semibold text-adm-ink">Requirements</h3>
+            <ul class="m-0 flex list-none flex-col gap-3 p-0">
+              <li class="flex items-start gap-3 text-[15px] leading-normal text-adm-ink" *ngFor="let requirement of order.requirements">
+                <i class="ph ph-check-circle mt-0.5 shrink-0 text-xl text-[#DDE05A]"></i>
                 <span>{{ requirement }}</span>
               </li>
             </ul>
@@ -135,37 +120,39 @@
         </div>
       </div>
 
-      <!-- Tasks Tab -->
-      <div class="tasks-tab" *ngIf="activeTab === 'tasks'">
-        <div class="tasks-board">
-          <!-- To Do Column -->
-          <div class="task-column"
+      <!-- Tasks -->
+      <div *ngIf="activeTab === 'tasks'" class="animate-[fade-up_0.3s_ease_both]">
+        <div cdkDropListGroup class="grid grid-cols-4 gap-[clamp(16px,2.4vh,24px)] max-[1200px]:grid-cols-2 max-md:grid-cols-1">
+
+          <div *ngFor="let status of statuses"
+               class="flex min-h-[400px] flex-col gap-3"
                cdkDropList
-               #todoList="cdkDropList"
-               [cdkDropListData]="getTasksByStatus('To Do')"
-               [cdkDropListConnectedTo]="[inProgressList, inReviewList, completedList]"
-               (cdkDropListDropped)="onTaskDrop($event, 'To Do')">
-            <div class="column-header">
-              <h3 class="column-title">
-                <i class="ph ph-circle"></i>
-                To Do
-                <span class="task-count">{{ getTaskCount('To Do') }}</span>
+               [cdkDropListData]="getTasksByStatus(status)"
+               (cdkDropListDropped)="onTaskDrop($event, status)">
+
+            <div class="glass rounded-xl p-4">
+              <h3 class="m-0 flex items-center gap-2 font-oswald text-base font-semibold text-adm-ink">
+                <i class="ph text-xl" [ngClass]="statusIcons[status]"></i>
+                {{ status }}
+                <span class="ml-auto rounded-md bg-adm-ink/10 px-2.5 py-1 text-[13px] font-semibold">{{ getTaskCount(status) }}</span>
               </h3>
             </div>
-            <div class="task-list">
-              <div class="task-card glass-card" 
-                   *ngFor="let task of getTasksByStatus('To Do')"
+
+            <div class="flex min-h-[100px] flex-col gap-3 p-1">
+              <div class="glass group relative cursor-move rounded-xl p-4 transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_rgba(60,50,20,.16),0_8px_16px_rgba(60,50,20,.08),inset_0_1px_0_#fff]"
+                   *ngFor="let task of getTasksByStatus(status)"
                    cdkDrag>
-                <div class="drag-handle" cdkDragHandle>
-                  <i class="ph ph-dots-six-vertical"></i>
+                <div class="absolute right-2 top-2 flex size-6 cursor-grab items-center justify-center text-gray-800 opacity-0 transition-opacity duration-300 group-hover:opacity-100 active:cursor-grabbing" cdkDragHandle>
+                  <i class="ph ph-dots-six-vertical text-base"></i>
                 </div>
-                <h4 class="task-title">{{ task.title }}</h4>
-                <div class="task-meta">
-                  <span class="task-priority" [ngClass]="getPriorityClass(task.priority)">
+                <h4 class="mb-3 text-[15px] font-semibold leading-[1.4] text-adm-ink">{{ task.title }}</h4>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="rounded-md border-[1.5px] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[.03em]"
+                        [class]="getPriorityClass(task.priority)">
                     {{ task.priority }}
                   </span>
-                  <span class="task-due">
-                    <i class="ph ph-calendar"></i>
+                  <span class="flex items-center gap-1 text-xs font-medium text-gray-800">
+                    <i class="ph ph-calendar text-sm"></i>
                     {{ task.dueDate }}
                   </span>
                 </div>
@@ -173,217 +160,128 @@
             </div>
           </div>
 
-          <!-- In Progress Column -->
-          <div class="task-column"
-               cdkDropList
-               #inProgressList="cdkDropList"
-               [cdkDropListData]="getTasksByStatus('In Progress')"
-               [cdkDropListConnectedTo]="[todoList, inReviewList, completedList]"
-               (cdkDropListDropped)="onTaskDrop($event, 'In Progress')">
-            <div class="column-header">
-              <h3 class="column-title">
-                <i class="ph ph-arrow-clockwise"></i>
-                In Progress
-                <span class="task-count">{{ getTaskCount('In Progress') }}</span>
-              </h3>
-            </div>
-            <div class="task-list">
-              <div class="task-card glass-card" 
-                   *ngFor="let task of getTasksByStatus('In Progress')"
-                   cdkDrag>
-                <div class="drag-handle" cdkDragHandle>
-                  <i class="ph ph-dots-six-vertical"></i>
-                </div>
-                <h4 class="task-title">{{ task.title }}</h4>
-                <div class="task-meta">
-                  <span class="task-priority" [ngClass]="getPriorityClass(task.priority)">
-                    {{ task.priority }}
-                  </span>
-                  <span class="task-due">
-                    <i class="ph ph-calendar"></i>
-                    {{ task.dueDate }}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- In Review Column -->
-          <div class="task-column"
-               cdkDropList
-               #inReviewList="cdkDropList"
-               [cdkDropListData]="getTasksByStatus('In Review')"
-               [cdkDropListConnectedTo]="[todoList, inProgressList, completedList]"
-               (cdkDropListDropped)="onTaskDrop($event, 'In Review')">
-            <div class="column-header">
-              <h3 class="column-title">
-                <i class="ph ph-eye"></i>
-                In Review
-                <span class="task-count">{{ getTaskCount('In Review') }}</span>
-              </h3>
-            </div>
-            <div class="task-list">
-              <div class="task-card glass-card" 
-                   *ngFor="let task of getTasksByStatus('In Review')"
-                   cdkDrag>
-                <div class="drag-handle" cdkDragHandle>
-                  <i class="ph ph-dots-six-vertical"></i>
-                </div>
-                <h4 class="task-title">{{ task.title }}</h4>
-                <div class="task-meta">
-                  <span class="task-priority" [ngClass]="getPriorityClass(task.priority)">
-                    {{ task.priority }}
-                  </span>
-                  <span class="task-due">
-                    <i class="ph ph-calendar"></i>
-                    {{ task.dueDate }}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Completed Column -->
-          <div class="task-column"
-               cdkDropList
-               #completedList="cdkDropList"
-               [cdkDropListData]="getTasksByStatus('Completed')"
-               [cdkDropListConnectedTo]="[todoList, inProgressList, inReviewList]"
-               (cdkDropListDropped)="onTaskDrop($event, 'Completed')">
-            <div class="column-header">
-              <h3 class="column-title">
-                <i class="ph ph-check-circle"></i>
-                Completed
-                <span class="task-count">{{ getTaskCount('Completed') }}</span>
-              </h3>
-            </div>
-            <div class="task-list">
-              <div class="task-card glass-card" 
-                   *ngFor="let task of getTasksByStatus('Completed')"
-                   cdkDrag>
-                <div class="drag-handle" cdkDragHandle>
-                  <i class="ph ph-dots-six-vertical"></i>
-                </div>
-                <h4 class="task-title">{{ task.title }}</h4>
-                <div class="task-meta">
-                  <span class="task-priority" [ngClass]="getPriorityClass(task.priority)">
-                    {{ task.priority }}
-                  </span>
-                  <span class="task-due">
-                    <i class="ph ph-calendar"></i>
-                    {{ task.dueDate }}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 
-      <!-- Files Tab -->
-      <div class="files-tab" *ngIf="activeTab === 'files'">
-        <div class="files-grid">
-          <div class="file-card glass-card" *ngFor="let file of order.files">
-            <div class="file-icon">
+      <!-- Files -->
+      <div *ngIf="activeTab === 'files'" class="animate-[fade-up_0.3s_ease_both]">
+        <div class="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-[clamp(16px,2.4vh,20px)] max-md:grid-cols-1">
+          <div class="glass flex items-center gap-4 rounded-xl p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_rgba(60,50,20,.16),0_8px_16px_rgba(60,50,20,.08),inset_0_1px_0_#fff]"
+               *ngFor="let file of order.files">
+            <div class="grid size-12 shrink-0 place-items-center rounded-[10px] border-[1.5px] border-adm-blue/30 bg-adm-blue/20 text-2xl text-[#0369a1]">
               <i class="ph" [ngClass]="getFileIcon(file.type)"></i>
             </div>
-            <div class="file-info">
-              <h4 class="file-name">{{ file.name }}</h4>
-              <div class="file-meta">
-                <span class="file-type">{{ file.type }}</span>
-                <span class="file-size">{{ file.size }}</span>
+            <div class="min-w-0 flex-1">
+              <h4 class="mb-1 truncate text-[15px] font-semibold text-adm-ink">{{ file.name }}</h4>
+              <div class="flex gap-2.5 text-xs font-medium text-gray-800">
+                <span>{{ file.type }}</span>
+                <span>{{ file.size }}</span>
               </div>
             </div>
-            <button class="download-button" (click)="downloadFile(file)">
+            <button class="grid size-9 shrink-0 cursor-pointer place-items-center rounded-lg border-[1.5px] border-adm-ink bg-transparent text-xl text-adm-ink transition-all duration-300 hover:scale-110 hover:bg-adm-ink hover:text-white"
+                    (click)="downloadFile(file)">
               <i class="ph ph-download-simple"></i>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Activity Tab -->
-      <div class="activity-tab" *ngIf="activeTab === 'activity'">
-        <div class="activity-timeline glass-card">
-          <div class="timeline-item">
-            <div class="timeline-icon completed">
+      <!-- Activity -->
+      <div *ngIf="activeTab === 'activity'" class="animate-[fade-up_0.3s_ease_both]">
+        <div class="glass rounded-2xl p-[clamp(24px,3.2vh,32px)]">
+
+          <div class="group/tl relative flex gap-5 pb-8">
+            <span class="absolute bottom-0 left-6 top-14 w-0.5 bg-adm-ink/15 group-last/tl:hidden"></span>
+            <div class="z-[1] grid size-12 shrink-0 place-items-center rounded-xl border-2 border-[#DDE05A]/50 bg-[#DDE05A]/30 text-2xl text-[#4d5d00]">
               <i class="ph ph-check"></i>
             </div>
-            <div class="timeline-content">
-              <h4 class="timeline-title">Order Placed</h4>
-              <p class="timeline-text">Order was successfully placed and confirmed</p>
-              <span class="timeline-date">{{ order.orderDate }}</span>
-            </div>
-          </div>
-          
-          <div class="timeline-item" *ngIf="order.status === 'In Progress' || order.status === 'Completed'">
-            <div class="timeline-icon" [ngClass]="order.status === 'Completed' ? 'completed' : 'in-progress'">
-              <i class="ph ph-arrow-clockwise"></i>
-            </div>
-            <div class="timeline-content">
-              <h4 class="timeline-title">Work Started</h4>
-              <p class="timeline-text">Development and design work has begun</p>
-              <span class="timeline-date">In Progress</span>
+            <div class="flex-1 pt-1">
+              <h4 class="mb-2 font-oswald text-lg font-semibold text-adm-ink">Order Placed</h4>
+              <p class="mb-2 text-sm leading-normal text-gray-800">Order was successfully placed and confirmed</p>
+              <span class="text-[13px] font-semibold text-gray-800">{{ order.orderDate }}</span>
             </div>
           </div>
 
-          <div class="timeline-item" *ngIf="order.status === 'Completed' && order.delivered">
-            <div class="timeline-icon completed">
-              <i class="ph ph-check-circle"></i>
+          <div class="group/tl relative flex gap-5 pb-8" *ngIf="order.status === 'In Progress' || order.status === 'Completed'">
+            <span class="absolute bottom-0 left-6 top-14 w-0.5 bg-adm-ink/15 group-last/tl:hidden"></span>
+            <div class="z-[1] grid size-12 shrink-0 place-items-center rounded-xl border-2 text-2xl"
+                 [class]="order.status === 'Completed'
+                   ? 'border-[#DDE05A]/50 bg-[#DDE05A]/30 text-[#4d5d00]'
+                   : 'border-adm-blue/40 bg-adm-blue/20 text-[#0369a1]'">
+              <i class="ph ph-arrow-clockwise"></i>
             </div>
-            <div class="timeline-content">
-              <h4 class="timeline-title">Order Delivered</h4>
-              <p class="timeline-text">Project has been completed and delivered successfully</p>
-              <span class="timeline-date">{{ order.delivered }}</span>
+            <div class="flex-1 pt-1">
+              <h4 class="mb-2 font-oswald text-lg font-semibold text-adm-ink">Work Started</h4>
+              <p class="mb-2 text-sm leading-normal text-gray-800">Development and design work has begun</p>
+              <span class="text-[13px] font-semibold text-gray-800">In Progress</span>
             </div>
           </div>
+
+          <div class="group/tl relative flex gap-5 pb-8" *ngIf="order.status === 'Completed' && order.delivered">
+            <span class="absolute bottom-0 left-6 top-14 w-0.5 bg-adm-ink/15 group-last/tl:hidden"></span>
+            <div class="z-[1] grid size-12 shrink-0 place-items-center rounded-xl border-2 border-[#DDE05A]/50 bg-[#DDE05A]/30 text-2xl text-[#4d5d00]">
+              <i class="ph ph-check-circle"></i>
+            </div>
+            <div class="flex-1 pt-1">
+              <h4 class="mb-2 font-oswald text-lg font-semibold text-adm-ink">Order Delivered</h4>
+              <p class="mb-2 text-sm leading-normal text-gray-800">Project has been completed and delivered successfully</p>
+              <span class="text-[13px] font-semibold text-gray-800">{{ order.delivered }}</span>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
   </main>
 
   <!-- Add Ticket Modal -->
-  <div class="modal-overlay" *ngIf="showAddTicketModal" (click)="closeAddTicketModal()">
-    <div class="modal-content glass-card" (click)="$event.stopPropagation()">
-      <div class="modal-header">
-        <h2 class="modal-title">
-          <i class="ph ph-ticket"></i>
+  <div *ngIf="showAddTicketModal"
+       class="fixed inset-0 z-[1000] flex animate-[adm-opacity_0.3s_ease_both] items-center justify-center bg-adm-ink/50 p-5 backdrop-blur-sm"
+       (click)="closeAddTicketModal()">
+    <div class="glass max-h-[90vh] w-full max-w-[600px] animate-[fade-up_0.3s_ease_both] overflow-y-auto rounded-[20px] max-md:max-h-[95vh]"
+         (click)="$event.stopPropagation()">
+
+      <div class="flex items-center justify-between border-b border-adm-ink/10 px-7 py-6">
+        <h2 class="m-0 flex items-center gap-3 font-oswald text-2xl font-semibold text-adm-ink">
+          <i class="ph ph-ticket text-[28px] text-adm-yellow"></i>
           Add New Ticket
         </h2>
-        <button class="close-modal-button" (click)="closeAddTicketModal()">
+        <button class="grid size-9 shrink-0 cursor-pointer place-items-center rounded-lg border-[1.5px] border-adm-ink bg-transparent text-2xl text-adm-ink transition-all duration-300 hover:rotate-90 hover:bg-adm-ink hover:text-white"
+                (click)="closeAddTicketModal()">
           <i class="ph ph-x"></i>
         </button>
       </div>
-      
-      <form class="ticket-form" (ngSubmit)="submitNewTicket()">
-        <div class="form-group">
-          <label for="ticketTitle">Ticket Title <span class="required">*</span></label>
-          <input 
-            type="text" 
-            id="ticketTitle" 
-            class="form-input"
+
+      <form class="flex flex-col gap-5 p-7" (ngSubmit)="submitNewTicket()">
+        <div class="flex flex-col gap-2">
+          <label for="ticketTitle" class="text-sm font-semibold text-adm-ink">Ticket Title <span class="text-[#ef4444]">*</span></label>
+          <input
+            type="text"
+            id="ticketTitle"
+            class="w-full rounded-[10px] border-[1.5px] border-adm-ink/20 bg-white/50 px-4 py-3 text-sm text-adm-ink transition-all duration-300 focus:border-adm-yellow focus:bg-white/80 focus:shadow-[0_0_0_3px_rgba(253,185,19,.1)] focus:outline-none"
             [(ngModel)]="newTicket.title"
             name="title"
             placeholder="Enter ticket title"
             required>
         </div>
 
-        <div class="form-group">
-          <label for="ticketDescription">Description</label>
-          <textarea 
-            id="ticketDescription" 
-            class="form-textarea"
+        <div class="flex flex-col gap-2">
+          <label for="ticketDescription" class="text-sm font-semibold text-adm-ink">Description</label>
+          <textarea
+            id="ticketDescription"
+            class="min-h-[100px] w-full resize-y rounded-[10px] border-[1.5px] border-adm-ink/20 bg-white/50 px-4 py-3 text-sm text-adm-ink transition-all duration-300 focus:border-adm-yellow focus:bg-white/80 focus:shadow-[0_0_0_3px_rgba(253,185,19,.1)] focus:outline-none"
             [(ngModel)]="newTicket.description"
             name="description"
             placeholder="Enter ticket description"
             rows="4"></textarea>
         </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="ticketPriority">Priority</label>
-            <select 
-              id="ticketPriority" 
-              class="form-select"
+        <div class="grid grid-cols-2 gap-4 max-md:grid-cols-1">
+          <div class="flex flex-col gap-2">
+            <label for="ticketPriority" class="text-sm font-semibold text-adm-ink">Priority</label>
+            <select
+              id="ticketPriority"
+              class="w-full cursor-pointer rounded-[10px] border-[1.5px] border-adm-ink/20 bg-white/50 px-4 py-3 text-sm text-adm-ink transition-all duration-300 focus:border-adm-yellow focus:bg-white/80 focus:shadow-[0_0_0_3px_rgba(253,185,19,.1)] focus:outline-none"
               [(ngModel)]="newTicket.priority"
               name="priority">
               <option value="Low">Low</option>
@@ -392,23 +290,23 @@
             </select>
           </div>
 
-          <div class="form-group">
-            <label for="ticketDueDate">Due Date <span class="required">*</span></label>
-            <input 
-              type="date" 
-              id="ticketDueDate" 
-              class="form-input"
+          <div class="flex flex-col gap-2">
+            <label for="ticketDueDate" class="text-sm font-semibold text-adm-ink">Due Date <span class="text-[#ef4444]">*</span></label>
+            <input
+              type="date"
+              id="ticketDueDate"
+              class="w-full rounded-[10px] border-[1.5px] border-adm-ink/20 bg-white/50 px-4 py-3 text-sm text-adm-ink transition-all duration-300 focus:border-adm-yellow focus:bg-white/80 focus:shadow-[0_0_0_3px_rgba(253,185,19,.1)] focus:outline-none"
               [(ngModel)]="newTicket.dueDate"
               name="dueDate"
               required>
           </div>
         </div>
 
-        <div class="form-group">
-          <label for="ticketStatus">Status</label>
-          <select 
-            id="ticketStatus" 
-            class="form-select"
+        <div class="flex flex-col gap-2">
+          <label for="ticketStatus" class="text-sm font-semibold text-adm-ink">Status</label>
+          <select
+            id="ticketStatus"
+            class="w-full cursor-pointer rounded-[10px] border-[1.5px] border-adm-ink/20 bg-white/50 px-4 py-3 text-sm text-adm-ink transition-all duration-300 focus:border-adm-yellow focus:bg-white/80 focus:shadow-[0_0_0_3px_rgba(253,185,19,.1)] focus:outline-none"
             [(ngModel)]="newTicket.status"
             name="status">
             <option value="To Do">To Do</option>
@@ -418,11 +316,15 @@
           </select>
         </div>
 
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" (click)="closeAddTicketModal()">
+        <div class="mt-2 flex justify-end gap-3 border-t border-adm-ink/10 pt-2 max-md:flex-col-reverse">
+          <button type="button"
+                  class="inline-flex cursor-pointer items-center gap-2 rounded-[10px] border-[1.5px] border-adm-ink bg-transparent px-6 py-3 text-sm font-semibold text-adm-ink transition-all duration-300 hover:-translate-y-px hover:bg-adm-ink/5 max-md:w-full max-md:justify-center"
+                  (click)="closeAddTicketModal()">
             Cancel
           </button>
-          <button type="submit" class="btn btn-primary" [disabled]="!newTicket.title || !newTicket.dueDate">
+          <button type="submit"
+                  class="inline-flex cursor-pointer items-center gap-2 rounded-[10px] bg-[linear-gradient(145deg,#111827,#1F2937)] px-6 py-3 text-sm font-semibold text-white shadow-[0_4px_12px_rgba(17,24,39,.3)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(17,24,39,.4)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-[0_4px_12px_rgba(17,24,39,.3)] max-md:w-full max-md:justify-center"
+                  [disabled]="!newTicket.title || !newTicket.dueDate">
             <i class="ph ph-plus"></i>
             Add Ticket
           </button>
@@ -433,11 +335,11 @@
 </div>
 
 <!-- No Order Found -->
-<div class="no-order" *ngIf="!order">
-  <div class="glass-card error-card">
-    <i class="ph ph-warning-circle"></i>
-    <h2>Order Not Found</h2>
-    <p>The order you're looking for doesn't exist or has been removed.</p>
-    <button class="btn btn-primary" (click)="backToOrders()">Back to Orders</button>
+<div *ngIf="!order" class="flex min-h-screen items-center justify-center p-8 [background:radial-gradient(circle_at_8%_12%,rgba(253,185,19,.14),transparent_38%),radial-gradient(circle_at_92%_88%,rgba(123,189,232,.18),transparent_40%),radial-gradient(circle_at_60%_100%,rgba(221,224,90,.18),transparent_35%),#FFFEF8]">
+  <div class="glass max-w-[500px] rounded-[20px] p-[clamp(32px,4vh,48px)] text-center">
+    <i class="ph ph-warning-circle mb-5 block text-[64px] text-[#ef4444]"></i>
+    <h2 class="mb-3 font-oswald text-[28px] font-bold text-adm-ink">Order Not Found</h2>
+    <p class="mb-7 text-[15px] leading-[1.6] text-gray-800">The order you're looking for doesn't exist or has been removed.</p>
+    <button class="inline-flex cursor-pointer items-center gap-2 rounded-[10px] bg-[linear-gradient(145deg,#111827,#1F2937)] px-6 py-3 text-sm font-semibold text-white shadow-[0_4px_12px_rgba(17,24,39,.3)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(17,24,39,.4)]" (click)="backToOrders()">Back to Orders</button>
   </div>
 </div>
