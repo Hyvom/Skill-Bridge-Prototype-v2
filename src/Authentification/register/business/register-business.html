@@ -1,0 +1,186 @@
+<div class="relative isolate flex min-h-screen flex-col overflow-hidden font-nunito text-sb-navy">
+  <!-- Blurred background -->
+  <img class="absolute -inset-[5%] -z-[4] h-[110%] w-[110%] animate-drift object-cover blur-[16px] saturate-[1.15] motion-reduce:animate-none" src="images/register_image_2.jpg" alt="" aria-hidden="true">
+  <div class="absolute inset-0 -z-[3] bg-[linear-gradient(135deg,rgba(19,34,47,0.9)_0%,rgba(19,34,47,0.7)_50%,rgba(70,68,22,0.75)_100%)]"></div>
+  <span class="absolute -top-20 -left-20 -z-[2] size-[380px] animate-float rounded-full bg-sb-yellow opacity-40 blur-[80px] motion-reduce:animate-none"></span>
+  <span class="absolute -right-[100px] -bottom-[140px] -z-[2] size-[440px] animate-float-reverse rounded-full bg-sb-olive opacity-40 blur-[80px] motion-reduce:animate-none"></span>
+
+  <!-- Top bar -->
+  <header class="flex animate-slide-down items-center justify-between px-[clamp(20px,5vw,48px)] py-[22px] motion-reduce:animate-none">
+    <a routerLink="/" class="flex items-center gap-3 text-white no-underline">
+      <img class="block h-[38px] w-auto" src="images/logo.png" alt="SkillBridge.TN logo">
+    </a>
+    <div class="flex items-center gap-4">
+      <span class="text-[0.95rem] text-sb-yellow max-[900px]:hidden">Already a member?</span>
+      <a routerLink="/login" class="inline-flex items-center gap-2 rounded-[10px] border-[1.5px] border-white/85 px-[18px] py-[9px] text-[0.95rem] font-bold text-white no-underline transition duration-250 hover:-translate-y-0.5 hover:border-sb-yellow hover:bg-sb-yellow hover:text-sb-navy">
+        Login <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex flex-1 flex-col items-center justify-center gap-[18px] px-[clamp(16px,4vw,48px)] pt-2 pb-12">
+
+    <!-- Back -->
+    <a routerLink="/register" class="group/back inline-flex w-[min(1080px,100%)] animate-back-in items-center gap-3.5 font-oswald text-[1.4rem] font-semibold text-sb-yellow no-underline motion-reduce:animate-none">
+      <span class="grid size-[30px] place-items-center rounded-full bg-sb-yellow text-[0.85rem] text-sb-navy transition-transform duration-300 group-hover/back:-translate-x-[5px]">
+        <i class="fa-solid fa-arrow-left"></i>
+      </span>
+      Back
+    </a>
+
+    <section class="grid w-[min(1080px,100%)] animate-card-in grid-cols-[1fr_1.2fr] overflow-hidden rounded-[26px] border border-sb-navy bg-sb-card shadow-[0_0_0_6px_rgba(226,224,95,0.12),0_40px_90px_rgba(0,0,0,0.55)] motion-reduce:animate-none max-[900px]:grid-cols-1">
+
+      <!-- LEFT: slideshow -->
+      <aside class="relative min-h-full overflow-hidden bg-[#ececec] max-[900px]:hidden">
+        <img class="absolute inset-0 size-full animate-slideshow object-cover opacity-0 motion-reduce:animate-none motion-reduce:opacity-100" src="images/register_image_2.jpg" alt="">
+        <img class="absolute inset-0 size-full animate-slideshow object-cover opacity-0 [animation-delay:5s] motion-reduce:animate-none" src="images/register_image_3.jpg" alt="">
+        <img class="absolute inset-0 size-full animate-slideshow object-cover opacity-0 [animation-delay:10s] motion-reduce:animate-none" src="images/register_image_4.jpg" alt="">
+        <img class="absolute inset-0 size-full animate-slideshow object-cover opacity-0 [animation-delay:15s] motion-reduce:animate-none" src="images/register_image_1.jpg" alt="">
+        <div class="absolute inset-0 bg-[linear-gradient(to_top,rgba(19,34,47,0.92)_0%,rgba(19,34,47,0.25)_55%,transparent_100%)]"></div>
+        <div class="absolute inset-x-0 bottom-0 p-7 text-white">
+          <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-sb-yellow/20 px-3 py-1.5 text-[0.8rem] font-bold text-sb-yellow">
+            <i class="fa-solid fa-briefcase"></i> Business Account
+          </div>
+          <h2 class="mb-2 font-oswald text-[1.9rem] font-semibold leading-[1.15]">Find the right talent, fast</h2>
+          <p class="mb-[18px] text-[0.92rem] text-white/80">Post projects and connect with skilled students ready to work.</p>
+          <div class="flex gap-2">
+            <span class="h-2 w-2 animate-dot rounded-full bg-white/45 motion-reduce:animate-none"></span>
+            <span class="h-2 w-2 animate-dot rounded-full bg-white/45 [animation-delay:5s] motion-reduce:animate-none"></span>
+            <span class="h-2 w-2 animate-dot rounded-full bg-white/45 [animation-delay:10s] motion-reduce:animate-none"></span>
+            <span class="h-2 w-2 animate-dot rounded-full bg-white/45 [animation-delay:15s] motion-reduce:animate-none"></span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT: form -->
+      <div class="px-[clamp(20px,3vw,34px)] pt-[34px] pb-7">
+        <form novalidate (submit)="$event.preventDefault()">
+
+          <h1 class="form-in font-oswald text-[clamp(1.9rem,3.5vw,2.8rem)] font-bold leading-[1.05] text-sb-navy" style="--i:0">Business Registration</h1>
+          <p class="form-in mt-2 mb-6 text-[0.95rem] text-sb-muted" style="--i:1">Tell us about your company.</p>
+
+          <!-- Company Name + Professional Email -->
+          <div class="form-in mb-4 grid grid-cols-2 gap-3.5 max-[520px]:grid-cols-1" style="--i:2">
+            <div class="min-w-0">
+              <label class="mb-2 block text-[0.88rem] font-extrabold text-sb-navy" for="b-companyName">Company Name</label>
+              <div class="group/input flex h-12 items-center gap-3 rounded-[10px] border border-sb-line bg-white px-3.5 transition duration-250 focus-within:border-sb-yellow-dark focus-within:shadow-[0_0_0_4px_rgba(226,224,95,0.35)]">
+                <i class="fa-solid fa-building w-[18px] text-center text-sb-navy transition-colors duration-250 group-focus-within/input:text-sb-yellow-dark"></i>
+                <input class="h-full min-w-0 flex-1 bg-transparent text-[0.92rem] text-sb-navy outline-none placeholder:text-[#9a9fa8]" id="b-companyName" type="text" placeholder="e.g. Acme Corp" autocomplete="organization">
+              </div>
+            </div>
+            <div class="min-w-0">
+              <label class="mb-2 block text-[0.88rem] font-extrabold text-sb-navy" for="b-email">Professional Email</label>
+              <div class="group/input flex h-12 items-center gap-3 rounded-[10px] border border-sb-line bg-white px-3.5 transition duration-250 focus-within:border-sb-yellow-dark focus-within:shadow-[0_0_0_4px_rgba(226,224,95,0.35)]">
+                <i class="fa-regular fa-envelope w-[18px] text-center text-sb-navy transition-colors duration-250 group-focus-within/input:text-sb-yellow-dark"></i>
+                <input class="h-full min-w-0 flex-1 bg-transparent text-[0.92rem] text-sb-navy outline-none placeholder:text-[#9a9fa8]" id="b-email" type="email" placeholder="contact@company.com" autocomplete="email">
+              </div>
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="form-in mb-4" style="--i:3">
+            <label class="mb-2 block text-[0.88rem] font-extrabold text-sb-navy" for="b-address">Company Address</label>
+            <div class="group/input flex h-12 items-center gap-3 rounded-[10px] border border-sb-line bg-white px-3.5 transition duration-250 focus-within:border-sb-yellow-dark focus-within:shadow-[0_0_0_4px_rgba(226,224,95,0.35)]">
+              <i class="fa-solid fa-location-dot w-[18px] text-center text-sb-navy transition-colors duration-250 group-focus-within/input:text-sb-yellow-dark"></i>
+              <input class="h-full min-w-0 flex-1 bg-transparent text-[0.92rem] text-sb-navy outline-none placeholder:text-[#9a9fa8]" id="b-address" type="text" placeholder="Street, City, Country" autocomplete="street-address">
+            </div>
+          </div>
+
+          <!-- CEO + Owner -->
+          <div class="form-in mb-4 grid grid-cols-2 gap-3.5 max-[520px]:grid-cols-1" style="--i:4">
+            <div class="min-w-0">
+              <label class="mb-2 block text-[0.88rem] font-extrabold text-sb-navy" for="b-ceo">CEO Name</label>
+              <div class="group/input flex h-12 items-center gap-3 rounded-[10px] border border-sb-line bg-white px-3.5 transition duration-250 focus-within:border-sb-yellow-dark focus-within:shadow-[0_0_0_4px_rgba(226,224,95,0.35)]">
+                <i class="fa-solid fa-user-tie w-[18px] text-center text-sb-navy transition-colors duration-250 group-focus-within/input:text-sb-yellow-dark"></i>
+                <input class="h-full min-w-0 flex-1 bg-transparent text-[0.92rem] text-sb-navy outline-none placeholder:text-[#9a9fa8]" id="b-ceo" type="text" placeholder="Full name">
+              </div>
+            </div>
+            <div class="min-w-0">
+              <label class="mb-2 block text-[0.88rem] font-extrabold text-sb-navy" for="b-owner">Owner Name</label>
+              <div class="group/input flex h-12 items-center gap-3 rounded-[10px] border border-sb-line bg-white px-3.5 transition duration-250 focus-within:border-sb-yellow-dark focus-within:shadow-[0_0_0_4px_rgba(226,224,95,0.35)]">
+                <i class="fa-regular fa-user w-[18px] text-center text-sb-navy transition-colors duration-250 group-focus-within/input:text-sb-yellow-dark"></i>
+                <input class="h-full min-w-0 flex-1 bg-transparent text-[0.92rem] text-sb-navy outline-none placeholder:text-[#9a9fa8]" id="b-owner" type="text" placeholder="Full name">
+              </div>
+            </div>
+          </div>
+
+          <!-- RH Name + RH Email -->
+          <div class="form-in mb-1 max-[520px]:mb-2" style="--i:5">
+            <p class="mb-2.5 text-[0.82rem] font-extrabold uppercase tracking-wide text-sb-muted">SkillBridge Representative (HR / Contact)</p>
+          </div>
+          <div class="form-in mb-4 grid grid-cols-2 gap-3.5 max-[520px]:grid-cols-1" style="--i:6">
+            <div class="min-w-0">
+              <label class="mb-2 block text-[0.88rem] font-extrabold text-sb-navy" for="b-rhName">Representative Name</label>
+              <div class="group/input flex h-12 items-center gap-3 rounded-[10px] border border-sb-line bg-white px-3.5 transition duration-250 focus-within:border-sb-yellow-dark focus-within:shadow-[0_0_0_4px_rgba(226,224,95,0.35)]">
+                <i class="fa-solid fa-id-card w-[18px] text-center text-sb-navy transition-colors duration-250 group-focus-within/input:text-sb-yellow-dark"></i>
+                <input class="h-full min-w-0 flex-1 bg-transparent text-[0.92rem] text-sb-navy outline-none placeholder:text-[#9a9fa8]" id="b-rhName" type="text" placeholder="HR / RH full name">
+              </div>
+            </div>
+            <div class="min-w-0">
+              <label class="mb-2 block text-[0.88rem] font-extrabold text-sb-navy" for="b-rhEmail">Representative Email</label>
+              <div class="group/input flex h-12 items-center gap-3 rounded-[10px] border border-sb-line bg-white px-3.5 transition duration-250 focus-within:border-sb-yellow-dark focus-within:shadow-[0_0_0_4px_rgba(226,224,95,0.35)]">
+                <i class="fa-regular fa-envelope w-[18px] text-center text-sb-navy transition-colors duration-250 group-focus-within/input:text-sb-yellow-dark"></i>
+                <input class="h-full min-w-0 flex-1 bg-transparent text-[0.92rem] text-sb-navy outline-none placeholder:text-[#9a9fa8]" id="b-rhEmail" type="email" placeholder="hr@company.com">
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="form-in mb-4" style="--i:7">
+            <label class="mb-2 block text-[0.88rem] font-extrabold text-sb-navy" for="b-phone">Phone Number</label>
+            <div class="group/input flex h-12 items-center gap-3 rounded-[10px] border border-sb-line bg-white px-3.5 transition duration-250 focus-within:border-sb-yellow-dark focus-within:shadow-[0_0_0_4px_rgba(226,224,95,0.35)]">
+              <i class="fa-solid fa-phone w-[18px] text-center text-sb-navy transition-colors duration-250 group-focus-within/input:text-sb-yellow-dark"></i>
+              <input class="h-full min-w-0 flex-1 bg-transparent text-[0.92rem] text-sb-navy outline-none placeholder:text-[#9a9fa8]" id="b-phone" type="tel" placeholder="e.g. +216 20 123 456" autocomplete="tel">
+            </div>
+          </div>
+
+          <!-- Password + Confirm -->
+          <div class="form-in mb-4 grid grid-cols-2 gap-3.5 max-[520px]:grid-cols-1" style="--i:8">
+            <div class="min-w-0">
+              <label class="mb-2 block text-[0.88rem] font-extrabold text-sb-navy" for="b-password">Password</label>
+              <div class="group/input flex h-12 items-center gap-3 rounded-[10px] border border-sb-line bg-white px-3.5 transition duration-250 focus-within:border-sb-yellow-dark focus-within:shadow-[0_0_0_4px_rgba(226,224,95,0.35)]">
+                <i class="fa-solid fa-lock w-[18px] text-center text-sb-navy transition-colors duration-250 group-focus-within/input:text-sb-yellow-dark"></i>
+                <input class="h-full min-w-0 flex-1 bg-transparent text-[0.92rem] text-sb-navy outline-none placeholder:text-[#9a9fa8]" id="b-password" [type]="showPassword() ? 'text' : 'password'" placeholder="Create a password" autocomplete="new-password">
+                <button type="button" class="cursor-pointer bg-transparent p-1 text-[#7c828b] transition-colors duration-200 hover:text-sb-navy" (click)="togglePassword()">
+                  <i class="fa-regular" [class.fa-eye]="showPassword()" [class.fa-eye-slash]="!showPassword()"></i>
+                </button>
+              </div>
+            </div>
+            <div class="min-w-0">
+              <label class="mb-2 block text-[0.88rem] font-extrabold text-sb-navy" for="b-confirmPassword">Confirm Password</label>
+              <div class="group/input flex h-12 items-center gap-3 rounded-[10px] border border-sb-line bg-white px-3.5 transition duration-250 focus-within:border-sb-yellow-dark focus-within:shadow-[0_0_0_4px_rgba(226,224,95,0.35)]">
+                <i class="fa-solid fa-lock w-[18px] text-center text-sb-navy transition-colors duration-250 group-focus-within/input:text-sb-yellow-dark"></i>
+                <input class="h-full min-w-0 flex-1 bg-transparent text-[0.92rem] text-sb-navy outline-none placeholder:text-[#9a9fa8]" id="b-confirmPassword" [type]="showConfirmPassword() ? 'text' : 'password'" placeholder="Re-enter password" autocomplete="new-password">
+                <button type="button" class="cursor-pointer bg-transparent p-1 text-[#7c828b] transition-colors duration-200 hover:text-sb-navy" (click)="toggleConfirmPassword()">
+                  <i class="fa-regular" [class.fa-eye]="showConfirmPassword()" [class.fa-eye-slash]="!showConfirmPassword()"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p class="form-in mb-4 text-[0.78rem] text-sb-muted" style="--i:9">Use at least 8 characters, including a number and a symbol.</p>
+
+          <!-- Terms -->
+          <label class="form-in relative mb-5 flex cursor-pointer items-center gap-2.5 text-[0.85rem] text-sb-muted" style="--i:10">
+            <input class="peer pointer-events-none absolute opacity-0" type="checkbox" name="terms">
+            <span class="grid size-[18px] shrink-0 place-items-center rounded-[4px] border-[1.5px] border-sb-yellow-dark bg-white transition duration-200 after:scale-0 after:font-[family-name:'Font_Awesome_6_Free'] after:text-[0.65rem] after:font-black after:text-sb-navy after:transition-transform after:duration-200 after:content-['\f00c'] peer-checked:scale-105 peer-checked:bg-sb-yellow peer-checked:after:scale-100"></span>
+            <span class="[&_a:hover]:underline [&_a]:font-extrabold [&_a]:text-sb-yellow-dark [&_a]:no-underline">
+              I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+            </span>
+          </label>
+
+          <!-- Submit -->
+          <button type="submit" class="form-in group/btn relative flex w-full cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-[10px] bg-sb-olive p-3.5 font-oswald text-[1.25rem] font-medium tracking-[0.3px] text-white shadow-[0_8px_20px_rgba(195,188,79,0.4)] transition duration-250 after:absolute after:top-0 after:-left-[80%] after:h-full after:w-1/2 after:-skew-x-20 after:bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.45),transparent)] after:content-[''] hover:-translate-y-[3px] hover:bg-sb-olive-dark hover:shadow-[0_14px_26px_rgba(195,188,79,0.5)] hover:after:animate-shine active:-translate-y-px" style="--i:11">
+            <span>Create Business Account</span>
+            <i class="fa-solid fa-arrow-right transition-transform duration-250 group-hover/btn:translate-x-1.5"></i>
+          </button>
+
+          <p class="mt-3.5 text-center text-[0.9rem] text-sb-muted">
+            Already have an account?
+            <a routerLink="/login" class="ml-1 font-extrabold text-sb-navy hover:text-sb-yellow-dark">Login</a>
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>

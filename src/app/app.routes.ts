@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
 import { Register } from '../Authentification/register/register';
+import { RegisterStudent } from '../Authentification/register/student/register-student';
+import { RegisterBusiness } from '../Authentification/register/business/register-business';
 import { Login } from './pages/login/login';
 import { PublicLayout } from './shared/public-layout/public-layout';
 import { Home } from './pages/home/home';
@@ -40,6 +42,8 @@ export const routes: Routes = [
 
   // Authentication pages
   { path: 'register', component: Register },
+  { path: 'register/student', component: RegisterStudent },
+  { path: 'register/business', component: RegisterBusiness },
   { path: 'login', component: Login },
 
   // Student Pages
