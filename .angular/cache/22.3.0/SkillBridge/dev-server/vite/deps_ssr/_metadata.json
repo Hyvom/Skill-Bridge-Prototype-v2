@@ -1,97 +1,117 @@
 {
-  "hash": "99f40317",
-  "configHash": "2acd8095",
+  "hash": "992b8e28",
+  "configHash": "915b6a6b",
   "lockfileHash": "13429068",
-  "browserHash": "711a83eb",
+  "browserHash": "acefd615",
   "optimized": {
     "@angular/cdk/drag-drop": {
       "src": "../../../../../../../node_modules/@angular/cdk/fesm2022/drag-drop.mjs",
       "file": "@angular_cdk_drag-drop.js",
-      "fileHash": "09402ae6",
+      "fileHash": "a77fe012",
       "needsInterop": false
     },
     "@angular/common": {
       "src": "../../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
       "file": "@angular_common.js",
-      "fileHash": "6b111498",
+      "fileHash": "5dbf34d7",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "69af146b",
+      "fileHash": "fe26fcee",
+      "needsInterop": false
+    },
+    "@angular/core/rxjs-interop": {
+      "src": "../../../../../../../node_modules/@angular/core/fesm2022/rxjs-interop.mjs",
+      "file": "@angular_core_rxjs-interop.js",
+      "fileHash": "d79393a5",
       "needsInterop": false
     },
     "@angular/forms": {
       "src": "../../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
       "file": "@angular_forms.js",
-      "fileHash": "772dc02b",
+      "fileHash": "7b2a5460",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "c7852d11",
+      "fileHash": "771045da",
       "needsInterop": false
     },
     "@angular/platform-server/init": {
       "src": "../../../../../../../node_modules/@angular/platform-server/fesm2022/init.mjs",
       "file": "@angular_platform-server_init.js",
-      "fileHash": "008d6a3a",
+      "fileHash": "ad4178f8",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "87e77b7c",
+      "fileHash": "7ea4567e",
       "needsInterop": false
     },
     "@angular/ssr": {
       "src": "../../../../../../../node_modules/@angular/ssr/fesm2022/ssr.mjs",
       "file": "@angular_ssr.js",
-      "fileHash": "6b5dd141",
+      "fileHash": "9888993d",
       "needsInterop": false
     },
     "@angular/ssr/node": {
       "src": "../../../../../../../node_modules/@angular/ssr/fesm2022/node.mjs",
       "file": "@angular_ssr_node.js",
-      "fileHash": "170e9148",
+      "fileHash": "095d132d",
       "needsInterop": false
     },
     "express": {
       "src": "../../../../../../../node_modules/express/index.js",
       "file": "express.js",
-      "fileHash": "bf6092fd",
+      "fileHash": "9dc13008",
+      "needsInterop": true
+    },
+    "rxjs": {
+      "src": "../../../../../../../node_modules/rxjs/dist/cjs/index.js",
+      "file": "rxjs.js",
+      "fileHash": "c43bd07e",
       "needsInterop": true
     }
   },
   "chunks": {
+    "_resource-chunk-XZAJ99Ig": {
+      "file": "_resource-chunk-XZAJ99Ig.js",
+      "isDynamicEntry": false
+    },
     "bundled-domino-BXxrkiPC": {
       "file": "bundled-domino-BXxrkiPC.js",
       "isDynamicEntry": false
     },
-    "common-DmAygNqc": {
-      "file": "common-DmAygNqc.js",
+    "cjs-fc-_TT56": {
+      "file": "cjs-fc-_TT56.js",
       "isDynamicEntry": false
     },
-    "core-BjtnBgV4": {
-      "file": "core-BjtnBgV4.js",
+    "common-BMvKlKwl": {
+      "file": "common-BMvKlKwl.js",
       "isDynamicEntry": false
     },
-    "platform-browser-D3TDheTW": {
-      "file": "platform-browser-D3TDheTW.js",
+    "core-CV-10NOu": {
+      "file": "core-CV-10NOu.js",
+      "isDynamicEntry": false
+    },
+    "platform-browser-BXecCgDG": {
+      "file": "platform-browser-BXecCgDG.js",
       "isDynamicEntry": false
     },
     "rolldown-runtime-DYf_mQCB": {
       "file": "rolldown-runtime-DYf_mQCB.js",
       "isDynamicEntry": false
     },
-    "router-Movh_are": {
-      "file": "router-Movh_are.js",
+    "router-BIU9F1vH": {
+      "file": "router-BIU9F1vH.js",
       "isDynamicEntry": false
     },
-    "ssr-CJ26cLrU": {
-      "file": "ssr-CJ26cLrU.js",
+    "ssr-BUuXQeJP": {
+      "file": "ssr-BUuXQeJP.js",
       "isDynamicEntry": false
     },
     "xhr2-Z3iAOjXs": {

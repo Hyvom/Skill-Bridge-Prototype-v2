@@ -1,0 +1,63 @@
+<div>
+  <div class="adm-fade">
+    <h1 class="font-oswald text-[34px] font-semibold leading-tight tracking-tight text-gray-900 md:text-[40px]">Students</h1>
+    <p class="mt-1.5 text-[16px] text-gray-500">Discover the people behind the projects</p>
+  </div>
+
+  <div class="adm-glass adm-fade mt-6 flex flex-wrap items-center gap-3 rounded-2xl p-3" style="--d: 80ms">
+    <label class="flex min-w-[220px] flex-1 items-center gap-2 rounded-xl bg-white/70 px-4 py-2.5 focus-within:ring-2 focus-within:ring-adm-yellow/40">
+      <i class="ph ph-magnifying-glass text-xl text-gray-500"></i>
+      <input type="text" placeholder="Search by name, skill or university" (input)="onSearch($event)"
+             class="w-full bg-transparent text-[15px] outline-none placeholder:text-gray-400" />
+    </label>
+    <select (change)="onSkill($event)" class="cursor-pointer rounded-xl bg-white/70 px-4 py-2.5 text-[14px] font-medium outline-none focus:ring-2 focus:ring-adm-yellow/40">
+      <option value="">All skills</option>
+      @for (s of skills(); track s) { <option [value]="s">{{ s }}</option> }
+    </select>
+    <button type="button" (click)="onlyAvailable.set(!onlyAvailable())"
+            class="flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2.5 text-[14px] font-semibold transition"
+            [class]="onlyAvailable() ? 'bg-adm-yellow text-gray-900' : 'bg-white/70 text-gray-700 hover:bg-white'">
+      <span class="size-2 rounded-full bg-green-500"></span> Available only
+    </button>
+  </div>
+
+  <p class="mb-4 mt-5 text-[14px] text-gray-500">{{ filtered().length }} {{ filtered().length === 1 ? 'student' : 'students' }}</p>
+
+  <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+    @for (s of filtered(); track s.id; let i = $index) {
+      <article class="adm-card adm-fade flex flex-col p-6" [style.--d]="i * 70 + 'ms'">
+        <div class="flex items-start gap-4">
+          <span class="grid size-16 shrink-0 place-items-center rounded-full text-[20px] font-semibold text-gray-900 shadow-sm" [style.background]="s.color">{{ data.initials(s.name) }}</span>
+          <div class="min-w-0 flex-1">
+            <h3 class="truncate font-oswald text-[20px] font-medium text-gray-900">{{ s.name }}</h3>
+            <p class="truncate text-[14px] text-gray-500">{{ s.headline }}</p>
+            <p class="mt-1 flex items-center gap-1.5 truncate text-[13px] text-gray-500"><i class="ph ph-graduation-cap"></i>{{ s.university }} · {{ s.city }}</p>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-2">
+          @for (k of s.skills.slice(0, 3); track k) {
+            <span class="rounded-md bg-white/70 px-2.5 py-1 text-[12px] font-medium text-gray-700">{{ k }}</span>
+          }
+          @if (s.skills.length > 3) { <span class="rounded-md bg-white/70 px-2.5 py-1 text-[12px] font-medium text-gray-400">+{{ s.skills.length - 3 }}</span> }
+        </div>
+
+        <div class="mt-5 grid grid-cols-3 gap-2 border-t border-white/60 pt-4 text-center">
+          <div><p class="font-oswald text-[20px] font-semibold text-gray-900">{{ data.projectsOf(s.id).length }}</p><p class="text-[12px] text-gray-500">Projects</p></div>
+          <div><p class="font-oswald text-[20px] font-semibold text-gray-900">{{ s.sales }}</p><p class="text-[12px] text-gray-500">Sales</p></div>
+          <div><p class="font-oswald text-[20px] font-semibold text-gray-900"><span class="text-adm-yellow">★</span> {{ s.rating }}</p><p class="text-[12px] text-gray-500">Rating</p></div>
+        </div>
+
+        <div class="mt-5 flex items-center justify-between gap-3">
+          <span class="flex items-center gap-2 text-[13px] font-medium" [class]="s.available ? 'text-green-600' : 'text-gray-400'">
+            <span class="size-2 rounded-full" [class]="s.available ? 'bg-green-500' : 'bg-gray-300'"></span>
+            {{ s.available ? 'Available' : 'Busy right now' }}
+          </span>
+          <a [routerLink]="['/business/students', s.id]" class="rounded-xl bg-[linear-gradient(145deg,#111827,#1F2937)] px-5 py-2.5 text-[14px] font-semibold text-white transition hover:-translate-y-0.5">View profile</a>
+        </div>
+      </article>
+    } @empty {
+      <p class="col-span-full py-20 text-center text-gray-400">No students match your search.</p>
+    }
+  </div>
+</div>

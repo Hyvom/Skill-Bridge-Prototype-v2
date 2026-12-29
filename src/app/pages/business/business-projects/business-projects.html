@@ -1,0 +1,45 @@
+<div>
+  <div class="adm-fade">
+    <h1 class="font-oswald text-[34px] font-semibold leading-tight tracking-tight text-gray-900 md:text-[40px]">Projects</h1>
+    <p class="mt-1.5 text-[16px] text-gray-500">Browse what students publish and request the ones you like</p>
+  </div>
+
+  <!-- toolbar -->
+  <div class="adm-glass adm-fade mt-6 flex flex-wrap items-center gap-3 rounded-2xl p-3" style="--d: 80ms">
+    <label class="flex min-w-[220px] flex-1 items-center gap-2 rounded-xl bg-white/70 px-4 py-2.5 focus-within:ring-2 focus-within:ring-adm-yellow/40">
+      <i class="ph ph-magnifying-glass text-xl text-gray-500"></i>
+      <input type="text" placeholder="Search by project, student or technology" (input)="onSearch($event)"
+             class="w-full bg-transparent text-[15px] outline-none placeholder:text-gray-400" />
+    </label>
+    <select (change)="onSort($event)" class="cursor-pointer rounded-xl bg-white/70 px-4 py-2.5 text-[14px] font-medium outline-none focus:ring-2 focus:ring-adm-yellow/40">
+      @for (s of sorts; track s.value) { <option [value]="s.value">{{ s.label }}</option> }
+    </select>
+    <button type="button" (click)="onlySaved.set(!onlySaved())"
+            class="flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2.5 text-[14px] font-semibold transition"
+            [class]="onlySaved() ? 'bg-adm-yellow text-gray-900' : 'bg-white/70 text-gray-700 hover:bg-white'">
+      <i class="ph ph-heart"></i> Saved <span class="opacity-60">{{ data.saved().length }}</span>
+    </button>
+  </div>
+
+  <!-- categories -->
+  <div class="adm-fade mt-4 flex gap-2 overflow-x-auto pb-1" style="--d: 140ms">
+    @for (c of categories(); track c) {
+      <button type="button" (click)="category.set(c)"
+              class="shrink-0 cursor-pointer rounded-full px-4 py-2 text-[13px] font-semibold transition"
+              [class]="category() === c ? 'bg-adm-ink text-white' : 'bg-white/70 text-gray-600 hover:bg-white'">{{ c }}</button>
+    }
+  </div>
+
+  <p class="mb-4 mt-5 text-[14px] text-gray-500">{{ filtered().length }} {{ filtered().length === 1 ? 'project' : 'projects' }}</p>
+
+  <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+    @for (p of filtered(); track p.id; let i = $index) {
+      <app-business-project-card class="adm-fade" [style.--d]="i * 60 + 'ms'" [project]="p" />
+    } @empty {
+      <div class="col-span-full py-20 text-center">
+        <p class="text-gray-400">No projects match your filters.</p>
+        <button type="button" (click)="clear()" class="mt-4 cursor-pointer rounded-xl bg-adm-yellow px-5 py-2.5 text-[14px] font-semibold text-gray-900 transition hover:brightness-95 active:scale-95">Clear filters</button>
+      </div>
+    }
+  </div>
+</div>

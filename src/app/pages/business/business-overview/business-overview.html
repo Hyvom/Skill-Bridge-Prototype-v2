@@ -1,0 +1,95 @@
+<div>
+  <div class="adm-fade flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="font-oswald text-[34px] font-semibold leading-tight tracking-tight text-gray-900 md:text-[40px]">Welcome back, {{ data.profile().name }}</h1>
+      <p class="mt-1.5 text-[16px] text-gray-500">Find student projects and turn them into ready-to-use work.</p>
+    </div>
+    <a routerLink="/business/projects" class="inline-flex items-center gap-2 rounded-xl bg-[linear-gradient(145deg,#111827,#1F2937)] px-6 py-3 text-[15px] font-semibold text-white shadow-[0_4px_12px_rgba(17,24,39,.3)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(17,24,39,.4)]">
+      Browse projects <i class="ph ph-arrow-right"></i>
+    </a>
+  </div>
+
+  <!-- stats -->
+  <div class="mt-7 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+    @for (s of stats(); track s.key; let i = $index) {
+      <div class="adm-stat adm-fade flex items-center gap-4 p-6" [style.--d]="i * 80 + 'ms'">
+        <div class="grid size-14 shrink-0 place-items-center rounded-2xl bg-white/70 text-[28px]" [style.color]="s.color"><i class="ph" [class]="s.icon"></i></div>
+        <div>
+          <p class="text-[13px] font-medium text-gray-500">{{ s.label }}</p>
+          <p class="font-oswald text-[34px] font-semibold leading-none text-gray-900">{{ shown()[i] }}</p>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- profile nudge -->
+  @if (data.completeness() < 100) {
+    <a routerLink="/business/profile" class="adm-card adm-fade mt-5 flex flex-wrap items-center justify-between gap-5 p-6" style="--d: 300ms">
+      <div class="min-w-[220px] flex-1">
+        <p class="font-oswald text-[20px] font-semibold text-gray-900">Complete your company profile</p>
+        <p class="text-[14px] text-gray-500">Students see your profile before they accept a request.</p>
+      </div>
+      <div class="w-full max-w-[320px]">
+        <div class="h-2.5 overflow-hidden rounded-full bg-gray-900/10">
+          <div class="h-full rounded-full bg-adm-yellow transition-[width] duration-1000 ease-out" [style.width.%]="ready() ? data.completeness() : 0"></div>
+        </div>
+        <p class="mt-1.5 text-[13px] font-semibold text-gray-900">{{ data.completeness() }}% complete</p>
+      </div>
+    </a>
+  }
+
+  <!-- trending -->
+  <section class="mt-9">
+    <div class="mb-4 flex items-center justify-between">
+      <h2 class="font-oswald text-[24px] font-semibold text-gray-900">Trending projects</h2>
+      <a routerLink="/business/projects" class="text-[14px] font-semibold text-gray-900 underline-offset-4 hover:underline">See all →</a>
+    </div>
+    <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      @for (p of featured(); track p.id; let i = $index) {
+        <app-business-project-card class="adm-fade" [style.--d]="350 + i * 80 + 'ms'" [project]="p" />
+      }
+    </div>
+  </section>
+
+  <div class="mt-9 grid gap-5 xl:grid-cols-[1.4fr_1fr]">
+    <!-- requests -->
+    <section class="adm-card adm-fade p-6" style="--d: 500ms">
+      <div class="mb-3 flex items-center justify-between">
+        <h2 class="font-oswald text-[22px] font-semibold text-gray-900">Your requests</h2>
+        <a routerLink="/business/requests" class="text-[14px] font-semibold text-gray-900 underline-offset-4 hover:underline">View all →</a>
+      </div>
+      <ul class="divide-y divide-gray-900/10">
+        @for (x of recent(); track x.r.id; let i = $index) {
+          <li class="adm-row flex items-center justify-between gap-3 py-3.5" [style.--d]="550 + i * 70 + 'ms'">
+            <div class="min-w-0">
+              <a [routerLink]="['/business/projects', x.p.id]" class="block truncate font-semibold text-gray-900 hover:underline">{{ x.p.title }}</a>
+              <p class="text-[13px] text-gray-500">{{ x.r.id }} · {{ data.fmtDate(x.r.date) }} · {{ x.r.budget }} DT</p>
+            </div>
+            <span [class]="data.badge(x.r.status)">{{ x.r.status }}</span>
+          </li>
+        } @empty {
+          <li class="py-8 text-center text-gray-400">No requests yet. Browse projects to send your first one.</li>
+        }
+      </ul>
+    </section>
+
+    <!-- top students -->
+    <section class="adm-card adm-fade p-6" style="--d: 600ms">
+      <h2 class="mb-3 font-oswald text-[22px] font-semibold text-gray-900">Top students</h2>
+      <ul class="space-y-1">
+        @for (s of topStudents(); track s.id; let i = $index) {
+          <li class="adm-row" [style.--d]="650 + i * 70 + 'ms'">
+            <a [routerLink]="['/business/students', s.id]" class="flex items-center gap-3 rounded-xl p-2.5 transition hover:translate-x-1 hover:bg-white/60">
+              <span class="grid size-11 shrink-0 place-items-center rounded-full text-[14px] font-semibold text-gray-900" [style.background]="s.color">{{ data.initials(s.name) }}</span>
+              <span class="min-w-0 flex-1">
+                <span class="block truncate font-semibold text-gray-900">{{ s.name }}</span>
+                <span class="block truncate text-[13px] text-gray-500">{{ s.headline }}</span>
+              </span>
+              <span class="text-[13px] font-semibold text-gray-900"><span class="text-adm-yellow">★</span> {{ s.rating }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+  </div>
+</div>

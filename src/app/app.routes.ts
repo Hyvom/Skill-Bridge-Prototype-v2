@@ -28,6 +28,16 @@ import { EarningsComponent } from './pages/student/earnings/earnings.component';
 import { SettingsComponent } from './pages/student/settings/settings.component';
 import { AdminLayout } from './pages/admin/admin-layout/admin-layout';
 
+import { BusinessLayout } from './pages/business/business-layout/business-layout';
+import { BusinessOverview } from './pages/business/business-overview/business-overview';
+import { BusinessProjects } from './pages/business/business-projects/business-projects';
+import { BusinessProjectDetails } from './pages/business/business-project-details/business-project-details';
+import { BusinessStudents } from './pages/business/business-students/business-students';
+import { BusinessStudentProfile } from './pages/business/business-student-profile/business-student-profile';
+import { BusinessRequests } from './pages/business/business-requests/business-requests';
+import { BusinessProfile } from './pages/business/business-profile/business-profile';
+
+
 export const routes: Routes = [
   {
     path: '',
@@ -73,6 +83,21 @@ export const routes: Routes = [
       { path: 'transactions', component: AdminTransactions },
       { path: 'reports', component: AdminReports },
       { path: 'settings', component: AdminSettings },
+    ],
+  },
+    // Business dashboard
+  {
+    path: 'business',
+    component: BusinessLayout,
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+      { path: 'dashboard', component: BusinessOverview },
+      { path: 'projects', component: BusinessProjects },
+      { path: 'projects/:id', component: BusinessProjectDetails },
+      { path: 'students', component: BusinessStudents },
+      { path: 'students/:id', component: BusinessStudentProfile },
+      { path: 'requests', component: BusinessRequests },
+      { path: 'profile', component: BusinessProfile },
     ],
   },
 

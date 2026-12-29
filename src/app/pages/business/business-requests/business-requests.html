@@ -1,0 +1,118 @@
+<div>
+  <div class="adm-fade">
+    <h1 class="font-oswald text-[34px] font-semibold leading-tight tracking-tight text-gray-900 md:text-[40px]">Requests</h1>
+    <p class="mt-1.5 text-[16px] text-gray-500">Follow your requests from first message to payment</p>
+  </div>
+
+  <div class="adm-glass adm-fade mt-6 flex flex-wrap gap-1.5 rounded-2xl p-1.5" style="--d: 80ms">
+    @for (t of tabs; track t) {
+      <button type="button" (click)="tab.set(t)" class="cursor-pointer rounded-xl px-4 py-2 text-[14px] font-semibold transition"
+              [class]="tab() === t ? 'bg-adm-yellow text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-900'">
+        {{ t }} <span class="ml-1 opacity-60">{{ count(t) }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="mt-6 space-y-4">
+    @for (x of rows(); track x.r.id; let i = $index) {
+      <article class="adm-card adm-fade p-5 md:p-6" [style.--d]="i * 70 + 'ms'">
+        <div class="flex flex-wrap items-start gap-5">
+          <a [routerLink]="['/business/projects', x.p.id]" class="relative block aspect-[16/10] w-[150px] shrink-0 overflow-hidden rounded-xl max-sm:w-full" [style.background]="x.p.bg">
+            <img [src]="x.p.screenshots[0]" [alt]="x.p.title" loading="lazy" (error)="hide($event)" class="absolute inset-0 h-full w-full object-cover" />
+          </a>
+
+          <div class="min-w-[240px] flex-1">
+            <div class="flex flex-wrap items-center gap-3">
+              <a [routerLink]="['/business/projects', x.p.id]" class="font-oswald text-[20px] font-medium text-gray-900 hover:underline">{{ x.p.title }}</a>
+              <span [class]="data.badge(x.r.status)">{{ x.r.status }}</span>
+            </div>
+            <p class="mt-1 text-[13px] text-gray-500">
+              {{ x.r.id }} · by <a [routerLink]="['/business/students', x.s.id]" class="font-semibold text-gray-700 hover:underline">{{ x.s.name }}</a> · sent {{ data.fmtDate(x.r.date) }}
+            </p>
+            <p class="mt-3 line-clamp-2 text-[14px] italic text-gray-600">"{{ x.r.message }}"</p>
+            <div class="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[13px] text-gray-500">
+              <span>Budget <b class="text-gray-900">{{ x.r.budget }} DT</b></span>
+              <span>Needed by <b class="text-gray-900">{{ data.fmtDate(x.r.deadline) }}</b></span>
+            </div>
+          </div>
+
+          <div class="flex w-full flex-col gap-2 sm:w-[210px]">
+            @switch (x.r.status) {
+              @case ('Pending') {
+                <p class="text-[13px] text-gray-500">Waiting for the student's answer.</p>
+                <button type="button" (click)="data.cancelRequest(x.r.id)" class="cursor-pointer rounded-xl border-[1.5px] border-red-500/30 px-4 py-2.5 text-[14px] font-semibold text-[#EF4444] transition hover:border-[#EF4444] hover:bg-red-500/10">Cancel request</button>
+              }
+              @case ('Accepted') {
+                <p class="text-[13px] text-gray-500">Accepted. Chat is open and you can pay now.</p>
+                <button type="button" (click)="openPay(x.r.id)" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-adm-yellow px-4 py-2.5 text-[14px] font-semibold text-gray-900 shadow-[0_4px_12px_rgba(253,185,19,.4)] transition hover:-translate-y-0.5 active:scale-95"><i class="ph ph-wallet text-lg"></i>Pay {{ x.r.budget }} DT</button>
+              }
+              @case ('Payment pending') {
+                <p class="flex items-start gap-2 text-[13px] text-gray-500"><i class="ph ph-clock mt-0.5 text-lg text-orange-500"></i>Waiting for our team to confirm your payment.</p>
+              }
+              @case ('Completed') {
+                <p class="text-[13px] text-gray-500">Payment confirmed. Files are ready.</p>
+                <button type="button" (click)="data.toast('Download started (demo)')" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[linear-gradient(145deg,#111827,#1F2937)] px-4 py-2.5 text-[14px] font-semibold text-white transition hover:-translate-y-0.5"><i class="ph ph-download-simple text-lg"></i>Download files</button>
+              }
+              @case ('Declined') {
+                <p class="text-[13px] text-gray-500">The student can't take this one right now.</p>
+                <a [routerLink]="['/business/projects', x.p.id]" class="rounded-xl bg-white/70 px-4 py-2.5 text-center text-[14px] font-semibold text-gray-900 transition hover:bg-white">Request again</a>
+              }
+            }
+          </div>
+        </div>
+
+        <!-- progress -->
+        <div class="mt-5">
+          <div class="flex gap-1.5">
+            @for (n of [0, 1, 2, 3]; track n) {
+              <span class="h-1.5 flex-1 rounded-full transition-colors duration-700"
+                    [class]="x.r.status === 'Declined' ? 'bg-red-200' : n <= step(x.r.status) ? 'bg-adm-yellow' : 'bg-gray-900/10'"></span>
+            }
+          </div>
+          <div class="mt-1.5 flex justify-between text-[11px] font-medium text-gray-400">
+            <span>Sent</span><span>Accepted</span><span>Payment</span><span>Done</span>
+          </div>
+        </div>
+      </article>
+    } @empty {
+      <p class="py-20 text-center text-gray-400">No requests in this category.</p>
+    }
+  </div>
+
+  <!-- payment modal -->
+  @if (payTarget(); as t) {
+    <div class="adm-row fixed inset-0 z-[70] grid place-items-center overflow-y-auto bg-gray-900/55 p-4 backdrop-blur-sm" (click)="payId.set(null)">
+      <div class="adm-toast w-full max-w-[480px] rounded-3xl bg-white shadow-2xl" (click)="$event.stopPropagation()">
+        <div class="flex items-center justify-between border-b border-gray-900/10 px-7 py-5">
+          <h2 class="flex items-center gap-3 font-oswald text-[22px] font-semibold text-gray-900"><i class="ph ph-wallet text-[26px] text-adm-yellow"></i>Pay for project</h2>
+          <button type="button" (click)="payId.set(null)" aria-label="Close" class="grid size-9 cursor-pointer place-items-center rounded-lg border-[1.5px] border-gray-900 text-xl transition hover:rotate-90 hover:bg-gray-900 hover:text-white"><i class="ph ph-x"></i></button>
+        </div>
+        <div class="space-y-5 p-7">
+          <div class="flex items-center justify-between rounded-2xl bg-gray-50 p-4">
+            <div><p class="font-semibold text-gray-900">{{ t.p.title }}</p><p class="text-[13px] text-gray-500">{{ t.r.id }}</p></div>
+            <p class="font-oswald text-[28px] font-bold text-gray-900">{{ t.r.budget }} DT</p>
+          </div>
+          <div>
+            <p class="mb-2 text-[14px] font-semibold text-gray-900">Payment method</p>
+            <div class="grid gap-2">
+              @for (m of methods; track m) {
+                <button type="button" (click)="method.set(m)" class="flex cursor-pointer items-center justify-between rounded-xl border-[1.5px] px-4 py-3 text-left text-[14px] font-medium transition"
+                        [class]="method() === m ? 'border-adm-yellow bg-adm-yellow/15' : 'border-gray-900/15 hover:border-gray-900/40'">
+                  {{ m }}
+                  <span class="grid size-5 place-items-center rounded-full border-2" [class]="method() === m ? 'border-adm-yellow bg-adm-yellow' : 'border-gray-300'">
+                    @if (method() === m) { <i class="ph ph-check text-[12px] font-bold text-gray-900"></i> }
+                  </span>
+                </button>
+              }
+            </div>
+          </div>
+          <p class="rounded-xl bg-adm-yellow/15 px-4 py-3 text-[13px] text-gray-700">Our team confirms your payment before the files are released to you.</p>
+        </div>
+        <div class="flex justify-end gap-3 border-t border-gray-900/10 px-7 py-5">
+          <button type="button" (click)="payId.set(null)" class="cursor-pointer rounded-[10px] border-[1.5px] border-gray-900 px-6 py-3 text-[14px] font-semibold text-gray-900 transition hover:bg-gray-900/5">Cancel</button>
+          <button type="button" (click)="confirmPay()" class="cursor-pointer rounded-[10px] bg-adm-yellow px-6 py-3 text-[14px] font-semibold text-gray-900 shadow-[0_4px_12px_rgba(253,185,19,.4)] transition hover:-translate-y-0.5 active:scale-95">Confirm payment</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,30 @@
+@let p = project();
+<article class="adm-card group relative flex h-full flex-col overflow-hidden">
+  <a [routerLink]="['/business/projects', p.id]" class="relative block aspect-[16/10] overflow-hidden" [style.background]="p.bg">
+    <img [src]="p.screenshots[0]" [alt]="p.title + ' overview'" loading="lazy" draggable="false" (error)="hide($event)"
+         class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+    <span class="absolute inset-0 bg-gradient-to-t from-gray-900/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></span>
+    <span class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-gray-900 shadow-sm">{{ p.category }}</span>
+    <span class="absolute bottom-3 left-3 translate-y-2 rounded-full bg-white/95 px-3 py-1.5 text-[12px] font-semibold text-gray-900 opacity-0 shadow-sm transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">View details →</span>
+  </a>
+
+  <button type="button" (click)="data.toggleSaved(p.id)" [attr.aria-label]="data.isSaved(p.id) ? 'Remove from saved' : 'Save project'"
+          class="absolute right-3 top-3 z-10 grid size-9 cursor-pointer place-items-center rounded-full text-lg shadow-sm transition duration-200 hover:scale-110 active:scale-90"
+          [class]="data.isSaved(p.id) ? 'bg-adm-yellow text-gray-900' : 'bg-white/90 text-gray-500 hover:text-gray-900'">
+    <i class="ph ph-heart"></i>
+  </button>
+
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="font-oswald text-[18px] font-medium leading-snug text-gray-900">{{ p.title }}</h3>
+    @if (student(); as s) {
+      <a [routerLink]="['/business/students', s.id]" class="mb-4 mt-1.5 flex items-center gap-2 text-[13px] text-gray-500 transition hover:text-gray-900">
+        <span class="grid size-6 place-items-center rounded-full text-[10px] font-semibold text-gray-900" [style.background]="s.color">{{ data.initials(s.name) }}</span>
+        {{ s.name }}
+      </a>
+    }
+    <div class="mt-auto flex items-center justify-between border-t border-white/60 pt-4">
+      <span class="font-oswald text-[22px] font-bold text-gray-900">{{ p.price }} DT</span>
+      <span class="text-[13px] text-gray-500"><span class="text-adm-yellow">★</span> {{ p.rating }} · {{ p.views }} views</span>
+    </div>
+  </div>
+</article>

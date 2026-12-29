@@ -1,0 +1,181 @@
+@if (project(); as p) {
+  <div>
+    <a routerLink="/business/projects" class="adm-fade inline-flex items-center gap-2 text-[14px] font-semibold text-gray-600 transition hover:-translate-x-1 hover:text-gray-900">
+      <i class="ph ph-arrow-left"></i> Back to projects
+    </a>
+
+    <div class="adm-fade mt-3" style="--d: 60ms">
+      <span class="rounded-full bg-adm-yellow/25 px-3 py-1 text-[12px] font-semibold text-gray-900">{{ p.category }}</span>
+      <h1 class="mt-3 font-oswald text-[34px] font-semibold leading-tight tracking-tight text-gray-900 md:text-[40px]">{{ p.title }}</h1>
+      <p class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-gray-500">
+        @if (student(); as s) { <a [routerLink]="['/business/students', s.id]" class="font-semibold text-gray-900 hover:underline">by {{ s.name }}</a> }
+        <span><span class="text-adm-yellow">★</span> {{ p.rating }}</span>
+        <span>{{ p.views }} views</span>
+        <span>Published {{ data.fmtDate(p.published) }}</span>
+      </p>
+    </div>
+
+    <div class="mt-6 grid items-start gap-6 xl:grid-cols-[1.6fr_1fr]">
+
+      <!-- left -->
+      <div class="space-y-6">
+        <!-- gallery -->
+        <div class="adm-glass adm-fade rounded-3xl p-3" style="--d: 120ms">
+          <div class="relative aspect-[16/10] overflow-hidden rounded-2xl" [style.background]="p.bg">
+            <span class="absolute inset-0 grid place-items-center text-[14px] font-medium text-gray-400">Screenshot {{ shot() + 1 }}</span>
+            @for (s of p.screenshots; track s; let i = $index) {
+              <img [src]="s" [alt]="p.title + ' screenshot ' + (i + 1)" draggable="false" (error)="hide($event)"
+                   class="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
+                   [class]="shot() === i ? 'opacity-100' : 'opacity-0'" />
+            }
+            <button type="button" (click)="prev()" aria-label="Previous screenshot"
+                    class="absolute left-3 top-1/2 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/90 text-xl text-gray-900 shadow transition hover:scale-110 active:scale-90"><i class="ph ph-caret-left"></i></button>
+            <button type="button" (click)="next()" aria-label="Next screenshot"
+                    class="absolute right-3 top-1/2 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/90 text-xl text-gray-900 shadow transition hover:scale-110 active:scale-90"><i class="ph ph-caret-right"></i></button>
+            <span class="absolute bottom-3 right-3 rounded-full bg-gray-900/70 px-3 py-1 text-[12px] font-semibold text-white">{{ shot() + 1 }} / {{ p.screenshots.length }}</span>
+          </div>
+          <div class="mt-3 grid grid-cols-3 gap-3">
+            @for (s of p.screenshots; track s; let i = $index) {
+              <button type="button" (click)="go(i)" [attr.aria-label]="'Show screenshot ' + (i + 1)"
+                      class="relative aspect-[16/10] cursor-pointer overflow-hidden rounded-xl transition duration-300"
+                      [style.background]="p.bg"
+                      [class]="shot() === i ? 'ring-[3px] ring-adm-yellow' : 'opacity-70 hover:opacity-100'">
+                <img [src]="s" alt="" draggable="false" (error)="hide($event)" class="absolute inset-0 h-full w-full object-cover" />
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- about -->
+        <section class="adm-glass adm-fade rounded-3xl p-6 md:p-8" style="--d: 200ms">
+          <h2 class="font-oswald text-[22px] font-semibold text-gray-900">About this project</h2>
+          <p class="mt-3 text-[15px] leading-[1.7] text-gray-600">{{ p.description }}</p>
+
+          <h3 class="mt-7 font-oswald text-[18px] font-semibold text-gray-900">What's included</h3>
+          <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+            @for (f of p.features; track f) {
+              <li class="flex items-start gap-3 text-[15px] text-gray-800"><i class="ph ph-check-circle mt-0.5 text-xl text-[#9aa31f]"></i>{{ f }}</li>
+            }
+          </ul>
+
+          <h3 class="mt-7 font-oswald text-[18px] font-semibold text-gray-900">Built with</h3>
+          <div class="mt-3 flex flex-wrap gap-2.5">
+            @for (t of p.tech; track t) {
+              <span class="rounded-lg border border-[#DDE05A]/50 bg-[#DDE05A]/25 px-3.5 py-1.5 text-[13px] font-semibold text-gray-900 transition hover:-translate-y-0.5 hover:bg-[#DDE05A]">{{ t }}</span>
+            }
+          </div>
+        </section>
+      </div>
+
+      <!-- right -->
+      <aside class="space-y-6 xl:sticky xl:top-6">
+        <div class="adm-glass adm-fade rounded-3xl p-6" style="--d: 160ms">
+          <p class="text-[13px] font-medium text-gray-500">Price</p>
+          <p class="font-oswald text-[40px] font-bold leading-tight text-gray-900">{{ p.price }} DT</p>
+          <p class="text-[13px] text-gray-500">Includes source files and documentation</p>
+
+          @if (existing(); as r) {
+            <div class="mt-5 rounded-2xl bg-white/70 p-4">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-[14px] font-semibold text-gray-900">Your request</span>
+                <span [class]="data.badge(r.status)">{{ r.status }}</span>
+              </div>
+              <p class="mt-2 text-[13px] text-gray-500">Sent {{ data.fmtDate(r.date) }} · {{ r.budget }} DT</p>
+            </div>
+            <a routerLink="/business/requests" class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[linear-gradient(145deg,#111827,#1F2937)] px-5 py-3.5 text-[15px] font-semibold text-white transition hover:-translate-y-0.5">Track in requests <i class="ph ph-arrow-right"></i></a>
+          } @else {
+            <button type="button" (click)="openRequest()"
+                    class="mt-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-adm-yellow px-5 py-3.5 text-[15px] font-semibold text-gray-900 shadow-[0_4px_12px_rgba(253,185,19,.4)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(253,185,19,.5)] active:scale-[0.98]">
+              <i class="ph ph-paper-plane-tilt text-lg"></i> Request this project
+            </button>
+          }
+          <button type="button" (click)="data.toggleSaved(p.id)"
+                  class="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] border-gray-900 px-5 py-3 text-[14px] font-semibold text-gray-900 transition hover:bg-gray-900 hover:text-white">
+            <i class="ph ph-heart"></i> {{ data.isSaved(p.id) ? 'Saved' : 'Save for later' }}
+          </button>
+        </div>
+
+        <div class="adm-glass adm-fade rounded-3xl p-6" style="--d: 240ms">
+          <h3 class="font-oswald text-[18px] font-semibold text-gray-900">How it works</h3>
+          <ol class="mt-4 space-y-4">
+            @for (step of [
+              { t: 'Send a request', d: 'Tell the student what you want to customize.' },
+              { t: 'Student accepts', d: 'You can then chat to agree on the details.' },
+              { t: 'Pay and receive', d: 'Our team confirms your payment before delivery.' }
+            ]; track step.t; let i = $index) {
+              <li class="flex gap-3">
+                <span class="grid size-7 shrink-0 place-items-center rounded-full bg-adm-yellow/30 text-[13px] font-bold text-gray-900">{{ i + 1 }}</span>
+                <span><span class="block text-[14px] font-semibold text-gray-900">{{ step.t }}</span><span class="text-[13px] text-gray-500">{{ step.d }}</span></span>
+              </li>
+            }
+          </ol>
+        </div>
+
+        @if (student(); as s) {
+          <div class="adm-glass adm-fade rounded-3xl p-6" style="--d: 300ms">
+            <div class="flex items-center gap-3">
+              <span class="grid size-14 shrink-0 place-items-center rounded-full text-[18px] font-semibold text-gray-900" [style.background]="s.color">{{ data.initials(s.name) }}</span>
+              <div class="min-w-0">
+                <p class="truncate font-semibold text-gray-900">{{ s.name }}</p>
+                <p class="truncate text-[13px] text-gray-500">{{ s.headline }}</p>
+                <p class="text-[13px] text-gray-500">{{ s.university }}</p>
+              </div>
+            </div>
+            <a [routerLink]="['/business/students', s.id]" class="mt-4 flex w-full items-center justify-center rounded-xl bg-white/70 px-5 py-3 text-[14px] font-semibold text-gray-900 transition hover:bg-white">View profile</a>
+          </div>
+        }
+      </aside>
+    </div>
+  </div>
+
+  <!-- request modal -->
+  @if (modalOpen()) {
+    <div class="adm-row fixed inset-0 z-[70] grid place-items-center overflow-y-auto bg-gray-900/55 p-4 backdrop-blur-sm" (click)="modalOpen.set(false)">
+      <form class="adm-toast w-full max-w-[560px] rounded-3xl bg-white shadow-2xl" (click)="$event.stopPropagation()" (submit)="$event.preventDefault(); submit()">
+        <div class="flex items-center justify-between border-b border-gray-900/10 px-7 py-5">
+          <h2 class="flex items-center gap-3 font-oswald text-[22px] font-semibold text-gray-900"><i class="ph ph-paper-plane-tilt text-[26px] text-adm-yellow"></i>Request project</h2>
+          <button type="button" (click)="modalOpen.set(false)" aria-label="Close" class="grid size-9 cursor-pointer place-items-center rounded-lg border-[1.5px] border-gray-900 text-xl transition hover:rotate-90 hover:bg-gray-900 hover:text-white"><i class="ph ph-x"></i></button>
+        </div>
+
+        <div class="space-y-5 p-7">
+          <p class="text-[14px] text-gray-500">You are requesting <b class="text-gray-900">{{ p.title }}</b>. The student reviews your request and, if they accept, you can chat and pay.</p>
+
+          <label class="block">
+            <span class="text-[14px] font-semibold text-gray-900">What would you like to customize? <span class="text-[#ef4444]">*</span></span>
+            <textarea rows="4" [(ngModel)]="form.message" name="message" maxlength="600" placeholder="Describe the changes, your brand, and anything the student should know"
+                      class="mt-2 min-h-[110px] w-full resize-y rounded-[10px] border-[1.5px] border-gray-900/20 bg-gray-50 px-4 py-3 text-[14px] outline-none transition focus:border-adm-yellow focus:bg-white focus:shadow-[0_0_0_3px_rgba(253,185,19,.15)]"></textarea>
+            <span class="mt-1 block text-right text-[12px]" [class]="form.message.trim().length >= 10 ? 'text-gray-400' : 'text-[#ef4444]'">{{ form.message.length }} / 600 · at least 10 characters</span>
+          </label>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block">
+              <span class="text-[14px] font-semibold text-gray-900">Your budget (DT) <span class="text-[#ef4444]">*</span></span>
+              <input type="number" min="1" [(ngModel)]="form.budget" name="budget"
+                     class="mt-2 w-full rounded-[10px] border-[1.5px] border-gray-900/20 bg-gray-50 px-4 py-3 text-[14px] outline-none transition focus:border-adm-yellow focus:bg-white focus:shadow-[0_0_0_3px_rgba(253,185,19,.15)]" />
+            </label>
+            <label class="block">
+              <span class="text-[14px] font-semibold text-gray-900">Needed by <span class="text-[#ef4444]">*</span></span>
+              <input type="date" [min]="today" [(ngModel)]="form.deadline" name="deadline"
+                     class="mt-2 w-full rounded-[10px] border-[1.5px] border-gray-900/20 bg-gray-50 px-4 py-3 text-[14px] outline-none transition focus:border-adm-yellow focus:bg-white focus:shadow-[0_0_0_3px_rgba(253,185,19,.15)]" />
+            </label>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-3 border-t border-gray-900/10 px-7 py-5">
+          <button type="button" (click)="modalOpen.set(false)" class="cursor-pointer rounded-[10px] border-[1.5px] border-gray-900 px-6 py-3 text-[14px] font-semibold text-gray-900 transition hover:bg-gray-900/5">Cancel</button>
+          <button type="submit" [disabled]="!valid()"
+                  class="inline-flex cursor-pointer items-center gap-2 rounded-[10px] bg-adm-yellow px-6 py-3 text-[14px] font-semibold text-gray-900 shadow-[0_4px_12px_rgba(253,185,19,.4)] transition-all duration-300 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0">
+            <i class="ph ph-paper-plane-tilt"></i> Send request
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+} @else {
+  <div class="adm-glass mx-auto mt-16 max-w-[480px] rounded-3xl p-10 text-center">
+    <i class="ph ph-warning-circle text-[56px] text-[#ef4444]"></i>
+    <h2 class="mt-3 font-oswald text-[26px] font-semibold text-gray-900">Project not found</h2>
+    <p class="mt-2 text-gray-500">This project doesn't exist or was removed.</p>
+    <a routerLink="/business/projects" class="mt-6 inline-block rounded-xl bg-gray-900 px-6 py-3 text-[14px] font-semibold text-white">Back to projects</a>
+  </div>
+}

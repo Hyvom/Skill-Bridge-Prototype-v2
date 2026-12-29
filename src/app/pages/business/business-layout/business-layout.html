@@ -1,0 +1,110 @@
+<div class="grid min-h-screen grid-cols-[clamp(70px,7vw,90px)_minmax(0,1fr)] grid-rows-[clamp(60px,8.5vh,78px)_minmax(0,1fr)] gap-x-[clamp(20px,2.4vw,34px)] gap-y-[clamp(14px,2.6vh,26px)] px-[clamp(16px,2.4vw,30px)] py-[clamp(14px,3vh,28px)] font-['Inter',sans-serif] text-adm-ink [background:radial-gradient(circle_at_8%_12%,rgba(253,185,19,.14),transparent_38%),radial-gradient(circle_at_92%_88%,rgba(123,189,232,.18),transparent_40%),radial-gradient(circle_at_60%_100%,rgba(221,224,90,.18),transparent_35%),#FFFEF8] max-md:grid-cols-1">
+
+  <!-- Header -->
+  <header class="adm-glass adm-slide relative z-30 col-span-full flex items-center justify-between rounded-3xl px-[clamp(20px,2.4vw,46px)]">
+    <div class="flex items-center gap-3 font-oswald text-[22px] font-semibold text-adm-ink">
+      <i class="ph ph-graduation-cap text-[32px] text-adm-yellow"></i>
+      <span>SkillBridge.TN</span>
+      <span class="rounded-full bg-adm-yellow/25 px-3 py-0.5 font-['Inter',sans-serif] text-[11px] font-semibold uppercase tracking-[0.12em] max-sm:hidden">Business</span>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <!-- notifications -->
+      <div class="relative">
+        <button type="button" aria-label="Notifications" (click)="bellOpen.set(!bellOpen()); userOpen.set(false)"
+                class="relative grid size-[42px] cursor-pointer place-items-center rounded-xl text-[26px] text-adm-ink transition-colors duration-[250ms] hover:bg-white/70">
+          <i class="ph ph-bell"></i>
+          @if (data.notifications().length) {
+            <span class="absolute right-2 top-2 flex size-2.5">
+              <span class="adm-ping absolute inline-flex size-full rounded-full bg-[#EF4444]/70"></span>
+              <span class="relative inline-flex size-2.5 rounded-full bg-[#EF4444]"></span>
+            </span>
+          }
+        </button>
+        @if (bellOpen()) {
+          <div class="fixed inset-0 z-10" (click)="bellOpen.set(false)"></div>
+          <div class="adm-menu absolute right-0 z-20 mt-3 w-[340px] max-w-[calc(100vw-32px)] overflow-hidden rounded-2xl border border-white/80 bg-white shadow-2xl">
+            <p class="border-b border-gray-900/10 px-5 py-3.5 font-oswald text-[17px] font-semibold">Notifications</p>
+            @for (n of data.notifications(); track n.text) {
+              <a routerLink="/business/requests" (click)="bellOpen.set(false)" class="flex items-start gap-3 border-b border-gray-900/5 px-5 py-3.5 text-[14px] transition last:border-0 hover:bg-gray-50">
+                <i class="ph mt-0.5 text-xl" [class]="n.icon + ' ' + n.color"></i>
+                <span>{{ n.text }}</span>
+              </a>
+            } @empty {
+              <p class="px-5 py-8 text-center text-[14px] text-gray-400">You're all caught up.</p>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- user -->
+      <div class="relative">
+        <button type="button" aria-label="Account menu" (click)="userOpen.set(!userOpen()); bellOpen.set(false)"
+                class="grid size-[42px] cursor-pointer place-items-center rounded-full text-[14px] font-semibold text-gray-900 ring-4 ring-white/70 transition hover:scale-105"
+                [style.background]="data.profile().color">
+          {{ data.initials(data.profile().name) }}
+        </button>
+        @if (userOpen()) {
+          <div class="fixed inset-0 z-10" (click)="userOpen.set(false)"></div>
+          <div class="adm-menu absolute right-0 z-20 mt-3 w-[230px] overflow-hidden rounded-2xl border border-white/80 bg-white shadow-2xl">
+            <div class="border-b border-gray-900/10 px-5 py-3.5">
+              <p class="font-semibold">{{ data.profile().name }}</p>
+              <p class="truncate text-[13px] text-gray-500">{{ data.profile().email }}</p>
+            </div>
+            <a routerLink="/business/profile" (click)="userOpen.set(false)" class="flex items-center gap-3 px-5 py-3 text-[14px] transition hover:bg-gray-50"><i class="ph ph-buildings text-lg"></i>Company profile</a>
+            <button type="button" (click)="logout()" class="flex w-full cursor-pointer items-center gap-3 px-5 py-3 text-left text-[14px] text-red-500 transition hover:bg-red-50"><i class="ph ph-sign-out text-lg"></i>Log out</button>
+          </div>
+        }
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar (desktop) -->
+  <aside class="adm-glass sticky top-[clamp(14px,3vh,28px)] row-start-2 self-start rounded-full py-[clamp(10px,2vh,20px)] max-md:hidden">
+    <div class="flex flex-col items-center gap-[clamp(8px,1.8vh,18px)]">
+      @for (n of nav; track n.path; let i = $index) {
+        <a [routerLink]="n.path" [attr.aria-label]="n.label"
+           routerLinkActive="bg-[linear-gradient(145deg,#FFCB3D,#FDB913)] shadow-[0_8px_18px_rgba(253,185,19,.45),inset_0_1px_0_rgba(255,255,255,.5)]"
+           class="adm-slide group relative grid size-[clamp(40px,6vh,54px)] place-items-center rounded-full text-adm-ink transition-[background-color,box-shadow] duration-[250ms] hover:bg-adm-yellow/15"
+           [style.--d]="i * 70 + 'ms'">
+          <i class="ph text-[length:clamp(22px,3.2vh,28px)]" [class]="n.icon"></i>
+          @if (n.label === 'Requests' && data.needsAction() > 0) {
+            <span class="absolute -right-0.5 -top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#EF4444] px-1 text-[10px] font-semibold text-white">{{ data.needsAction() }}</span>
+          }
+          <span class="pointer-events-none absolute left-[calc(100%+14px)] top-1/2 z-50 -translate-y-1/2 whitespace-nowrap rounded-lg bg-adm-ink px-3 py-1.5 text-[13px] font-medium text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100">{{ n.label }}</span>
+        </a>
+      }
+      <div class="my-[clamp(4px,1vh,10px)] h-px w-[38px] bg-adm-ink"></div>
+      <button type="button" (click)="logout()" aria-label="Log out"
+              class="group relative grid size-[clamp(40px,6vh,54px)] cursor-pointer place-items-center rounded-full text-adm-ink transition-[background-color] duration-[250ms] hover:bg-adm-yellow/15">
+        <i class="ph ph-sign-out text-[length:clamp(22px,3.2vh,28px)]"></i>
+        <span class="pointer-events-none absolute left-[calc(100%+14px)] top-1/2 z-50 -translate-y-1/2 whitespace-nowrap rounded-lg bg-adm-ink px-3 py-1.5 text-[13px] font-medium text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100">Log out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Bottom bar (mobile) -->
+  <nav class="adm-glass fixed inset-x-3 bottom-3 z-40 hidden items-center justify-around rounded-full p-2 max-md:flex">
+    @for (n of nav; track n.path) {
+      <a [routerLink]="n.path" [attr.aria-label]="n.label"
+         routerLinkActive="bg-[linear-gradient(145deg,#FFCB3D,#FDB913)] shadow-[0_6px_14px_rgba(253,185,19,.45)]"
+         class="relative grid size-12 place-items-center rounded-full text-[24px] text-adm-ink">
+        <i class="ph" [class]="n.icon"></i>
+        @if (n.label === 'Requests' && data.needsAction() > 0) {
+          <span class="absolute right-0 top-0 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#EF4444] px-1 text-[10px] font-semibold text-white">{{ data.needsAction() }}</span>
+        }
+      </a>
+    }
+  </nav>
+
+  <!-- Page -->
+  <main class="row-start-2 min-w-0 pb-[clamp(20px,3vh,32px)] max-md:pb-28"><router-outlet /></main>
+
+  <!-- Toast -->
+  @if (data.toastMsg(); as msg) {
+    <div class="adm-toast fixed bottom-6 right-6 z-[80] flex items-center gap-3 rounded-2xl bg-adm-ink px-5 py-3.5 text-[15px] font-medium text-white shadow-2xl max-md:bottom-24 max-md:right-3">
+      <span class="grid size-6 place-items-center rounded-full bg-adm-yellow text-[13px] font-bold text-adm-ink">✓</span>
+      {{ msg }}
+    </div>
+  }
+</div>
